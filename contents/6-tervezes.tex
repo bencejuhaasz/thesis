@@ -452,16 +452,19 @@ közlöm.
 Ez a becslés pontosságát mutatja, a szignifikanciáról a korrigált $p$-érték dönt.
 
 \paragraph{}Az A család vizsgálatába azok az adathalmazok tartoznak, amelyeken az előmérésben 
-talált különbség legalább az egyik drágább modellnél elérte a 200 elemes mintán kimutatható 
-legkisebb különbséget (MDD). Ezt páros összehasonlításra a
+a szénhidrát pMAE-jében talált különbség legalább az egyik drágább modellnél elérte a 200 elemes mintán kimutatható 
+legkisebb különbséget (MDD). A szénhidrátot azért választottam, mert a cukorbetegek étkezési 
+inzulinadagja a szénhidráttartalomhoz igazodik \cite{ada2026soc5, amorim2024carbcounting}. Az MDD-t páros összehasonlításra a
 \begin{equation}
   \mathrm{MDD} = \left(z_{1-\alpha'/2} + z_{1-\beta}\right)\frac{\sigma_d}{\sqrt{n}}
 \end{equation}
 összefüggéssel számoltam, ahol $\sigma_d$ az ételenkénti abszolúthiba-különbségek szórása az 
-előmérésben, a referenciaértékek átlagának százalékában, $n$ a minta elemszáma, $\alpha' = 0{,}05/m$ a Holm-korrekció legszigorúbb 
+előmérésben, a referenciaértékek átlagának százalékában, amellyel a döntési próba standard hibáját közelítettem, $n$ a minta elemszáma, $\alpha' = 0{,}05/m$ a Holm-korrekció legszigorúbb 
 lépésének szintje egy $m$ elemű családban, az A családban $m = 8$, $1-\beta$ pedig a próba ereje. Az 
-erőt 80\%-ra választottam: egy pontosan MDD nagyságú valódi 
-különbséget a próba 80\% valószínűséggel mutat ki. A SNAPMe adathalmaz ennek a feltételnek nem 
+erőt 80\%-ra választottam, így egy pontosan MDD nagyságú valódi 
+különbséget a próba 80\% valószínűséggel mutat ki. A téves pozitív eredményt jobban el akartam kerülni, 
+mint egy valódi különbség kimaradását, ezért a téves pozitív eredmény 5\%-os valószínűsége a kimaradó 
+valódi különbség 20\%-os valószínűségének negyede. A SNAPMe adathalmaz az MDD-feltételnek nem 
 felelt meg. A DFood-Tj-n a tesztelt minta 250 elemű, ott a 200 elemmel számolt MDD szigorúbb feltétel.
 
 \paragraph{}Az előmérések nagyszámú páros összehasonlításának áttekintéséhez segédeszközként 
