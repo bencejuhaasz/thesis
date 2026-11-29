@@ -1008,6 +1008,15 @@ adathalmaz képeinek egy részén a mérleg kijelzője is leolvasható, így ott
 kép alapján készült. Mindhárom modell ugyanazokat a képeket kapta, de a kijelzett értéket eltérő 
 mértékben használhatták, ezért a DFood-Tj-n mért különbségek részben ebből is adódhatnak, és az 
 eredmények nem általánosíthatók olyan képekre, amelyeken mérleg nem látszik.
+\paragraph{}Az adathalmazok szénhidrát-referenciája nem egységes. A Nutrition5k és a SNAPMe az FNDDS 
+összes szénhidrátját adja meg, amely az élelmi rostot is tartalmazza, az ACETADA az AUSNUT 2011--2013 
+hasznosítható szénhidrátját, amely nem tartalmazza \cite{fsanz2014ausnut}, az OmniFood8k és a DFood-Tj 
+forrása pedig nem közli, melyiket használja \cite{yu2026omnifood8k, jin2026dfoodtj}. A P3\_macros nem 
+határozza meg a szénhidrát fogalmát, a P3\_recipe az összes szénhidrátot kéri. Ezért az ACETADA-n az összes 
+szénhidrátot becslő modell a rost mennyiségével a referencia fölé kerülhet akkor is, ha az adagot pontosan 
+becsli. Az ACETADA-n mért pozitív szénhidrát-torzításhoz ez is hozzájárulhat, mértékét azonban nem 
+vizsgáltam, mert az adathalmaz a rost mennyiségét nem adja meg. A C2 család eredményében a becslési 
+eljárás és a fogalom pontosításának hatása nem választható szét.
 \paragraph{}\Az{\ref{sec:felismeres}}.~alfejezetben vizsgált tételnév-egyezés a felismerés 
 mellett a megnevezés részletességétől és a leképező modelltől is függ, a két leképezés a 
 tételnevek 46--73\%-ában adott azonos eredményt. Mindkét leképező a Gemini-családba tartozik, 
