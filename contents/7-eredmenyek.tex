@@ -15,12 +15,12 @@ szerepelnek.
 tért vissza, vagy ha a válasz nem volt feldolgozható. Az étkezéseket naplózó alkalmazás 
 ilyenkor nem kap rögzíthető értéket, ezért a sikertelen hívás becslését nullának veszem, 
 vagyis a hibája a teljes referenciaérték. Minden futásnál megadom, hogy a hívások közül 
-hány volt sikeres. Ha nem mindegyik, a pMAE-t kétféleképpen közlöm: csak a sikeres 
-hívásokon, valamint a teljes hívásszámon, a sikertelen hívásokat nulla becsléssel számolva. 
+hány volt sikeres. Ha nem mindegyik, a pMAE-t csak a sikeres 
+hívásokon és a teljes hívásszámon is közlöm, az utóbbiban a sikertelen hívásokat nulla becsléssel számolva. 
 Ha minden hívás sikeres, a két érték megegyezik. A páros összehasonlításokba csak a 
 sikeres hívások kerülnek.
 
-\paragraph{}Nem számít sikertelen hívásnak, ha a bemenet hiányzott: ha egy étel képfájlja 
+\paragraph{}A hiányzó bemenet nem számít sikertelen hívásnak. Ha egy étel képfájlja 
 nem volt beolvasható, a program nem küldött kérést. Ez az adathalmazt jellemzi, nem a 
 modellt vagy a szolgáltatót, ezért az ilyen ételek egyik számításban sem szerepelnek.
 
@@ -58,12 +58,12 @@ kimutat, mint két független minta összevetése.
 \paragraph{}A döntési mérésben a mért különbséget elosztom a standard hibájával, 
 vagyis megnézem, hány standard hibányira van a nullától. Ha a két beállítás 
 között nincs valódi különbség, ez a hányados közelítőleg $n-1$ szabadsági fokú 
-Student-eloszlást követ, ebből adódik a kétoldali $p$-érték: annak a 
+Student-eloszlást követ, ebből adódik a kétoldali $p$-érték, vagyis annak a 
 valószínűsége, hogy pusztán a véletlen miatt legalább ekkora eltérést kapnánk. 
 A standard normális eloszlás helyett azért használom a Student-eloszlást, mert a 
 standard hibát a mintából becsülöm, a tesztelt mintaelemszámok mellett azonban a 
 kettő közötti eltérés elhanyagolható. A családokon belül a $p$-értékeket 
-Holm-módszerrel korrigálom: a legkisebb $p$-értéket a család elemszámával, a 
+Holm-módszerrel korrigálom. Ennek során a legkisebb $p$-értéket a család elemszámával, a 
 következőt eggyel kisebb számmal szorzom, és így tovább, úgy, hogy egy korrigált 
 érték ne lehessen kisebb az előtte lévőnél, és ne lépje túl az 1-et. A közölt 
 konfidenciaintervallumok korrekció nélküliek, a szignifikanciáról a korrigált 
@@ -71,7 +71,7 @@ $p$-érték dönt.
 
 \paragraph{}Az előmérésekben (adathalmazonként 50 étel) a páros különbségek konfidenciaintervallumát 
 ugyanígy, \az{\ref{eq:se_arany}}.~egyenlet szerinti standard hibával és Student-eloszlással 
-számoltam. Ezek az összehasonlítások felderítő jellegűek voltak: sok beállítást 
+számoltam. Ezek az összehasonlítások felderítő jellegűek voltak. Sok beállítást 
 vetettem össze ugyanazokon az ételeken, így egy-egy intervallum véletlenül is 
 kizárhatta a nullát. Többszörös összehasonlítási korrekciót ezért itt nem 
 alkalmaztam, hanem az eredményeket csak a döntési mérés hipotéziseinek 
@@ -91,8 +91,8 @@ modell hibáját egy ilyen egyszerű becslés hibájához viszonyítja:
 \begin{equation}
   \mathrm{skill} = 1 - \frac{\sum_i |p_i - t_i|}{\sum_i |m_i - t_i|},
 \end{equation}
-ahol $m_i$ a többi étel referenciaértékének mediánja (leave-one-out medián): 
-az $i$-edik étel becslése nem használja a saját referenciaértékét. A skill $1$, ha 
+ahol $m_i$ a többi étel referenciaértékének mediánja (leave-one-out medián), 
+vagyis az $i$-edik étel becslése nem használja a saját referenciaértékét. A skill $1$, ha 
 a becslés hibátlan, $0$, ha a modell ugyanolyan pontos, mint a mediánbecslés, és negatív, ha 
 rosszabb nála.
 
@@ -105,14 +105,14 @@ illesztett egyenes meredeksége. Hibátlan becslésnél minden pont a $p = t$ eg
 esne, és a meredekség $1$ lenne. Ha értéke $1$-nél kisebb, a becslés a referenciaértéknél 
 lassabban nő, vagyis a nagyobb adagokat a modell a 
 kisebbekhez képest alulbecsüli. Ugyanezt a harmadonkénti torzítás közvetlenebbül 
-mutatja: ehhez az ételek a referenciaérték szerint három egyenlő elemszámú csoportba 
+mutatja. Ehhez az ételek a referenciaérték szerint három egyenlő elemszámú csoportba 
 kerülnek, és a százalékos bias mindegyik csoportban külön kerül kiszámításra.
 
 \section{Előmérések}
 \paragraph{}Az előmérések futásai közül egyetlenben fordult elő sikertelen hívás 
 (\ref{sec:sikertelen}.~alfejezet). A GPT-6.1 Sol modell a Nutrition5k-n közepes 
 reasoning-szinttel, 1000 tokenes kimeneti kerettel és 80-as JPEG-minőséggel futtatva az 50 hívásból 5 esetben üres 
-választ adott: a belső következtetés elhasználta a teljes keretet, mielőtt a modell a választ 
+választ adott, mert a belső következtetés elhasználta a teljes keretet, mielőtt a modell a választ 
 megírta volna. A sikeres válaszok kimenetének mediánja 480 token volt. Ebben a futásban a 
 szénhidrát pMAE-je a sikeres hívásokon 64,6\% (47,4; 81,8), a teljes hívásszámon 
 71,7\% (56,7; 86,6), az energiáé 44,7\% (31,8; 57,6), illetve 55,4\% (41,4; 69,5). 
@@ -124,27 +124,27 @@ sem kellett a JSON-objektumot a szövegből kiemelni.
 mutatja. Adathalmazonként minden modell ugyanazt az 50 ételt kapta (a SNAPMe-n 49-et), 
 ugyanazzal a P3\_macros prompttal és egy képpel, így a modellek adathalmazon belül páronként 
 összevethetők. Az alábbi különbségek a Flash-Lite-hoz viszonyított páros különbségek 
-százalékpontban, zárójelben a 95\%-os konfidenciaintervallummal; pozitív érték esetén a 
+százalékpontban, zárójelben a 95\%-os konfidenciaintervallummal. Pozitív érték esetén a 
 Flash-Lite a pontosabb. Ezek felderítő összehasonlítások, többszörös összehasonlításra 
-vonatkozó korrekció nélkül (\ref{sec:ertekeles}.~alfejezet): a döntési mérés hipotéziseinek 
-kiválasztását szolgálták, következtetést csak a döntési mérés eredményeiből vonok le. Ezért az 
-előméréseknél nem szignifikanciáról beszélek: egy különbséget akkor nevezek kimutathatónak, ha 
+vonatkozó korrekció nélkül (\ref{sec:ertekeles}.~alfejezet), amelyek a döntési mérés hipotéziseinek 
+kiválasztását szolgálták, következtetést pedig csak a döntési mérés eredményeiből vonok le. Ezért az 
+előméréseknél szignifikancia helyett kimutathatóságról beszélek. Egy különbséget akkor nevezek kimutathatónak, ha 
 a 95\%-os konfidenciaintervalluma nem tartalmazza a nullát. A szignifikáns szót a döntési mérés 
 Holm-korrigált próbáira tartom fenn (\ref{sec:dontesi_protokoll}.~alfejezet).
 
 \paragraph{}Szénhidrátban a Nutrition5k-n és az OmniFood8k-n a két Gemini-modell adta a 
 legkisebb hibát, az ACETADA-n a GPT-6 Luna is hasonló pontosságú volt. A Gemini 3.8 Flash 
-a Flash-Lite-nál két-háromszor drágább, szénhidrátban mégsem volt pontosabb: a Nutrition5k-n, 
+a Flash-Lite-nál két-háromszor drágább, szénhidrátban mégsem volt pontosabb. A Nutrition5k-n, 
 az OmniFood8k-n és az ACETADA-n a különbség legfeljebb 1,5 százalékpont volt, a SNAPMe-n nem volt kimutatható, a DFood-Tj-n pedig a 
 Flash-Lite volt a pontosabb, 4,7 (0,9; 8,5) százalékponttal.
 
 \paragraph{}A nagyobb, drágább modellek szénhidrátban a DFood-Tj kivételével nem voltak pontosabbak a Flash-Lite-nál. 
 A Nutrition5k-n a Sonnet 18,6 (3,4; 33,8), a Sol 25,4 (11,0; 39,8), az OmniFood8k-n 
-33,1 (9,5; 56,8), illetve 19,3 (0,5; 38,2) százalékponttal nagyobb hibát adott. Az ACETADA-n a 
-különbség kisebb volt: a Sonnetnél 4,7 ($-0{,}1$; 9,4), a Solnál 7,7 (1,8; 13,5) százalékpont. 
-Ellenkező irányú eltérés csak a DFood-Tj-n adódott: a különbség a Sonnetnél 
+33,1 (9,5; 56,8), illetve 19,3 (0,5; 38,2) százalékponttal nagyobb hibát adott. Az ACETADA-n 
+kisebb volt a különbség, a Sonnetnél 4,7 ($-0{,}1$; 9,4), a Solnál 7,7 (1,8; 13,5) százalékpont. 
+Ellenkező irányú eltérés csak a DFood-Tj-n adódott, ahol a különbség a Sonnetnél 
 $-4{,}5$ ($-8{,}0$; $-1{,}0$), a Solnál $-6{,}3$ ($-12{,}7$; $0{,}2$) százalékpont volt. Ezekből a különbségekből lett az A 
-hipotéziscsalád; a négy adathalmazt \az{\ref{sec:dontesi_protokoll}}.~alfejezetben leírt 
+hipotéziscsalád, amelynek négy adathalmazát \az{\ref{sec:dontesi_protokoll}}.~alfejezetben leírt 
 MDD-szabály választotta ki. A SNAPMe-n a különbség ehhez kicsi volt 
 ($-2{,}1$, illetve $+1{,}9$ százalékpont), és ezen az adathalmazon a Flash-Lite-hoz képest 
 egyik modell szénhidrátban mért különbsége sem haladta meg a 7 százalékpontot.
@@ -164,10 +164,10 @@ mint bármelyik modellé a többi adathalmazon, a skill viszont a Sol (0,11)
 és a Sonnet (0,00) kivételével negatív, vagyis a legtöbb modell hibája nagyobb volt a 
 mediánbecslésénél. A leave-one-out mediánbecslés szénhidrát-pMAE-je itt 17,4\%, a többi 
 képes adathalmazon 34,8 és 79,0\% között van, és a referenciaértékek is itt szóródnak a 
-legkevésbé: a relatív szórás (a szórás és az átlag hányadosa) 0,21, a többi adathalmazon 
+legkevésbé, a relatív szórás (a szórás és az átlag hányadosa) 0,21, míg a többi adathalmazon 
 0,51 és 0,92 között van. Ez a példa mutatja, miért nem hasonlítható össze a pMAE az 
 adathalmazok között, és miért közlöm mellette a skillt 
-(\ref{sec:kiegeszito}.~alfejezet): a kisebb érték itt nem jelent a mediánbecslésnél 
+(\ref{sec:kiegeszito}.~alfejezet). A kisebb pMAE itt nem jelent a mediánbecslésnél 
 pontosabb becslést.
 
 \paragraph{}Költségben a GPT-6 Luna volt a legolcsóbb (0,26--0,41 USD 1000 ételre), ezt a 
@@ -244,10 +244,10 @@ Claude Opus 5.5 & 20,3 (15,7; 25,0) & 18,5 (15,2; 21,8) & $-$0,06 ($-$0,27; 0,15
 \paragraph{}A \ref{tab:elomeres_promptok}.~táblázat a P3\_macros öt változatát 
 (\ref{sec:promptok}.~alfejezet) veti össze a P3\_macros-szal a Flash-Lite modellen, adathalmazonként 
 ugyanazon az 50 ételen, egy képpel (csak képes bemenet, \ref{sec:bemenet_tipusok}.~alfejezet). 
-A különbségek itt is páros különbségek százalékpontban; negatív érték esetén a változat a pontosabb.
+A különbségek itt is páros különbségek százalékpontban. Negatív érték esetén a változat a pontosabb.
 
 \paragraph{}Szénhidrátban egyik változat sem javított következetesen. A 25 összehasonlításból 
-kettőben volt kimutatható a különbség: a P3\_check az ACETADA-n $-4{,}4$ ($-8{,}1$; $-0{,}7$) 
+kettőben volt kimutatható a különbség. A P3\_check az ACETADA-n $-4{,}4$ ($-8{,}1$; $-0{,}7$) 
 százalékponttal csökkentette, a P3\_recipe\_check a Nutrition5k-n 8,2 (0,3; 16,2) százalékponttal 
 növelte a hibát.
 
@@ -257,7 +257,7 @@ P3\_anchor ($-3{,}7$) és a P3\_portion ($-2{,}9$) követte. A többi adathalmaz
 változtatott kimutathatóan a zsírhibán. Energiában szintén az OmniFood8k-n javított a P3\_recipe 
 ($-4{,}0$) és a P3\_anchor ($-3{,}2$ százalékpont), a P3\_recipe\_check a Nutrition5k-n itt is 
 nagyobb hibát adott (5,2 százalékpont). A P3\_recipe zsírjavulását az előre rögzített megerősítő 
-mérés (\ref{sec:ertekeles}.~alfejezet) az OmniFood8k további 50 ételén is kimutatta: a zsír-pMAE 
+mérés (\ref{sec:ertekeles}.~alfejezet) az OmniFood8k további 50 ételén is kimutatta. A zsír-pMAE 
 60,2-ről 55,4\%-ra csökkent, a különbség $-4{,}9$ ($-8{,}2$; $-1{,}6$) százalékpont, $p = 0{,}004$. 
 Ebből lettek a C hipotéziscsaládok.
 
@@ -316,9 +316,9 @@ P3\_recipe\_check & 0,9 ($-$2,4; 4,3) & $-$0,2 ($-$7,2; 6,8) & $-$0,5 ($-$3,7; 2
 \end{tabular}}
 \end{table}
 
-\paragraph{}A \ref{tab:elomeres_eljarasok}.~táblázat a bemenet és a feldolgozás változatait 
-mutatja: több nézőpont, a tételek pontosabb megnevezése (P3\_prep) és a kétlépéses eljárás 
-(P3\_prep\_textcalc). A költség- és a válaszidő-arány az étkezésenkénti átlagos költség és a 
+\paragraph{}A \ref{tab:elomeres_eljarasok}.~táblázat a bemenet és a feldolgozás változatait, 
+vagyis a több nézőpontot, a tételek pontosabb megnevezését (P3\_prep) és a kétlépéses eljárást 
+(P3\_prep\_textcalc) mutatja. A költség- és a válaszidő-arány az étkezésenkénti átlagos költség és a 
 válaszidő mediánjának hányadosa a viszonyított futáshoz képest.
 
 \paragraph{}A több kép nem javított egyértelműen. Az OmniFood8k-n a hat kamera képe az egy kép 
@@ -354,7 +354,7 @@ képest 6,3 (0,6; 11,9) százalékponttal növelte. A változatot ezután nem ha
 szénhidrát és zsír pMAE), valamint a költség és a válaszidő-medián aránya, 50 ételen 
 (a SNAPMe-n 49). A bemenet a P3\_prep\_textcalc második lépésének kivételével csak kép. Negatív 
 érték esetén a felsorolt változat a pontosabb. Zárójelben a 95\%-os konfidenciaintervallum. A P3 és a 
-P3\_density makrotápanyagot nem becsül; a DFood-Tj Gemini 3.5 Flash-Lite P3-futásainál a program a költséget még nem 
+P3\_density makrotápanyagot nem becsül. A DFood-Tj Gemini 3.5 Flash-Lite P3-futásainál a program a költséget még nem 
 rögzítette, ezért azt a rögzített tokenszámokból, a többi Gemini 3.5 Flash-Lite futással azonos árakkal számoltam. A P3\_density DFood-Tj-sorában a 350 ételes P3-futásból a P3\_density-futással közös 
 első 50 étel szerepel. Minden hívás sikeres volt.}
 \label{tab:elomeres_eljarasok}
@@ -389,17 +389,17 @@ DFood-Tj, 2 nézet, a P3-hoz képest (Gemini 3.1 Flash-Lite) & 6,3 (0,6; 11,9) &
 
 \subsection{Szöveges bemenet}
 \paragraph{}A NutriBench-en a modellek csak szöveges leírást kaptak (3.~bemenettípus), amely az 
-ételeket és a mennyiségüket is megadja, de grammok nélkül, hétköznapi mértékegységben; a 
+ételeket és a mennyiségüket is megadja, de grammok nélkül, hétköznapi mértékegységben, így a 
 tömegre váltást a modellnek kellett elvégeznie. \Az{\ref{tab:elomeres_nutribench}}.~táblázat szerint az 
 energia pMAE-je 17,1 és 23,5\%, a szénhidráté 18,8 és 24,2\% között volt, a szénhidrát-skill 
 minden modellnél 0,57 és 0,67 közé esett. A Flash-Lite-hoz képest egyik modell páros különbsége sem 
 volt kimutatható, sem energiában, sem szénhidrátban. Ha az étel és a hétköznapi mennyiség adott, ezen a 
-mintán a modellek pontossága nem különbözött kimutathatóan, a költségük viszont igen: 
-0,19 és 9,07 USD között volt 1000 leírásra.
+mintán a modellek pontossága nem különbözött kimutathatóan, a költségük viszont igen, 
+1000 leírásra 0,19 és 9,07 USD között volt.
 
 \paragraph{}A SNAPMe-n a képet a referenciarekordból képzett ételnév-listával kiegészítő 
 P3\_macros\_hint (2.~bemenettípus) az előmérésben mindhárom vizsgált modellnél csökkentette a zsír 
-hibáját: a Flash-Lite-nál $-17{,}4$ ($-28{,}5$; $-6{,}3$), a Sonnetnél $-14{,}8$ ($-24{,}1$; $-5{,}4$), 
+hibáját, a Flash-Lite-nál $-17{,}4$ ($-28{,}5$; $-6{,}3$), a Sonnetnél $-14{,}8$ ($-24{,}1$; $-5{,}4$), 
 a Solnál $-19{,}1$ ($-34{,}8$; $-3{,}3$) százalékponttal. A szénhidrát hibáját csak a Solnál 
 csökkentette kimutathatóan, $-7{,}2$ ($-14{,}0$; $-0{,}4$) százalékponttal. Ebből lett a B 
 hipotéziscsalád, amelyet a döntési mérés a Flash-Lite-on vizsgált.
@@ -430,9 +430,9 @@ Claude Opus 5.5 & 17,1 (9,4; 24,9) & 19,9 (12,8; 26,9) & 0,65 (0,50; 0,79) & 9,0
 \subsection{A becslési hiba forrásai}
 \label{sec:hibaforrasok}
 \paragraph{}A P3\_macros promptnál a modell tételenként közvetlenül megadja a becsült 
-tömeget és energiát, a \texttt{benchmark.py} pedig ezeket étkezésenként összegzi: így adódik 
+tömeget és energiát, a \texttt{benchmark.py} pedig ezeket étkezésenként összegzi, így adódik 
 a becsült tömeg ($\hat m$) és a becsült energia ($\hat E$). A becsült energiasűrűséget 
-(energia grammonként) ebből számolom: $\hat d = \hat E/\hat m$. Ezzel a becsült energia 
+(energia grammonként) ebből számolom a $\hat d = \hat E/\hat m$ képlettel. Ezzel a becsült energia 
 definíció szerint felírható a két tényező szorzataként, $\hat E = \hat d\,\hat m$, akkor 
 is, ha a modell az energiát nem így számolta. A két tényező hatását úgy választottam szét, 
 hogy a becslésben egyszerre csak az egyiket cseréltem a referenciaértékre:
@@ -452,8 +452,8 @@ Az eredményeket \az{\ref{tab:hibaforrasok}}.~táblázat tartalmazza.
 \begin{table}[h]
 \centering
 \caption{Az energiahiba tömeg- és energiasűrűség-része (Gemini 3.5 Flash-Lite, P3\_macros, 
-előmérés). Energia pMAE (\%) 95\%-os konfidenciaintervallummal: a modell becslése, csak az 
-energiasűrűség hibájával ($\hat d\,m$) és csak a tömeg hibájával ($d\,\hat m$). A 
+előmérés). Energia pMAE (\%) 95\%-os konfidenciaintervallummal a modell becslésére, valamint csak az 
+energiasűrűség hibájával ($\hat d\,m$) és csak a tömeg hibájával ($d\,\hat m$) számolva. A 
 tömegbecslés torzítása (\%) a referencia-tömeg szerinti alsó és felső harmadban (alsó h., 
 felső h.), valamint a tömegbecslés meredeksége.}
 \label{tab:hibaforrasok}
@@ -474,10 +474,10 @@ SNAPMe & 48 & 43{,}3 $\pm$ 10{,}6 & 27{,}0 $\pm$ 9{,}7 & 38{,}6 $\pm$ 11{,}3 & $
 \end{table}
 
 \paragraph{}Az előmérésben az OmniFood8k-n az energiahiba szinte teljesen az energiasűrűségből 
-adódott: a 
-pontos tömeg nem csökkentené a hibát (49,5\%, a becslésé 49,3\%), a pontos energiasűrűség 
+adódott. A 
+pontos tömeg nem csökkentené a hibát (49,5\%, a becslésé 49,3\%), a pontos energiasűrűség viszont 
 25,7\%-ra csökkentené. A Flash-Lite energiasűrűsége itt a referencia-tömeggel számolva 
-46,1\%-kal kevesebb energiát adott a referenciánál. A SNAPMe-n fordított volt a helyzet: a pontos 
+46,1\%-kal kevesebb energiát adott a referenciánál. A SNAPMe-n fordított volt a helyzet, ott a pontos 
 tömeggel 27,0\%, a pontos energiasűrűséggel 38,6\% lenne a hiba. A Nutrition5k-n, az 
 ACETADA-n és a DFood-Tj-n a két rész hasonló nagyságú volt (16,5--22,1\%). A két részhiba 
 összege nem adja ki a teljes hibát, mert egy étkezésen belül a két tényező hibája 
@@ -485,7 +485,7 @@ erősítheti vagy kiolthatja egymást.
 
 \paragraph{}Az előmérésben a Flash-Lite tömegbecslésének meredeksége mind az öt adathalmazon 
 1-nél kisebb volt (0,53--0,89), vagyis a becsült tömeg a referencia-tömegnél lassabban nőtt. Ezzel összhangban a felső harmad tömegtorzítása minden adathalmazon 
-kisebb volt az alsóénál: a nagy adagokat a Flash-Lite a kicsikhez képest alulbecsülte. A 
+kisebb volt az alsóénál, vagyis a nagy adagokat a Flash-Lite a kicsikhez képest alulbecsülte. A 
 különbség a SNAPMe-n volt a legnagyobb ($+34{,}8$ és $-28{,}6\%$), a DFood-Tj-n a legkisebb 
 ($-16{,}7$ és $-20{,}1\%$), ahol a Flash-Lite minden harmadban alulbecsülte a tömeget.
 
@@ -509,8 +509,8 @@ A legkisebb különbség az ACETADA-n a Sonnettel szemben adódott ($+2{,}7$ sz�
 
 \begin{table}[h]
 \centering
-\caption{Az A család eredményei (csak képes bemenet, P3\_macros, egy kép): a szénhidrát pMAE-je (\%) és a különbség 
-a Flash-Lite-hoz képest (százalékpont, 95\%-os konfidenciaintervallummal). Pozitív különbség: a Flash-Lite a pontosabb.}
+\caption{Az A család eredményei (csak képes bemenet, P3\_macros, egy kép), a szénhidrát pMAE-je (\%) és a különbség 
+a Flash-Lite-hoz képest (százalékpont, 95\%-os konfidenciaintervallummal). Pozitív különbség esetén a Flash-Lite a pontosabb.}
 \label{tab:a_csalad}
 \begin{tabular}{lrrrrr}
 \hline
@@ -544,7 +544,7 @@ a különbség a mérleg említése nélküli ételeken nem maradt meg.
 \subsection{A referenciarekordból képzett ételnév-lista hatása}
 \paragraph{}A B család (2.~bemenettípus, \ref{sec:bemenet_tipusok}.~alfejezet) azt vizsgálta, hogyan változik a Flash-Lite becslése a SNAPMe adathalmazon, ha a kép
 mellett megkapja az étkezés tételeinek nevét is, a referenciarekordból, a tömegük nélkül. A szénhidrátbecslés
-hibáján a névlista nem változtatott szignifikánsan ($-0{,}3$ százalékpont, 95\%-os konfidenciaintervallum: $-2{,}9$ és $+2{,}3$
+hibáján a névlista nem változtatott szignifikánsan ($-0{,}3$ százalékpont, a 95\%-os konfidenciaintervallum $-2{,}9$ és $+2{,}3$
 között, Holm-korrigált $p = 0{,}80$), a zsírbecslés hibáját viszont szignifikánsan csökkentette ($48{,}9\%$-ról
 $37{,}9\%$-ra, $-11{,}0$ százalékpont, $-14{,}7$ és $-7{,}3$ között, Holm-korrigált $p < 0{,}001$).
 \paragraph{}Ez az eredmény nem egy szabad felhasználói leírás hatását méri. A névlista ugyanabból a rekordból
@@ -558,8 +558,8 @@ valódi felhasználói leírás elérhet.
 a Flash-Lite-nál $4{,}8$ százalékponttal ($67{,}1\%$-ról $62{,}3\%$-ra, $-6{,}4$ és $-3{,}2$ között, $p < 0{,}001$), a Solnál $5{,}1$ százalékponttal
  ($49{,}8\%$-ról $44{,}7\%$-ra, $-6{,}8$ és $-3{,}5$ között, $p < 0{,}001$) csökkentette, vagyis a felderítő mérésben talált javulás nagyobb mintán, 
  egy másik modellnél is megismétlődött. A szénhidrátbecslésen a P3\_recipe egyik adathalmazon sem változtatott szignifikánsan 
- (OmniFood8k: $+0{,}5$ százalékpont, $-2{,}6$ és $+3{,}6$ között; Nutrition5k: $-2{,}0$ százalékpont, $-5{,}8$ és $+1{,}8$ között; 
- Holm-korrigált $p = 0{,}74$, illetve $0{,}59$).
+ (az OmniFood8k-n $+0{,}5$ százalékpont, $-2{,}6$ és $+3{,}6$ között, a Nutrition5k-n $-2{,}0$ százalékpont, $-5{,}8$ és $+1{,}8$ között, 
+ a Holm-korrigált $p$-érték $0{,}74$, illetve $0{,}59$).
 
 \subsection{Kiegészítő eredmények hipotézisvizsgálat nélkül}
 \label{sec:leiro_eredmenyek}
@@ -568,12 +568,12 @@ hipotézisvizsgálat nélkül, 95\%-os konfidenciaintervallummal közlöm. Ezek 
 eredmények értelmezését segítik, önmagukban azonban nem megerősített állítások.
 \paragraph{}A Nutrition5k-n a szénhidrát torzítása a Flash-Lite-nál $+12\%$, a Sonnetnél 
 $+49\%$, a Solnál $+50\%$ volt, az OmniFood8k-n $+10\%$, $+63\%$, illetve $+45\%$, az ACETADA-n $+11\%$, $+18\%$, illetve $+27\%$. 
-A túlbecslés mindhárom modellnél a kis szénhidráttartalmú ételeken volt a legnagyobb: a 
+A túlbecslés mindhárom modellnél a kis szénhidráttartalmú ételeken volt a legnagyobb. A 
 referenciaérték szerinti alsó harmadban a Nutrition5k-n a Flash-Lite torzítása $+64\%$, a két 
 drágább modellé $+133$ és $+157\%$ között volt, az OmniFood8k-n $+149\%$, illetve $+284$ és 
 $+314\%$ között. A DFood-Tj-n ezzel szemben a Flash-Lite becsülte alul a szénhidrátot 
 ($-19\%$), és ezzel összhangban ott a drágább modellek voltak pontosabbak. Más célmennyiségekben más a 
-sorrend: energiában az OmniFood8k-n mindkét drágább modell jobb volt a Flash-Lite-nál, 
+sorrend, energiában például az OmniFood8k-n mindkét drágább modell jobb volt a Flash-Lite-nál, 
 tömegben viszont lényegesen rosszabb.
 
 \paragraph{}\Az{\ref{tab:kiegeszito_pmae}}.~táblázat a négy képes adathalmazon a három modell 
@@ -582,10 +582,10 @@ a szénhidrátbecslés skilljét (\ref{sec:kiegeszito}.~alfejezet).
 
 \begin{table}[h]
 \centering
-\caption{A döntési mérés P3\_macros-futásai (csak képes bemenet, egy kép): pMAE (\%) 
+\caption{A döntési mérés P3\_macros-futásainak pMAE-je (\%) 
 95\%-os konfidenciaintervallummal energiára, tömegre, fehérjére és zsírra, valamint a 
-szénhidrát skillje. $^{*}$A 2995-ös étel nagyságrendi hibájával 
-(\ref{sec:stabilitas}.~alfejezet); nélküle 43,6\%.}
+szénhidrát skillje (csak képes bemenet, egy kép). $^{*}$A 2995-ös étel nagyságrendi hibájával 
+(\ref{sec:stabilitas}.~alfejezet), nélküle 43,6\%.}
 \label{tab:kiegeszito_pmae}
 \small
 \setlength{\tabcolsep}{4pt}
@@ -614,7 +614,7 @@ DFood-Tj & Flash-Lite & 25{,}2 $\pm$ 2{,}1 & 19{,}8 $\pm$ 1{,}7 & 28{,}2 $\pm$ 2
 \end{table}
 
 \paragraph{}A Flash-Lite és a két drágább modell páros különbségei közül ezen a négy 
-célmennyiségen 32-ből 19 volt kimutatható: 11-ben a Flash-Lite, 8-ban a drágább modell 
+célmennyiségen 32-ből 19 volt kimutatható, ezek közül 11-ben a Flash-Lite, 8-ban a drágább modell 
 volt a pontosabb. Az OmniFood8k-n a két drágább modell energiában (Sonnet $-10{,}1$, Sol 
 $-12{,}1$ százalékpont) és zsírban ($-12{,}2$, illetve $-17{,}3$) pontosabb, tömegben 
 ($+22{,}5$, illetve $+21{,}3$) és fehérjében ($+21{,}0$, illetve $+21{,}4$) pontatlanabb 
@@ -802,7 +802,7 @@ SNAPMe & Flash-Lite & P3\_macros & 248 & 2{,}2 & 2{,}3 & 0{,}88 \\
 és a legolcsóbb volt. A medián válaszideje 2,1--2,6~s, a Sonneté 3,5--4,3~s, a Solé 
 8,1--10,3~s volt P3\_macros prompttal, vagyis a Sonnet nagyjából 1,6--1,8-szor, 
 a Sol 3,6--4,6-szor annyi ideig válaszolt, mint a Flash-Lite. A költségben 
-nagyobb a különbség: a Flash-Lite 1000 hívása 0,9--1,5~\$, a Sonneté 
+nagyobb a különbség. A Flash-Lite 1000 hívása 0,9--1,5~\$, a Sonneté 
 6,2--9,5~\$, a Solé 5,6--8,7~\$ volt, így a két drágább modell adathalmaztól 
 függően nagyjából 5--6-szor annyiba került. A Sonnet minden adathalmazon 
 valamivel drágább volt a Solnál, a Sol viszont 2,2--2,6-szor annyi ideig 
@@ -818,7 +818,7 @@ SNAPMe-n a szöveges ételleírás a költséget 0,9~\$-ról 1,1~\$-ra növelte.
 
 \paragraph{}A hívás költsége a bemeneti és a kimeneti tokenszám és a hozzájuk tartozó 
 listaár szorzatának összege, ezért egy több ételt tartalmazó étkezés becslése többe 
-kerülhet: a modell minden tételt külön felsorol, ami több kimeneti tokent jelent. A 
+kerülhet, mert a modell minden tételt külön felsorol, ami több kimeneti tokent jelent. A 
 Nutrition5k és a DFood-Tj P3\_macros-futásaiban a kimeneti tokenekre jutott a költség 
 55--72\%-a. A Nutrition5k-n a bemeneti tokenszám modellenként minden hívásnál azonos volt, 
 mert a képek mérete azonos, így ott a költség különbségei csak a kimeneti tokenszámból 
@@ -833,7 +833,7 @@ megbízhatóbbak, mint az abszolút értékek.
 \subsection{Stabilitás és a strukturált kimenet megbízhatósága}
 \label{sec:stabilitas}
 \paragraph{}A döntési mérés 17 futása összesen 5546 hívásból állt. Ezek között nem volt 
-sikertelen hívás (\ref{sec:sikertelen}.~alfejezet): minden hívás választ adott, és minden 
+sikertelen hívás (\ref{sec:sikertelen}.~alfejezet), vagyis minden hívás választ adott, és minden 
 válasz feldolgozható volt. A JSON-objektumot egyetlen válaszban sem kellett a szövegből 
 kiemelni. Újrapróbálkozásra egy hívásnál volt szükség (DFood-Tj, Flash-Lite), ott a 
 második kísérlet sikeres volt.
@@ -870,13 +870,13 @@ $E_m$ a megadott energia több mint ötszöröse & 4 & lásd a szövegben \\
 \end{tabular}
 \end{table}
 
-\paragraph{}Az alkoholos italoknál a jelzés a szabályból adódik: az alkohol energiáját 
+\paragraph{}Az alkoholos italoknál a jelzés a szabályból adódik, mert az alkohol energiáját 
 (7~kcal/g) a 4/4/9-es képlet nem tartalmazza \cite{fao2003foodenergy}. A vodkára például 
 mindhárom makrotápanyag 0~g, a megadott energia 96~kcal. A négy citromtételből háromnál a 
 megadott értékek a USDA FoodData Central nyers, héj nélküli citromra 100 grammra közölt 
 értékeinek (29~kcal, 9,3~g szénhidrát, 1,1~g fehérje, 0,3~g zsír) a tétel tömegével arányos, 
 kerekített megfelelői \cite{usda_fdc_lemon}. Ezekre a táblázati értékekre a szabály 
-ugyanúgy jelez: a makrotápanyagokból számolt energia 100 grammra 44,3~kcal. A képlet ugyanis 
+ugyanúgy jelez, mert a makrotápanyagokból számolt energia 100 grammra 44,3~kcal. Az eltérés oka, hogy a képlet 
 a teljes szénhidráttartalmat 4~kcal/g-mal számolja, holott ebből 2,8~g rost 
 \cite{usda_fdc_lemon}, amelyre 2~kcal/g, a szerves savakra pedig 3~kcal/g érvényes 
 \cite{fao2003foodenergy}. Ezért ezt a három jelzést nem tekintem hibának. A negyedik 
@@ -911,7 +911,7 @@ Ennek vizsgálatára nem indítottam új ismételt hívásokat, hanem a döntés
 felépítését használtam ki (\ref{sec:dontesi_protokoll}.~alfejezet). A döntési mérés 
 futásai a hipotézisvizsgálatba bevont ételek mellett azokat az ételeket is feldolgozták, 
 amelyeket az előmérések már felhasználtak. Ezeket a döntési mérések eredményeinek vizsgálatából kizártam, viszont 
-ezekre az ételekre így két, egymástól független becslést kaptam: az előmérés egy 
+ezekre az ételekre így két, egymástól független becslést kaptam, az előmérés egy 
 futásáét és a döntési mérés futásáét. 
 
 \paragraph{}A döntési mérés minden futásához azt az előmérési futást rendeltem, amely 
@@ -930,9 +930,9 @@ referenciaértékek átlagának százalékában, így az eredmény a pMAE-hez ha
 
 \begin{table}[h]
 \centering
-\caption{Az ismételt hívások közötti ingadozás: az ételenkénti szórás négyzetes átlaga 
+\caption{Az ismételt hívások közötti ingadozás, az ételenkénti szórás négyzetes átlaga 
 energiában és szénhidrátban, a referenciaértékek átlagának százalékában. Ételenként két 
-hívás: a döntési mérés futása és egy korábbi, azonos beállítású futás. Ételek száma: a két 
+hívás szerepel, a döntési mérés futásáé és egy korábbi, azonos beállítású futásé. Az ételek száma a két 
 futásban közös ételek száma.}
 \label{tab:konzisztencia}
 \small
@@ -972,22 +972,22 @@ volt (27,2\%).
 
 \paragraph{}Szénhidrátban az ételenkénti szórás az ACETADA-n, a DFood-Tj-n és a 
 SNAPMe-n minden modellnél legfeljebb 9,7\%, a Nutrition5k-n és az OmniFood8k-n minden 
-modellnél legalább 11,6\% volt (ACETADA: 4,6--8,2\%, DFood-Tj: 4,7--6,4\%, SNAPMe: 
-8,3--9,7\%, Nutrition5k: 11,6--18,2\%, OmniFood8k: 14,9--27,2\%). A viszonyítási alap, a 
-referenciaértékek átlaga is adathalmazonként eltér: szénhidrátban a Nutrition5k-n 
+modellnél legalább 11,6\% volt (az ACETADA-n 4,6--8,2\%, a DFood-Tj-n 4,7--6,4\%, a SNAPMe-n 
+8,3--9,7\%, a Nutrition5k-n 11,6--18,2\%, az OmniFood8k-n 14,9--27,2\%). A viszonyítási alap, a 
+referenciaértékek átlaga is adathalmazonként eltér, szénhidrátban a Nutrition5k-n 
 19,7~g, az OmniFood8k-n 21,7--22,6~g, a SNAPMe-n 30,0~g, a DFood-Tj-n 70,8~g, az 
 ACETADA-n 83,3~g. Grammban az ételenkénti szórás minden futásban 2,3 és 6,8~g közé esett.
 
 \paragraph{}A Flash-Lite hívásai temperature 0,1 beállítással futottak, a Sonnet és a Sol 
 hívásaiban a temperature nem volt megadva, ott a szolgáltató alapértelmezett értéke 
-érvényes. A Flash-Lite ingadozása nem volt kisebb a Sonnetnél: energiában és 
+érvényes. A Flash-Lite ingadozása nem volt kisebb a Sonnetnél. Energiában és 
 szénhidrátban is az ACETADA-n, a Nutrition5k-n és az OmniFood8k-n a Sonnet ételenkénti 
-szórása volt kisebb, a DFood-Tj-n a kettő 0,2 százalékponton belül egyezett. A 
-temperature hatását nem vizsgáltam: a két modell más tulajdonságokban is különbözik, így 
+szórása volt kisebb, a DFood-Tj-n pedig a kettő 0,2 százalékponton belül egyezett. A 
+temperature hatását nem vizsgáltam, és mivel a két modell más tulajdonságokban is különbözik, 
 a különbség nem tulajdonítható a temperature-nek.
 
 \paragraph{}A két hívássorozat pMAE-je ugyanazokon az ételeken egy kivétellel legfeljebb 
-7,2 százalékponttal tért el egymástól; a legnagyobb eltérés az OmniFood8k-n a Sol 
+7,2 százalékponttal tért el egymástól, a legnagyobb eltérés pedig az OmniFood8k-n a Sol 
 P3\_recipe szénhidrátbecslésénél volt. 
 Szénhidrátban az ételenkénti szórás minden futásban kisebb volt, mint a döntési mérés 
 futásának pMAE-je ugyanezen ételeken, annak 14--46\%-a.
@@ -995,7 +995,7 @@ futásának pMAE-je ugyanezen ételeken, annak 14--46\%-a.
 \paragraph{}A kivétel az OmniFood8k Sonnet-futás zsírbecslése. A korábbi futásban a 
 3734-es étel egyik tételére („Stir-fried sliced meat with green onion/vegetables”, 
 50~g, 90~kcal) a modell 6006~g zsírt adott, az étel összesített zsírbecslése 6027,2~g 
-volt (referenciaérték: 40,7~g, a döntési mérés becslése: 21,2~g). A válasz megfelelt a 
+volt (a referenciaérték 40,7~g, a döntési mérés becslése 21,2~g). A válasz megfelelt a 
 sémának, így feldolgozható volt. Ezzel az étellel az ételenkénti szórás a 
 referenciaátlag 2127,5\%-a, a korábbi futás zsír-pMAE-je 482,7\%. Nélküle 
 (49 ételen) az ételenkénti szórás 4,7\%, a döntési futás pMAE-je 60,6, a korábbié 60,3\%.
