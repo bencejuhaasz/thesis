@@ -4,9 +4,9 @@
 Az előzmények között ismertetett adathalmazok közül a Nutrition5k, az OmniFood8k, a DFood-Tj, az ACETADA, a SNAPMe
 és a NutriBench adathalmazokat tudtam beszerezni. Az adathalmazok letöltési helyének felkutatásához a DuckDuckGo webes keresőt, 
 valamint segédeszközként a Claude Opus 5.5 nagy nyelvi modellt használtam. Azt, hogy a letöltött 
-adathalmaz valóban az előzményekben ismertetett publikációhoz tartozik, minden esetben ellenőriztem: 
-vagy a letöltési oldal nevezi meg a publikációt (címét, szerzőit, arXiv- vagy DOI-azonosítóját), vagy 
-a publikáció hivatkozik a letöltési helyre. Az ASA24-ből csak hiányos változatot találtam, ezért azt nem vizsgáltam 
+adathalmaz valóban az előzményekben ismertetett publikációhoz tartozik, minden esetben ellenőriztem, 
+vagy úgy, hogy a letöltési oldal megnevezte a publikációt (címét, szerzőit, arXiv- vagy DOI-azonosítóját), vagy úgy, hogy 
+a publikáció hivatkozott a letöltési helyre. Az ASA24-ből csak hiányos változatot találtam, ezért azt nem vizsgáltam 
 tovább. A felhasznált adathalmazok letöltési helyét, licencét és a használt változatot 
 \az{\ref{tab:adathalmaz_forrasok}}.~táblázat foglalja össze. Két adathalmaz egy-egy bemeneti képét \az{\ref{fig:mintakepek}}.~ábra mutatja.
 
@@ -111,7 +111,7 @@ válaszai mentésre és kiértékelésre kerülnek.
     négyzetes átlaga a referenciaértékek átlagához viszonyítva. Mivel ételenként két hívás áll rendelkezésre, az ételenkénti 
     szórás a két becslés különbségének abszolút értéke osztva $\sqrt{2}$-vel. Az ételenkénti szórások 
     négyzetes átlaga az ismételt mérések ingadozásának bevett mérőszáma, az alanyon belüli 
-    szórás \cite{bland1996measurement}; itt az alany az étel. Így az eredmény a pMAE-hez hasonlóan
+    szórás \cite{bland1996measurement}, itt az alany az étel. Így az eredmény a pMAE-hez hasonlóan
     a referenciaértékek átlagának százalékában értelmezhető.
 \end{enumerate}
 
@@ -126,7 +126,7 @@ során.
 A becslések gépi feldolgozásához a strukturált kimeneti formátumra van szükség.
 
 \paragraph{}Három széles körben használt szolgáltató, a Google, az OpenAI és az Anthropic
-modellkínálata egyaránt három szintre tagolódik: egy olcsó, nagy tokenszám mellett is gazdaságosra tervezett
+modellkínálata egyaránt három szintre tagolódik, egy olcsó, nagy tokenszám mellett is gazdaságosra tervezett
 modellre, egy közepes árú általános modellre és egy csúcsmodellre. A kereskedelmi
 modellek felépítése és paraméterszáma nem nyilvános, ezért a modellek képességét nem a
 méretük, hanem a szolgáltató által meghatározott termékkategória és ár alapján tudom meghatározni.
@@ -190,8 +190,8 @@ ne egy feltételezett szokásos adagméretre kerekítsen.
     zsírtartalom kérésével tételenként, valamint a kimeneti szerkezet megfelelő
     bővítésével.
     \item \textbf{P3\_macros\_hint:} a P3\_macros szövege, előtte az étkezés tételeinek felsorolásával, amelyet a
-SNAPMe referenciarekordjából képeztem: a résztvevő által az étkezési naplóban kiválasztott ételek FNDDS-leírása,
-a tömegük nélkül. Ez a szöveg nem a felhasználó szabad leírása, hanem a referenciaannotációból származik.
+SNAPMe referenciarekordjából képeztem, és amely a résztvevő által az étkezési naplóban kiválasztott ételek FNDDS-leírását
+tartalmazza a tömegük nélkül. Ez a szöveg nem a felhasználó szabad leírása, hanem a referenciaannotációból származik.
     \item \textbf{NutriBench:} Csak szöveges bemenetet használó prompt. Előírja, hogy a
     leírás minden ételét és italát külön tételként kell felsorolni, a megadott
     mennyiséget kell használni (a háztartási mértékeket az adott étel jellemző
@@ -202,7 +202,7 @@ a tömegük nélkül. Ez a szöveg nem a felhasználó szabad leírása, hanem a
     külön tételként kell felsorolni. Egyetlen hívás, a kimenet azonos a P3\_macros
     kimenetével.
     \item \textbf{P3\_prep\_textcalc:} kétlépéses eljárás. Az első lépés a P3\_prep a
-    fényképen. A második lépés csak szöveget használ: az első lépés tételeit
+    fényképen. A második lépés csak szöveget használ, az első lépés tételeit
     a NutriBench-hez használt utasításba helyezi, amely a
     megadott tömegekből újra megbecsüli a tápértékeket. A végső előrejelzésben az
     energia és a makrók a második lépésből, a tömeg az első lépésből származik. A válaszidő, a tokenszám és a
@@ -220,22 +220,22 @@ a tömegük nélkül. Ez a szöveg nem a felhasználó szabad leírása, hanem a
     \item \textbf{P3\_anchor:} a P3\_macros tételenkénti utasítását háromlépéses számításra cseréli. 
     A modell előbb a tétel tömegét becsli, majd emlékezetből megadja a tétel 100 grammra 
     vonatkozó összetételét, ahogy egy tápanyagtáblázatban szerepelne (táblázatot vagy adatbázist 
-    nem kap), és ebből számolja a tápanyagokat. Az energiát az általános Atwater-faktorokkal 
-    számolja: 4~kcal/g szénhidrát, 4~kcal/g fehérje és 9~kcal/g zsír \cite{fao2003foodenergy}. 
+    nem kap), és ebből számolja a tápanyagokat. Az energiát az általános Atwater-faktorokkal, 
+    szénhidrátra és fehérjére 4~kcal/g, zsírra 9~kcal/g értékkel számolja \cite{fao2003foodenergy}. 
     A prompt ételcsoportonként a jellemző szénhidrát- és zsírtartalmat is megadja 100 grammra, 
     amelyhez a modell az értékeit viszonyíthatja.
     \item \textbf{P3\_portion:} az adag becsléséhez ismert méretű tárgyakat ad meg viszonyítási 
     alapként (tányér, evőeszköz, pohár, üdítősdoboz). A modell a tételek térfogatát becsli, és 
-    jellemző sűrűségekkel grammra váltja; a halmozott vagy részben takart ételt is figyelembe veszi, 
+    jellemző sűrűségekkel grammra váltja, a halmozott vagy részben takart ételt is figyelembe veszi, 
     és ha két méret is lehetséges, azt választja, amelyet a viszonyítási tárgyak alátámasztanak, 
     nem a szokásos adagot. A leírásmezőben meg kell neveznie a használt viszonyítási tárgyat.
     \item \textbf{P3\_check:} a modell a leírásmezőben előbb vázlatot ír minden tétel 
     tömegéről, szénhidrát-, fehérje- és zsírtartalmáról és energiájáról, majd a vázlatot négy 
-    szempont szerint ellenőrzi: a becsült energia legfeljebb kb. 15\%-kal térhet el attól, ami a 
+    szempont szerint ellenőrzi. A becsült energia legfeljebb kb. 15\%-kal térhet el attól, ami a 
     makrotápanyagokból az Atwater-faktorokkal adódik (4~kcal/g szénhidrát és fehérje, 9~kcal/g 
-    zsír \cite{fao2003foodenergy}); a három makrotápanyag grammban mért összege nem haladhatja 
+    zsír \cite{fao2003foodenergy}), a három makrotápanyag grammban mért összege nem haladhatja 
     meg a tömeget (főtt ételeknél a prompt szerint ez jellemzően a tömeg 10--40\%-a, olajoknál és 
-    zsiradékoknál legfeljebb 100\%); minden étel és ital pontosan egyszer szerepelhet; az összes 
+    zsiradékoknál legfeljebb 100\%), minden étel és ital pontosan egyszer szerepelhet, és az összes 
     tömegnek és energiának hihetőnek kell lennie a képen látható ételhez. A javításokat a leírásmezőben 
     rögzíti, a javított értékeket a tétellistába írja.
     \item \textbf{P3\_recipe\_check:} a P3\_recipe és a P3\_check egyesítése: előbb az étel 
@@ -243,7 +243,7 @@ a tömegük nélkül. Ez a szöveg nem a felhasználó szabad leírása, hanem a
     \item \textbf{P3\_density:} a P3-ból indul, és tételenként a számok előtt a következőket kéri: 
     az étel nevét, elkészítési módját, a látható hozzáadott zsiradék mértékét (nincs, kevés, 
     közepes, sok), a legközelebbi tápanyagtáblázati tételt és az étel energiasűrűségét 
-    (kcal/100~g), végül a tömegét. Energiát a modell nem ad meg: az étkezés energiáját a 
+    (kcal/100~g), végül a tömegét. Energiát a modell nem ad meg, az étkezés energiáját a 
     \texttt{benchmark.py} a válasz feldolgozásakor számolja, tételenként a tömeg és a 100 grammra 
     vonatkozó energiasűrűség szorzatának századaként, majd ezeket összegzi. A prompt 
     ételcsoportonként jellemző energiasűrűség-tartományokat is megad. 
@@ -329,7 +329,7 @@ paraméter állításával kapcsolatban.
 Egy mérési protokoll feladata rögzíteni minél több nem vizsgált paramétert azok közül,
 amelyeknek hatása van a mérésre.
 A nagy nyelvi modellek nem determinisztikus működéséből adódóan azonban nincs lehetőség
-minden ilyen paraméter rögzítésére: ugyanarra a bemenetre a modell eltérő választ adhat.
+minden ilyen paraméter rögzítésére, és ugyanarra a bemenetre a modell eltérő választ adhat.
 Ennek a véletlenszerű ingadozásnak a nagysága ugyanazon bemenetre ismételt hívásokkal becsülhető.
 
 A konfigurációs paramétereket az egyetlen, vizsgált paraméteren kívül rögzítve, azt az egyet változtatva
@@ -357,7 +357,7 @@ A JPEG-tömörítés mértékének hatását páros előméréssel vizsgáltam (
 szénhidráté 4,4 százalékponttal nagyobb volt, mint a 90-es beállítással. A különbség ekkora mintán nem kimutatható (95\%-os konfidenciaintervallum: $-3{,}2$ és $+9{,}1$, 
 illetve $-3{,}7$ és $+12{,}6$ százalékpont között), de nem utal arra, hogy az erősebb tömörítés elegendő lenne. Mivel a bemeneti tokenszám a két beállítás mellett azonos volt,
 a 90-es minőséget választottam.
-A Pillow programkönyvtár dokumentációja a 95 feletti értékeket nem javasolja: a 100-as beállítás a tömörítés egyes lépéseit kikapcsolja, ami nagy fájlméretet eredményez 
+A Pillow programkönyvtár dokumentációja a 95 feletti értékeket nem javasolja, mert a 100-as beállítás a tömörítés egyes lépéseit kikapcsolja, ami nagy fájlméretet eredményez 
 a képminőség érdemi javulása nélkül \cite{pillow_jpeg}.
 
 \paragraph{}Ha egy API-hívás hibával tér vissza (például hálózati hiba, túlterhelés vagy a kérések számának korlátozása miatt), a program legfeljebb háromszor újrapróbálkozik, 
@@ -421,8 +421,8 @@ A \texttt{benchmark.py} program minden hívásnál naplózza a bemeneti és a ki
 szolgáltató által a mérés idején közzétett listaárak alapján kiszámítja a hívás költségét dollárban. A 
 méréseket összesítően leíró kimeneti fájlban a költség mellett azért szerepel a hívásonkénti bemeneti 
 tokenszám mediánja, mert azt nagyrészt a mérés beállításai határozzák meg, így a konfigurációt jellemzi. 
-Ez a tulajdonsága a beállított és a mért paraméterek határára helyezi: közvetlenül nem hangolható a 
-mérések konfigurációja során, de azokból származó mennyiség, emellett függ a használt nagy nyelvi 
+Ez a tulajdonsága a beállított és a mért paraméterek határára helyezi, mert közvetlenül nem hangolható a 
+mérések konfigurációja során, de azokból származó mennyiség, és emellett függ a használt nagy nyelvi 
 modell tokenizálási módszerétől is. Mivel közvetlenül nem állítható be, a mért kimeneti paraméterek 
 közé sorolom. A kimeneti tokenszám ezzel szemben a modell válaszától függ. Ez a tokenkerettel felülről 
 korlátozható, hatása pedig a költségben jelenik meg. Az MAE-t és a bemeneti tokenszám mediánját a kimeneti 
@@ -441,15 +441,15 @@ hívásonként egy képpel és egy ismétléssel.
 \paragraph{}A minták az előmérésekkel azonos, seed szerinti véletlen sorrendből származnak, de 
 nagyobb elemszámmal. A futások a sorrend elejét, vagyis az előmérésekben már felhasznált ételeket 
 is tartalmazzák, ezeket azonban kizárom a hipotézisvizsgálatokból, így a tesztek egy kivétellel
-korábban nem elemzett ételeken alapulnak. A kivétel a DFood-Tj adathalmazon jelentkezik: a vizsgált 250 ételéből 25 szerepelt 
+korábban nem elemzett ételeken alapulnak. A kivétel a DFood-Tj adathalmaz, amelynek vizsgált 250 ételéből 25 szerepelt 
 az első mérési kör két próbafuttatásában, amelyek még a végső mintavételi eljárás előtt készültek, 
 más prompttal, és csak az energiát és a tömeget becsülték, a szénhidrátot nem. Ezen ételek nélkül 
 (225 páron) a különbségek kisebbek, de a következtetés nem változik: Sonnetre $-4{,}9$ ($-6{,}7$; $-3{,}1$), 
 Solra $-7{,}0$ ($-9{,}7$; $-4{,}3$) százalékpont, mindkettő Holm-korrekció után is szignifikáns. A tesztelt minta a Nutrition5k, az 
 ACETADA és a SNAPMe adathalmazon a sorrend 51--250. étele, az OmniFood8k-n a 101--300., a DFood-Tj-n a 351--600. étele, mert a DFood-Tj sorrendjének első 350 ételét egy korábbi, 
 Gemini 3.1 Flash-Lite-tal végzett előmérési futás már feldolgozta. Az előmérésekben 
-már felhasznált ételek eredményeit csak a konzisztencia vizsgálatára használom: ugyanezen ételek 
-korábbi, azonos beállítású futásainak eredményeivel vetem össze őket.
+már felhasznált ételek eredményeit csak a konzisztencia vizsgálatára használom, ugyanezen ételek 
+korábbi, azonos beállítású futásainak eredményeivel összevetve.
 
 \paragraph{}A hipotéziseket családokba soroltam (\ref{tab:hipotezisek}.~táblázat). 
 Minden összehasonlítás kétoldali páros $t$-próba a pMAE különbségére, ugyanazokon az ételeken, a standard hibát \az{\ref{sec:ertekeles}}.~alfejezetben leírt delta-módszerrel becsülve. 
@@ -475,7 +475,7 @@ valódi különbség 20\%-os valószínűségének negyede. A SNAPMe adathalmaz 
 felelt meg. A DFood-Tj-n a tesztelt minta 250 elemű, ott a 200 elemmel számolt MDD szigorúbb feltétel.
 
 \paragraph{}Az előmérések nagyszámú páros összehasonlításának áttekintéséhez segédeszközként 
-egy összesített pontszámot is használtam: adathalmazonként megszámoltam, hány összehasonlításban 
+egy összesített pontszámot is használtam. Adathalmazonként megszámoltam, hány összehasonlításban 
 volt egy konfiguráció a 95\%-os konfidenciaintervallum alapján jobb vagy rosszabb a többinél, 
 és ezt az adathalmazokra átlagoltam. Ez az áttekintés a döntési mérés hipotéziseinek 
 kiválasztását segítette. Eredményként nem közlöm, mert az eltérő konyhájú, felvételi 
@@ -512,8 +512,8 @@ A hipotézisekhez nem tartozó mennyiségeket teszt nélkül,
 \label{sec:kerdes_meres}
 \paragraph{}\Az{\ref{tab:kerdes_meres}}.~táblázat a bevezetésben megfogalmazott kérdésekhez rendeli 
 a megválaszolásukhoz használt méréseket. Döntési szempontot csak azoknál a kérdéseknél adok meg, amelyeket a döntési 
-mérés előre rögzített hipotézisként vizsgált (\ref{tab:hipotezisek}.~táblázat). A többi kérdésre a válasz leíró: 
-az eredményeket 95\%-os konfidenciaintervallummal közlöm, szignifikanciaállítás nélkül.
+mérés előre rögzített hipotézisként vizsgált (\ref{tab:hipotezisek}.~táblázat). A többi kérdésre leíró választ adok, 
+az eredményeket 95\%-os konfidenciaintervallummal, szignifikanciaállítás nélkül közlöm.
 A 3. és a 4. kérdés két, külön mérésekkel vizsgált részből áll. Ezeket a táblázat a és b betűvel különbözteti meg.
 
 \begin{table}[htbp]
@@ -579,14 +579,14 @@ Kérdés & Bemenet és konfiguráció & Adathalmaz & Elsődleges mérőszám & �
 
 \section{Az utólagos kalibráció elvetése}
 Az első mérési körben, a Gemini 3.5 Flash-Lite P3 promptos, adathalmazonként 50 ételes 
-futásában a becslések szisztematikus torzítást mutattak: 
-a nagyobb adagokat a kisebbekhez képest alulbecsülte, és az energiaértékek átlagos előjeles hibája 
+futásában a becslések szisztematikus torzítást mutattak, 
+a modell a nagyobb adagokat a kisebbekhez képest alulbecsülte, és az energiaértékek átlagos előjeles hibája 
 adathalmazonként erősen eltért. Ez a torzítás
 az ACETADA adathalmazon elhanyagolható volt (\mbox{$-1{,}6\%$}), a Nutrition5k-n
 mérsékelt (\mbox{$-11{,}1\%$}), az OmniFood8k-n viszont nagy (\mbox{$-45{,}0\%$}).
 Egy adott adathalmazon illesztett utólagos korrekció, például a becsült és a valós érték
 közötti lineáris leképezés, ugyanazon az adathalmazon képes csökkenteni ezt a rendszeres
-eltérést: az első mérési körben a kihagyásos (leave-one-out) módon illesztett lineáris
+eltérést. Az első mérési körben a kihagyásos (leave-one-out) módon illesztett lineáris
 korrekció az OmniFood8k-n az energia pMAE-jét 50,4\%-ról 32,1\%-ra csökkentette.
 Viszont amellett döntöttem, hogy ezt az elkészítendő becslést végző pipeline-ba nem fogom
 beépíteni.
