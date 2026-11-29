@@ -449,7 +449,8 @@ Solra $-7{,}0$ ($-9{,}7$; $-4{,}3$) százalékpont, mindkettő Holm-korrekció u
 ACETADA és a SNAPMe adathalmazon a sorrend 51--250. étele, az OmniFood8k-n a 101--300., a DFood-Tj-n a 351--600. étele, mert a DFood-Tj sorrendjének első 350 ételét egy korábbi, 
 Gemini 3.1 Flash-Lite-tal végzett előmérési futás már feldolgozta. Az előmérésekben 
 már felhasznált ételek eredményeit csak a konzisztencia vizsgálatára használom, ugyanezen ételek 
-korábbi, azonos beállítású futásainak eredményeivel összevetve.
+korábbi, azonos beállítású futásainak eredményeivel összevetve. A DFood-Tj döntési futásai a sorrend 51--350. ételét is 
+feldolgozták, ezek eredményeit egyik vizsgálatban sem használom.
 
 \paragraph{}A hipotéziseket családokba soroltam (\ref{tab:hipotezisek}.~táblázat). 
 Minden összehasonlítás kétoldali páros $t$-próba a pMAE különbségére, ugyanazokon az ételeken, a standard hibát \az{\ref{sec:ertekeles}}.~alfejezetben leírt delta-módszerrel becsülve. 
@@ -460,7 +461,7 @@ Ez a becslés pontosságát mutatja, a szignifikanciáról a korrigált $p$-ért
 
 \paragraph{}Az A család vizsgálatába azok az adathalmazok tartoznak, amelyeken az előmérésben 
 a szénhidrát pMAE-jében talált különbség legalább az egyik drágább modellnél elérte a 200 elemes mintán kimutatható 
-legkisebb különbséget (MDD). A szénhidrátot azért választottam, mert a cukorbetegek étkezési 
+legkisebb különbséget (minimum detectable difference, MDD). A szénhidrátot azért választottam, mert a cukorbetegek étkezési 
 inzulinadagja a szénhidráttartalomhoz igazodik \cite{ada2026soc5, amorim2024carbcounting}. Az MDD-t páros összehasonlításra a
 \begin{equation}
   \mathrm{MDD} = \left(z_{1-\alpha'/2} + z_{1-\beta}\right)\frac{\sigma_d}{\sqrt{n}}
