@@ -93,7 +93,7 @@ modell hibáját egy ilyen egyszerű becslés hibájához viszonyítja:
 \end{equation}
 ahol $m_i$ a többi étel referenciaértékének mediánja (leave-one-out medián): 
 az $i$-edik étel becslése nem használja a saját referenciaértékét. A skill $1$, ha 
-a becslés hibátlan, $0$, ha a modell nem jobb a mediánbecslésnél, és negatív, ha 
+a becslés hibátlan, $0$, ha a modell ugyanolyan pontos, mint a mediánbecslés, és negatív, ha 
 rosszabb nála.
 
 
@@ -138,7 +138,7 @@ a Flash-Lite-nál két-háromszor drágább, szénhidrátban mégsem volt pontos
 az OmniFood8k-n és az ACETADA-n a különbség legfeljebb 1,5 százalékpont volt, a SNAPMe-n nem volt kimutatható, a DFood-Tj-n pedig a 
 Flash-Lite volt a pontosabb, 4,7 (0,9; 8,5) százalékponttal.
 
-\paragraph{}A nagyobb, drágább modellek szénhidrátban nem voltak pontosabbak a Flash-Lite-nál. 
+\paragraph{}A nagyobb, drágább modellek szénhidrátban a DFood-Tj kivételével nem voltak pontosabbak a Flash-Lite-nál. 
 A Nutrition5k-n a Sonnet 18,6 (3,4; 33,8), a Sol 25,4 (11,0; 39,8), az OmniFood8k-n 
 33,1 (9,5; 56,8), illetve 19,3 (0,5; 38,2) százalékponttal nagyobb hibát adott. Az ACETADA-n a 
 különbség kisebb volt: a Sonnetnél 4,7 ($-0{,}1$; 9,4), a Solnál 7,7 (1,8; 13,5) százalékpont. 
@@ -326,7 +326,7 @@ helyett az energia hibáját $-3{,}4$ ($-6{,}7$; $-0{,}2$) százalékponttal cs�
 szénhidrátét és a zsírét nem változtatta kimutathatóan, a költséget viszont 2,16-szorosára növelte. 
 A DFood-Tj-n a felülnézeti kép a ferde helyett, illetve a két kép együtt a ferde egymagában helyett 
 egyik mért célmennyiségben sem adott kimutatható különbséget. A döntési mérés ennek megfelelően 
-hívásonként egy képet használt, a DFood-Tj-n a ferde nézetet. A ferde képet a program a képpárok 
+hívásonként egy képet használt, az OmniFood8k-n a szerzők által is használt 4. kamera képét, a DFood-Tj-n a ferde nézetet. A ferde képet a program a képpárok 
 sorrendje alapján választotta ki, abból a feltevésből, hogy egy pár kisebb azonosítójú képe a 
 felülnézet. A döntési mérés 250 tesztelt DFood-Tj-ételének képeit utólag szemrevételeztem, és 
 14 esetben, mind a 971-es azonosító alatt, a ferdének jelölt kép felülnézet volt. A nézetcímkék 
@@ -925,8 +925,7 @@ megerősítő mérés (\ref{sec:ertekeles}.~alfejezet) további 50 ételt dolgoz
 SNAPMe-n 49, mert egy étel képfájlja nem volt beolvasható (\ref{sec:sikertelen}.~alfejezet).
 
 \paragraph{}Mérőszámként az ételenkénti szórás négyzetes átlagát használom, a 
-referenciaértékek átlagának százalékában, így az eredmény a pMAE-vel azonos skálán 
-értelmezhető. Az energiára és a szénhidrátra kapott értékeket 
+referenciaértékek átlagának százalékában, így az eredmény a pMAE-hez hasonlóan értelmezhető. Az energiára és a szénhidrátra kapott értékeket 
 \az{\ref{tab:konzisztencia}}.~táblázat tartalmazza.
 
 \begin{table}[h]

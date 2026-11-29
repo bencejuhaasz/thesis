@@ -108,10 +108,11 @@ válaszai mentésre és kiértékelésre kerülnek.
     és csak a JSON-objektum szövegből való kiemelése után váltak feldolgozhatóvá.
     \item Konzisztencia: ugyanarra a bemenetre, azonos beállítással ismételt hívások
     becsléseinek eltérése. Ételenként az ismételt becslések szórása, és ezek
-    négyzetes átlaga a referenciaértékek átlagához viszonyítva. Az ételenkénti szórások 
+    négyzetes átlaga a referenciaértékek átlagához viszonyítva. Mivel ételenként két hívás áll rendelkezésre, az ételenkénti 
+    szórás a két becslés különbségének abszolút értéke osztva $\sqrt{2}$-vel. Az ételenkénti szórások 
     négyzetes átlaga az ismételt mérések ingadozásának bevett mérőszáma, az alanyon belüli 
-    szórás \cite{bland1996measurement}; itt az alany az étel. Így az eredmény a pMAE-vel
-    azonos skálán értelmezhető.
+    szórás \cite{bland1996measurement}; itt az alany az étel. Így az eredmény a pMAE-hez hasonlóan
+    a referenciaértékek átlagának százalékában értelmezhető.
 \end{enumerate}
 
 
@@ -169,7 +170,7 @@ Anthropic & csúcs & \texttt{claude-opus-5-5} & effort: low & 4,00 / 20,00 \\
 
 A Gemini 3.1-Flash-Lite modellt csak a DFood-Tj adathalmazon végzett fejlesztési mérésekben használtam.
 
-A csúcsszintet kiegészítő felső korlátként vizsgáltam. 
+A csúcsszintet kiegészítő viszonyítási pontként vizsgáltam. 
 Az Anthropic esetében minden mérésre kiválasztott adathalmazon mértem, 
 mert ott a csúcsmodell ára a középső szintnek csak a kétszerese. 
 Az OpenAI csúcsmodellje a középső szint ötszörösébe kerül, ezért költségkeret miatt csak az OmniFood8k adathalmazon mértem. 
@@ -424,7 +425,8 @@ Ez a tulajdonsága a beállított és a mért paraméterek határára helyezi: k
 mérések konfigurációja során, de azokból származó mennyiség, emellett függ a használt nagy nyelvi 
 modell tokenizálási módszerétől is. Mivel közvetlenül nem állítható be, a mért kimeneti paraméterek 
 közé sorolom. A kimeneti tokenszám ezzel szemben a modell válaszától függ. Ez a tokenkerettel felülről 
-korlátozható, hatása pedig a költségben jelenik meg.
+korlátozható, hatása pedig a költségben jelenik meg. Az MAE-t és a bemeneti tokenszám mediánját a kimeneti 
+fájl tartalmazza, a dolgozatban nem közlöm, a pontosságot a pMAE-vel és a biasszal, a költséget dollárban adom meg.
 
 \subsection{Döntési mérési protokoll}
 \label{sec:dontesi_protokoll}
@@ -450,7 +452,7 @@ már felhasznált ételek eredményeit csak a konzisztencia vizsgálatára haszn
 korábbi, azonos beállítású futásainak eredményeivel vetem össze őket.
 
 \paragraph{}A hipotéziseket családokba soroltam (\ref{tab:hipotezisek}.~táblázat). 
-Minden összehasonlítás kétoldali páros $t$-próba a pMAE különbségére, ugyanazokon az ételeken. 
+Minden összehasonlítás kétoldali páros $t$-próba a pMAE különbségére, ugyanazokon az ételeken, a standard hibát \az{\ref{sec:ertekeles}}.~alfejezetben leírt delta-módszerrel becsülve. 
 Egy különbséget akkor tekintek szignifikánsnak, ha a családon belül Holm-korrekcióval javított 
 $p$-érték kisebb, mint 0,05. A hatás nagyságát korrekció nélküli 95\%-os konfidenciaintervallummal 
 közlöm.
