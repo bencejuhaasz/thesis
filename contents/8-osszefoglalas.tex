@@ -9,8 +9,8 @@ válaszát JSON-séma szerint kéri, a becsléseket a referenciaértékekkel vet
 beállításait rögzíti. Az 50 ételes előmérések eredményei alapján előre rögzített döntési mérést 
 terveztem, amelynek hipotéziseit az előmérésben fel nem használt ételeken, Holm-korrekcióval 
 vizsgáltam. Az ételek és összetevők megnevezését leíró jelleggel értékeltem. A dolgozat a modellek és 
-a feldolgozási stratégiák értékelésére összpontosít, ezért a témabejelentőben szereplő integrált 
-implementáció helyett a mérések alapján javasolt becslési folyamatot kitekintésként \az{\ref{sec:javasolt_folyamat}}.~alfejezet írja le.
+a feldolgozási stratégiák értékelésére összpontosít, a mérések alapján javasolt becslési folyamatot pedig 
+parancssori programként valósítottam meg, ezt \az{\ref{sec:javasolt_folyamat}}.~alfejezet írja le.
 
 \section{Eredmények}
 \paragraph{}A modellek egymáshoz viszonyított pontossága adathalmazonként eltért. A döntési mérésben a Flash-Lite szénhidrát-pMAE-je 23,2 és 53,6\% között volt. Az 
@@ -52,17 +52,24 @@ legtöbb vizsgált adathalmazon szénhidrátban a drágább modelleknél is pont
 azonban ételenként nagy lehet, ezért az eredményt a felhasználónak ellenőrizhető és javítható 
 javaslatként érdemes megjeleníteni.
 
-\section{Jövőbeli tervek}
-\subsection{Javasolt becslési folyamat}
+\section{A becslési folyamat megvalósítása}
 \label{sec:javasolt_folyamat}
-\paragraph{}A javasolt folyamatban a felhasználó lefényképezi az étkezést, az alkalmazás a képet a 
+\paragraph{}A mérések alapján javasolt becslési folyamatot a \texttt{meal\_analyzer.py} parancssori Python-program 
+valósítja meg. A program egy étkezésről készült képet és opcionálisan egy rövid szöveges leírást kap. A képet a 
 mérésekkel azonos módon előkészíti, vagyis az EXIF-adatok szerint elforgatja, a hosszabbik oldalát 
 legfeljebb 1024 képpontra kicsinyíti és JPEG formátumba kódolja, majd egyetlen hívással, JSON-séma 
-szerinti válaszkéréssel elküldi a modellnek. A javasolt alapprompt a P3\_macros, mert a cukorbetegség szempontjából 
-legfontosabb szénhidrátbecslésen a P3\_recipe nem javított, és a Flash-Lite átlagos válaszidejét növelte. 
-Ha a zsírbecslés pontossága is fontos, a P3\_recipe használata indokolt lehet. A választ az alkalmazás a 
-hihetőségi szabályokkal ellenőrzi, és a felismert tételeket a becsült tömeggel és tápértékkel együtt 
-a felhasználó elé teszi, aki a tételeket és a mennyiségeket a mentés előtt javíthatja. Az alapeset a 
+szerinti válaszkéréssel elküldi a Gemini 3.5 Flash-Lite modellnek, a döntési méréssel azonos beállításokkal. 
+Az alapprompt a P3\_macros, mert a szénhidrátbecslésen, amelyhez a cukorbetegek étkezési inzulinadagja igazodik, 
+a P3\_recipe nem javított, és a Flash-Lite átlagos válaszidejét növelte. Ha a zsírbecslés pontossága is fontos, 
+kapcsolóval a P3\_recipe választható. A program a választ tételenként a becsült tömeggel, energia- és 
+makrotápanyag-tartalommal, valamint ezek összegével JSON formátumban adja vissza, minden tételnél jelzi, ha a 
+hihetőségi szabályok valamelyike teljesül, és közli a válaszidőt, a tokenszámokat és a hívás költségét. 
+A programot a Nutrition5k egy képével mindkét prompttal kipróbáltam.
+
+\section{Jövőbeli tervek}
+\subsection{Alkalmazásba építés}
+\paragraph{}Egy alkalmazásban a program kimenetét javaslatként célszerű megjeleníteni, amelyben a felhasználó a 
+tételeket és a mennyiségeket a mentés előtt javíthatja. Az alapeset a 
 szinkron feldolgozás, amelyben a felhasználó megvárja a választ, ez a Flash-Lite mért 2,1--2,6~s-os 
 medián válaszidejével elfogadható várakozást jelent. Lehetőség a háttérben végzett feldolgozás is, 
 amelyben a kérés adatbázisba kerül, és az alkalmazás értesíti a felhasználót, ha a becslés elkészült. 
