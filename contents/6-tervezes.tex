@@ -70,7 +70,7 @@ A \texttt{benchmark.py} a tesztméréseket a következő módon valósítja meg:
 Megkeresi és betölti a \texttt{loader.py} programokat az alkönyvtárakból.
 Betölti a választott adathalmazokat egy Pandas dataframe objektumba. A fájl konfigurációs változói segítségével
 lehetőség van az adathalmazok részhalmazát használni. A részhalmazok  kiválasztása egy véletlenszerű sorbarendezés után, vagy állítható tartománnyal történik. A véletlenszerű kiválasztáshoz megadható a
-reprodukálhatóság érdekében egy seed érték, valamint a méret meghatározására egy "n" paraméter szolgál, amely megadja, hogy hányadik indexig kell a kiválasztást
+reprodukálhatóság érdekében egy seed érték, valamint a méret meghatározására egy „n” paraméter szolgál, amely megadja, hogy hányadik indexig kell a kiválasztást
 végezni. A véletlenszerű sorbarendezést a numpy könyvtár végzi. 
 A DFood-Tj-n minden kép külön rekord, és egy étkezésről két kép készült, ezért ott a 
 kiválasztás egysége nem a kép, hanem az étkezés, hogy egy étkezés két képe együtt maradjon, 
@@ -144,7 +144,7 @@ modellnél alacsonyra állítottam, ahol ez állítható, hogy a szolgáltatók 
 összevethető beállítással fussanak, a válaszidő és a költség pedig korlátozott 
 maradjon. A Gemini Flash-Lite modelleknél az alapértelmezett, minimális szintet 
 használtam. Egyes előmérésekben magasabb reasoning-szintet is kipróbáltam.
-A vizsgált modelleket és beállításaikat a \ref{tab:modellek}.~táblázat foglalja össze.
+A vizsgált modelleket és beállításaikat \az{\ref{tab:modellek}}.~táblázat foglalja össze.
 
 \begin{table}[h]
 \centering
@@ -168,7 +168,7 @@ Anthropic & csúcs & \texttt{claude-opus-5-5} & effort: low & 4,00 / 20,00 \\
 \end{tabular}
 \end{table}
 
-A Gemini 3.1-Flash-Lite modellt csak a DFood-Tj adathalmazon végzett fejlesztési mérésekben használtam.
+A Gemini 3.1 Flash-Lite modellt csak a DFood-Tj adathalmazon végzett fejlesztési mérésekben használtam.
 
 A csúcsszintet kiegészítő viszonyítási pontként vizsgáltam. 
 Az Anthropic esetében minden mérésre kiválasztott adathalmazon mértem, 
@@ -392,7 +392,7 @@ a mérési protokoll segítségével:
     Azt szabályozza, hogy a nagy nyelvi modell a
     következő token kiválasztásakor mennyire véletlenszerűen választ a lehetséges tokenek
     közül.
-    \item "Reasoning" kapcsoló:
+    \item „Reasoning” kapcsoló:
     Azt szabályozza, hogy a nagy nyelvi modell a
     végső válasz előtt mennyi belső következtetést állít elő. Ezek az úgynevezett
     érvelési tokenek a válaszban nem jelennek meg, de a modell ezekre támaszkodva
@@ -435,7 +435,7 @@ nagyobb, korábban nem vizsgált mintán, előre rögzített eljárással ellen�
 mely beállítások kerüljenek a kialakítandó becslési folyamatba.
 
 \paragraph{}A vizsgált modellek a Gemini 3.5 Flash-Lite, 
-a Claude Sonnet 5.5 és a GPT-6.1 Sol, a \ref{tab:modellek}.~táblázatban szereplő beállításokkal, 
+a Claude Sonnet 5.5 és a GPT-6.1 Sol, \az{\ref{tab:modellek}}.~táblázatban szereplő beállításokkal, 
 hívásonként egy képpel és egy ismétléssel.
 
 \paragraph{}A minták az előmérésekkel azonos, seed szerinti véletlen sorrendből származnak, de 
