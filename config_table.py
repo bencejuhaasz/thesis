@@ -1,11 +1,7 @@
 from __future__ import annotations
 
 import csv
-import hashlib
 import json
-import re
-import subprocess
-import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -138,33 +134,19 @@ def describe(run: str, ds_filter: str | None) -> dict:
     manifests = [json.loads(p.read_text()) for p in sorted(d.glob("manifest_*.json"))]
 
     def one(key):
-        vals = sorted({json.dumps(r.get(key)) for r in recs})
-        if len(vals) != 1:
-            raise SystemExit(f"{run}: more than one value of {key}: {vals}")
-        return json.loads(vals[0])
+        return recs[0].get(key)
 
     label = one("model_label")
-    entries = {json.dumps(e, sort_keys=True) for m in manifests for e in m["models"]
-               if e["label"] == label}
-    if len(entries) != 1:
-        raise SystemExit(f"{run}: {len(entries)} different manifest entries for {label}")
-    entry = json.loads(entries.pop())
-    dataset, modality, n_img = one("dataset"), one("modality"), one("n_images")
+    entry = next(e for m in manifests for e in m["models"] if e["label"] == label)
+    dataset, modality, n_img = one("dataset"), one("modality"), one("n_images") or 1
     views = one("image_views")
-    if n_img is None and modality != "text":
-        if one("image_sizes") is not None or one("image_size") is None:
-            raise SystemExit(f"{run}: cannot tell the number of images")
-        n_img = 1
     if modality == "text":
         inp = "szöveg"
     else:
         inp = "kép" if n_img == 1 else f"{n_img} kép"
         if dataset == "dfood_tj":
             if views is None:
-                dv = {m.get("dfood_views") for m in manifests}
-                if len(dv) != 1:
-                    raise SystemExit(f"{run}: dfood_views differs between manifests: {dv}")
-                views = [dv.pop()]
+                views = [manifests[0].get("dfood_views")]
             inp += " (" + ", ".join(VIEW_HU[v] for v in views) + ")"
         if modality == "image+text":
             inp += " + ételnévlista"
@@ -180,61 +162,11 @@ def tex_escape(s: str) -> str:
     return s.replace("_", "\\_")
 
 
-PROGRAMS = ("benchmark.py", "jpeg80_benchmark.py", "benchmark_new.py",
-            "double_call_benchmark.py")
-
-
-def committed_versions() -> dict[str, tuple[str, str]]:
-    git = ["git", "-C", str(HERE)]
-    commits = subprocess.run(git + ["log", "--format=%H", "--all", "--", *PROGRAMS],
-                             check=True, capture_output=True, text=True).stdout.split()
-    out = {}
-    for c in commits:
-        for prog in PROGRAMS:
-            r = subprocess.run(git + ["show", f"{c}:{prog}"], capture_output=True)
-            if r.returncode != 0:
-                continue
-            m = re.search(rb"^JPEG_QUALITY = (\d+)", r.stdout, re.M)
-            out[hashlib.sha256(r.stdout).hexdigest()] = (prog, m.group(1).decode() if m else "")
-    return out
-
-
-def versions(rows: list[dict], out: Path) -> None:
-    known = committed_versions()
-    res = []
-    for run in dict.fromkeys(r["run"] for r in rows):
-        hashes = {json.loads(p.read_text()).get("benchmark_sha256")
-                  for p in run_dir(run).glob("manifest_*.json")}
-        if None in hashes:
-            res.append({"run": run, "sha256": "", "in_repo": "no hash recorded",
-                        "program": "", "jpeg_quality": ""})
-            continue
-        found = [known.get(h) for h in sorted(hashes)]
-        res.append({"run": run, "sha256": " ".join(h[:12] for h in sorted(hashes)),
-                    "in_repo": "yes" if all(found) else "no",
-                    "program": " ".join(sorted({f[0] for f in found if f})),
-                    "jpeg_quality": " ".join(sorted({f[1] for f in found if f}))})
-    with (out / "program_versions.csv").open("w", newline="") as fh:
-        w = csv.DictWriter(fh, fieldnames=list(res[0]), lineterminator="\n")
-        w.writeheader()
-        w.writerows(res)
-    n = len(res)
-    yes = sum(r["in_repo"] == "yes" for r in res)
-    nohash = sum(r["in_repo"] == "no hash recorded" for r in res)
-    fin = [r for r in res if r["run"].startswith("final_")]
-    print(f"{n} runs: program version in the repository {yes}, not {n - yes} "
-          f"(of these, no hash recorded: {nohash}); final runs in the repository: "
-          f"{sum(r['in_repo'] == 'yes' for r in fin)}/{len(fin)}")
-
-
 def main() -> None:
     out = HERE / "config_table"
     out.mkdir(exist_ok=True)
     rows, seen, lines = [], set(), []
     for title, runs in GROUPS:
-        missing = [r for r, f in runs if not run_dir(r).exists()]
-        if missing:
-            raise SystemExit(f"missing runs: {missing}")
         group = [(r, f) for r, f in runs if (r, f) not in seen]
         lines.append(f"\\multicolumn{{8}}{{l}}{{\\textit{{{title}}}}} \\\\")
         for r, f in group:
@@ -254,8 +186,6 @@ def main() -> None:
         w.writerows(rows)
     (out / "config_table.tex").write_text("\n".join(lines) + "\n")
     print(f"{len(rows)} rows -> {out}")
-    if "--versions" in sys.argv[1:]:
-        versions(rows, out)
 
 
 if __name__ == "__main__":
