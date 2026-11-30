@@ -1,24 +1,30 @@
 from __future__ import annotations
 
-import argparse
+import json
+from pathlib import Path
 
 import numpy as np
 
-import analyze as A
+RUN = Path(__file__).resolve().parent / "results" / "n50_s42_gemini_flash_lite_pre" / "results.jsonl"
+DATASETS = ["acetada", "nutrition5k", "omnifood8k"]
 
-TARGETS = ["kcal", "mass_g", "carb_g", "protein_g", "fat_g"]
+
+def pmae(p, t):
+    return 100 * np.abs(p - t).sum() / t.sum()
 
 
-def load(spec: str, target: str, dataset: str | None):
-    try:
-        _, vals = A._compare_load(spec, target, dataset)
-    except SystemExit:
-        return None
-    if len(vals) < 3:
-        return None
-    keys = sorted(vals)
-    return (np.array([vals[k][0] for k in keys]),
-            np.array([vals[k][1] for k in keys]))
+def load(dataset: str):
+    by = {}
+    for line in RUN.open():
+        r = json.loads(line)
+        if not r.get("parse_ok") or r.get("dataset") != dataset:
+            continue
+        pv, tv = r["pred"].get("kcal"), (r.get("gt") or {}).get("kcal")
+        if pv is not None and tv is not None:
+            by.setdefault(r["sample_id"], ([], tv))[0].append(float(pv))
+    keys = sorted(by)
+    return (np.array([float(np.mean(by[k][0])) for k in keys]),
+            np.array([by[k][1] for k in keys]))
 
 
 def loo_linear(p, t):
@@ -30,33 +36,8 @@ def loo_linear(p, t):
     return out
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("runs", nargs="+")
-    ap.add_argument("--dataset", default=None)
-    a = ap.parse_args()
-
-    head = " ".join(f"{'bias%_' + t:>14s}" for t in TARGETS)
-    print(f"{'run':55s} {'n':>4s} {head} {'pMAE_raw':>9s} {'pMAE_scale':>10s} {'pMAE_linear':>11s}")
-    for spec in a.runs:
-        bias, n = [], 0
-        for tg in TARGETS:
-            d = load(spec, tg, a.dataset)
-            if d is None:
-                bias.append(f"{'-':>14s}")
-                continue
-            p, t = d
-            bias.append(f"{100 * (p - t).sum() / t.sum():14.1f}")
-        d = load(spec, "kcal", a.dataset)
-        if d is None:
-            print(f"{spec:55s} {'-':>4s} {' '.join(bias)}   (no kcal)")
-            continue
-        p, t = d
-        n = len(t)
-        print(f"{spec:55s} {n:4d} {' '.join(bias)} "
-              f"{A.pmae(p, t):9.1f} {A.pmae(A._loo_scale(p, t), t):10.1f} "
-              f"{A.pmae(loo_linear(p, t), t):11.1f}")
-
-
-if __name__ == "__main__":
-    main()
+print(f"{'dataset':12s} {'n':>3s} {'kcal bias%':>10s} {'pMAE raw':>9s} {'pMAE LOO linear':>16s}")
+for ds in DATASETS:
+    p, t = load(ds)
+    print(f"{ds:12s} {len(t):3d} {100 * (p - t).sum() / t.sum():10.1f} {pmae(p, t):9.1f} "
+          f"{pmae(loo_linear(p, t), t):16.1f}")
