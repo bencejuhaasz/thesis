@@ -1,20 +1,15 @@
 from __future__ import annotations
 
-import argparse
 import json
-import sys
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
-HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE))
-import consistency as C
-import significance as sig
 import prereg_tests as P
+import significance as sig
 
-TARGETS = ["kcal", "mass_g", "carb_g", "protein_g", "fat_g"]
+HERE = Path(__file__).resolve().parent
 ARMS = sorted({r for fam in P.FAMILIES.values() for A, B, _ in fam for r in (A, B)})
 CFG_KEYS = ["max_image_side", "dfood_views", "omnifood_views", "omnifood_min_views"]
 
@@ -27,8 +22,8 @@ def signature(run_dir: Path):
     res = run_dir / "results.jsonl"
     if not res.exists():
         return None
-    df = C.load(res)
-    groups = df[C.GROUP].drop_duplicates()
+    df = sig.load_results(res)
+    groups = df[sig.GROUP].drop_duplicates()
     if len(groups) != 1:
         return None
     g = tuple(groups.iloc[0])
@@ -50,7 +45,7 @@ def signature(run_dir: Path):
 
 
 def preds(run_dir: Path, ds: str, view):
-    df = C.load(run_dir / "results.jsonl")
+    df = sig.load_results(run_dir / "results.jsonl")
     df = df[(df["repeat"] == 0) & df["parse_ok"].astype(bool)]
     out = {}
     for _, r in df.iterrows():
@@ -72,13 +67,19 @@ def excluded_units(final: str, results: Path):
     return set(order[: lo - 1]), ds, view
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--pair", nargs="*", default=[], help="FINAL=EARLIER overrides")
-    a = ap.parse_args()
-    results = HERE / "results"
-    forced = dict(p.split("=", 1) for p in a.pair)
+def pmae(p, t):
+    return 100 * np.abs(p - t).sum() / t.sum()
 
+
+def within_stats(P: np.ndarray, t: np.ndarray) -> dict:
+    sd_w = np.sqrt(P.var(axis=1, ddof=1).mean())
+    return {"meals": len(t), "within_SD": round(float(sd_w), 2),
+            "within_%": round(float(100 * sd_w / t.mean()), 1),
+            "pMAE_r0": round(float(pmae(P[:, 0], t)), 1), "pMAE_r1": round(float(pmae(P[:, 1], t)), 1)}
+
+
+def main():
+    results = HERE / "results"
     sigs = {}
     for d in sorted(results.iterdir()):
         if d.is_dir() and not d.name.startswith("final_") and "q80" not in d.name:
@@ -91,46 +92,37 @@ def main():
         g, cfg = signature(results / final)
         excl, ds, view = excluded_units(final, results)
         fp = preds(results / final, ds, view)
-        cands = [forced[final]] if final in forced else \
-            [r for r, (g2, c2) in sigs.items() if g2 == g and c2 == cfg]
-        cands = sorted(cands, key=lambda r: sorted((results / r).glob("manifest_*.json"))[0].name)
+        cands = sorted((r for r, (g2, c2) in sigs.items() if g2 == g and c2 == cfg),
+                       key=lambda r: sorted((results / r).glob("manifest_*.json"))[0].name)
         best, best_n = None, 0
         for c in cands:
             ep = preds(results / c, ds, view)
             n = sum(1 for u in excl if u in fp and u in ep)
-            print(f"{final:30s} candidate {c:45s} shared excluded meals {n}")
             if n > best_n:
                 best, best_n = c, n
         if best is None or best_n < 10:
-            print(f"{final:30s} -> no usable earlier run\n")
+            print(f"{final:30s} -> no usable earlier run")
             continue
         ep = preds(results / best, ds, view)
         units = sorted(u for u in excl if u in fp and u in ep)
         used.append({"final": final, "earlier": best, "meals": len(units)})
-        print(f"{final:30s} -> {best} ({len(units)} meals)\n")
-        for k in TARGETS:
+        print(f"{final:30s} -> {best} ({len(units)} meals)")
+        for k in sig.TARGETS:
             pairs = [(fp[u][0].get(k), ep[u][0].get(k), fp[u][1].get(k), ep[u][1].get(k)) for u in units]
             pairs = [x for x in pairs if None not in x and np.isclose(x[2], x[3], rtol=1e-6, atol=1e-6)]
             if len(pairs) < 10:
                 continue
             Pm = np.array([[x[0], x[1]] for x in pairs], float)
             t = np.array([x[2] for x in pairs], float)
-            st = C.target_stats(Pm, t, 0, np.random.default_rng(0))
-            rows.append({"final": final, "earlier": best, "dataset": ds, "target": k,
-                         **{c: st[c] for c in ("meals", "within_SD", "within_%", "RC", "RC_%",
-                                               "ICC", "identical%", "pMAE_r0", "pMAE_r1")}})
+            rows.append({"final": final, "earlier": best, "dataset": ds, "target": k, **within_stats(Pm, t)})
     out = HERE / "consistency_pairs"
     out.mkdir(exist_ok=True)
     df = pd.DataFrame(rows)
     df.to_csv(out / "consistency_pairs.csv", index=False)
     pd.DataFrame(used).to_csv(out / "pairs_used.csv", index=False)
     pd.set_option("display.width", 250)
-    if not df.empty:
-        df["final"] = df["final"].str.replace("final_", "")
-        print(df.drop(columns=["earlier"]).to_string(index=False))
-    print(f"\nwritten: {out}/consistency_pairs.csv, pairs_used.csv")
-    print("pMAE_r0 = final run, pMAE_r1 = earlier run, on the same meals")
-
+    df["final"] = df["final"].str.replace("final_", "")
+    print(df.drop(columns=["earlier"]).to_string(index=False))
 
 if __name__ == "__main__":
     main()

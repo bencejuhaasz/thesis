@@ -38,16 +38,18 @@ def unit_of(dataset: str, sid, view: str | None) -> str:
 _CACHE: dict = {}
 
 
+def load_results(res: Path) -> pd.DataFrame:
+    df = pd.DataFrame([json.loads(l) for l in res.open() if l.strip()])
+    for c in ("prompt_variant", "output_mode"):
+        df[c] = df[c].fillna("?") if c in df else "?"
+    if "repeat" not in df:
+        df["repeat"] = 0
+    return df.drop_duplicates(GROUP + ["sample_id", "repeat"], keep="last")
+
+
 def load_group(res: Path, dataset, model, prompt, output) -> pd.DataFrame | None:
     if res not in _CACHE:
-        rows = [json.loads(l) for l in res.open() if l.strip()]
-        df = pd.DataFrame(rows)
-        for c in ("prompt_variant", "output_mode"):
-            df[c] = df[c].fillna("?") if c in df else "?"
-        if "repeat" not in df:
-            df["repeat"] = 0
-        df = df.drop_duplicates(GROUP + ["sample_id", "repeat"], keep="last")
-        _CACHE[res] = (df, manifest_view(res))
+        _CACHE[res] = (load_results(res), manifest_view(res))
     df, view = _CACHE[res]
     g = df[(df["dataset"] == dataset) & (df["model_label"] == model)
            & (df["prompt_variant"] == prompt) & (df["output_mode"] == output)]
