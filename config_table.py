@@ -88,9 +88,9 @@ GROUPS: list[tuple[str, list[tuple[str, str | None]]]] = [
         ("nutrition5k_sol_med_t1000_q80_n50_s42", None),
         ("n5k_lite_macros_q90_n50_s42", None),
         ("n5k_lite_macros_q80_n50_s42", None),
-        ("kizart_results/n50_s42_gemini_flash_lite_pre", "omnifood8k"),
-        ("kizart_results/n50_s42_gemini_flash_lite_pre", "nutrition5k"),
-        ("kizart_results/n50_s42_gemini_flash_lite_pre", "acetada"),
+        ("n50_s42_gemini_flash_lite_pre", "omnifood8k"),
+        ("n50_s42_gemini_flash_lite_pre", "nutrition5k"),
+        ("n50_s42_gemini_flash_lite_pre", "acetada"),
         ("omnifood8k_1image_sol_recipe_n50_s42", None),
     ]),
     ("Döntési mérés", [(f"final_{r}", None) for r in (
@@ -108,7 +108,7 @@ VIEW_HU = {"overhead": "felülnézet", "oblique": "ferde"}
 
 
 def run_dir(run: str) -> Path:
-    return HERE / run if run.startswith("kizart_results/") else HERE / "results" / run
+    return HERE / "results" / run
 
 
 def settings(entry: dict) -> str:

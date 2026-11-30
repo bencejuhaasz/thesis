@@ -89,9 +89,9 @@ omnifood8k_lite_recipe_confirm_s42,2026-11-09,OmniFood8k,gemini-3.5-flash-lite,"
 nutrition5k_sol_med_t1000_q80_n50_s42,2026-11-02,Nutrition5k,gpt-6.1-sol,"reasoning: medium, max. 1000 token",P3_macros,kép,50,"Egyéb előmérések: megerősítő mérés, reasoning-szint, JPEG-minőség, kalibráció, konzisztencia"
 n5k_lite_macros_q90_n50_s42,2026-11-14,Nutrition5k,gemini-3.5-flash-lite,"temperature 0,1",P3_macros,kép,50,"Egyéb előmérések: megerősítő mérés, reasoning-szint, JPEG-minőség, kalibráció, konzisztencia"
 n5k_lite_macros_q80_n50_s42,2026-11-14,Nutrition5k,gemini-3.5-flash-lite,"temperature 0,1",P3_macros,kép,50,"Egyéb előmérések: megerősítő mérés, reasoning-szint, JPEG-minőség, kalibráció, konzisztencia"
-kizart_results/n50_s42_gemini_flash_lite_pre,2026-10-23,OmniFood8k,gemini-3.5-flash-lite,"temperature 0,1",P3,kép,50,"Egyéb előmérések: megerősítő mérés, reasoning-szint, JPEG-minőség, kalibráció, konzisztencia"
-kizart_results/n50_s42_gemini_flash_lite_pre,2026-10-23,Nutrition5k,gemini-3.5-flash-lite,"temperature 0,1",P3,kép,50,"Egyéb előmérések: megerősítő mérés, reasoning-szint, JPEG-minőség, kalibráció, konzisztencia"
-kizart_results/n50_s42_gemini_flash_lite_pre,2026-10-23,ACETADA,gemini-3.5-flash-lite,"temperature 0,1",P3,kép,50,"Egyéb előmérések: megerősítő mérés, reasoning-szint, JPEG-minőség, kalibráció, konzisztencia"
+n50_s42_gemini_flash_lite_pre,2026-10-23,OmniFood8k,gemini-3.5-flash-lite,"temperature 0,1",P3,kép,50,"Egyéb előmérések: megerősítő mérés, reasoning-szint, JPEG-minőség, kalibráció, konzisztencia"
+n50_s42_gemini_flash_lite_pre,2026-10-23,Nutrition5k,gemini-3.5-flash-lite,"temperature 0,1",P3,kép,50,"Egyéb előmérések: megerősítő mérés, reasoning-szint, JPEG-minőség, kalibráció, konzisztencia"
+n50_s42_gemini_flash_lite_pre,2026-10-23,ACETADA,gemini-3.5-flash-lite,"temperature 0,1",P3,kép,50,"Egyéb előmérések: megerősítő mérés, reasoning-szint, JPEG-minőség, kalibráció, konzisztencia"
 omnifood8k_1image_sol_recipe_n50_s42,2026-11-10,OmniFood8k,gpt-6.1-sol,reasoning: low,P3_recipe,kép,50,"Egyéb előmérések: megerősítő mérés, reasoning-szint, JPEG-minőség, kalibráció, konzisztencia"
 final_n5k_lite_macros,2026-11-12,Nutrition5k,gemini-3.5-flash-lite,"temperature 0,1",P3_macros,kép,250,Döntési mérés
 final_n5k_lite_recipe,2026-11-12,Nutrition5k,gemini-3.5-flash-lite,"temperature 0,1",P3_recipe,kép,250,Döntési mérés
