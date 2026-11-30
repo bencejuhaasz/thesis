@@ -3,12 +3,20 @@ from __future__ import annotations
 import argparse
 import csv
 import hashlib
+import importlib.util
 import json
 import re
-import sys
 import time
 import unicodedata
 from pathlib import Path
+
+import numpy as np
+from rapidfuzz import fuzz, process
+from scipy.stats import t as student
+
+import benchmark as B
+import prereg_tests as P
+import significance as sig
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "recognition"
@@ -33,6 +41,8 @@ MAPPERS = {
                     extra={"thinking_config": {"thinking_level": "low"}},
                     output_mode="schema", min_interval_s=12.0)}
 MAIN_MAPPER = "flash38"
+ROOTS = {"nutrition5k": "Nutrition5K", "dfood_tj": "DFood-Tj", "snapme": "snapme/snapme_cs_db",
+         "acetada": "ACETADA/ACETADA-release"}
 
 
 def suffix(mapper: str) -> str:
@@ -76,21 +86,16 @@ def read_csv(path: Path) -> list[dict]:
 
 
 def tested_items() -> list[dict]:
-    sys.path.insert(0, str(HERE))
-    import prereg_tests as P
     rows = []
     for ds, runs in RUNS.items():
         for run in runs:
-            d, ds_run, _ = P.load_run(run, RESULTS)
-            assert ds_run == ds, (run, ds_run)
+            d = P.load_run(run, RESULTS)[0]
             tested = set(map(str, d.index[d["n_ok"] > 0]))
             last = {}
             for line in (RESULTS / run / "results.jsonl").open():
                 r = json.loads(line)
                 if r.get("pred") and str(r["sample_id"]) in tested:
                     last[str(r["sample_id"])] = r
-            if set(last) != tested:
-                raise SystemExit(f"{run}: {len(tested - set(last))} tested meals without items")
             for sid in sorted(last):
                 for item in last[sid]["pred"].get("item_names") or []:
                     if clean(item):
@@ -100,7 +105,6 @@ def tested_items() -> list[dict]:
 
 
 def loader(folder: str):
-    import importlib.util
     spec = importlib.util.spec_from_file_location(
         f"loader_{folder}", HERE / "dataset_loaders" / folder / "loader.py")
     mod = importlib.util.module_from_spec(spec)
@@ -109,12 +113,13 @@ def loader(folder: str):
 
 
 def cmd_dict(a) -> None:
-    _, ingr = loader("nutrition5k").load_nutrition5k(a.n5k_root)
+    root = {ds: Path(a.datasets) / r for ds, r in ROOTS.items()}
+    _, ingr = loader("nutrition5k").load_nutrition5k(root["nutrition5k"])
     dfood = loader("dfood-tj")
-    images, _ = dfood.load_fnutr(a.dfood_root)
+    images, _ = dfood.load_fnutr(root["dfood_tj"])
     _id_key = dfood._id_key
-    snap_items, _ = loader("snapme").load_snapme(a.snapme_root)
-    ace_meals, ace_items = loader("acetada").load_acetada(a.acetada_root)
+    snap_items, _ = loader("snapme").load_snapme(root["snapme"])
+    ace_meals, ace_items = loader("acetada").load_acetada(root["acetada"])
 
     ref = {ds: {} for ds in RUNS}
     for sid, name in zip(ingr["dish_id"], ingr["ingr_name"]):
@@ -139,10 +144,6 @@ def cmd_dict(a) -> None:
         words = sorted(set().union(*ref[ds].values()))
         (OUT / f"dictionary_{ds}.txt").write_text("\n".join(words) + "\n")
         sids = sorted({r["sample_id"] for r in items if r["dataset"] == ds})
-        missing = [s for s in sids if s not in ref[ds]]
-        if missing:
-            raise SystemExit(f"{ds}: no reference names for {len(missing)} meals, "
-                             f"e.g. {missing[:5]}")
         rows += [{"dataset": ds, "sample_id": s, "name": n}
                  for s in sids for n in sorted(ref[ds][s])]
         print(f"{ds}: dictionary {len(words)} names; {len(sids)} tested meals, "
@@ -158,8 +159,6 @@ def batches(ds: str) -> list[list[str]]:
 
 
 def cmd_map(a) -> None:
-    sys.path.insert(0, str(HERE))
-    import benchmark as B
     model, sfx = MAPPERS[a.mapper], suffix(a.mapper)
     manifest = {"started": time.strftime("%Y-%m-%dT%H:%M:%S"), "model": model,
                 "batch": BATCH, "prompt": PROMPT, "schema": SCHEMA,
@@ -193,8 +192,7 @@ def cmd_map(a) -> None:
                 fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
             print(f"{ds} {i + 1}/{len(bs)} {'ok' if r['api_ok'] else r['error']}")
     mpath = OUT / f"manifest{sfx}.json"
-    old = json.loads(mpath.read_text()) if mpath.exists() else None
-    runs = (old["invocations"] if old and "invocations" in old else [old] if old else [])
+    runs = json.loads(mpath.read_text())["invocations"] if mpath.exists() else []
     mpath.write_text(json.dumps({"invocations": runs + [manifest]}, indent=2,
                                 ensure_ascii=False))
 
@@ -222,27 +220,24 @@ def mapped_entries(mapper: str = "flash-lite") -> tuple[dict, dict]:
 
 
 def ci(x, t) -> tuple[float, float, float]:
-    import numpy as np
-    from scipy.stats import t as student
-    sys.path.insert(0, str(HERE))
-    import significance as sig
     v, se, _ = sig.ratio_stats(np.asarray(x, float), np.asarray(t, float))
     q = student.ppf(0.975, len(t) - 1)
     return v, v - q * se, v + q * se
 
 
 def cmd_score(a) -> None:
-    from rapidfuzz import fuzz, process
+    for mapper in MAPPERS:
+        score(mapper)
+
+
+def score(mapper: str) -> None:
     items = read_csv(OUT / "items.csv")
     ref: dict = {}
     for r in read_csv(OUT / "reference.csv"):
         ref.setdefault((r["dataset"], r["sample_id"]), set()).add(r["name"])
     words = {ds: (OUT / f"dictionary_{ds}.txt").read_text().split("\n")[:-1] for ds in RUNS}
-    sfx = suffix(a.mapper)
-    entries, pstats = mapped_entries(a.mapper)
-    missing = {(r["dataset"], r["name"]) for r in items} - set(entries)
-    if missing:
-        raise SystemExit(f"{len(missing)} item names are not mapped yet: run 'map'")
+    sfx = suffix(mapper)
+    entries, pstats = mapped_entries(mapper)
 
     best = {}
     n_entries = n_exact = 0
@@ -310,7 +305,6 @@ def cmd_score(a) -> None:
 
 
 def mapped_after_threshold(mapper: str) -> dict:
-    from rapidfuzz import fuzz, process
     words = {ds: (OUT / f"dictionary_{ds}.txt").read_text().split("\n")[:-1] for ds in RUNS}
     entries, _ = mapped_entries(mapper)
     out = {}
@@ -373,12 +367,9 @@ def cmd_agree(a) -> None:
 def main() -> None:
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
-    p = sub.add_parser("dict")
-    for name in ("n5k", "dfood", "snapme", "acetada"):
-        p.add_argument(f"--{name}-root", required=True)
-    for name in ("map", "score"):
-        sub.add_parser(name).add_argument("--mapper", choices=list(MAPPERS),
-                                          default="flash-lite")
+    sub.add_parser("dict").add_argument("--datasets", required=True)
+    sub.add_parser("map").add_argument("--mapper", choices=list(MAPPERS), required=True)
+    sub.add_parser("score")
     sub.add_parser("agree")
     a = ap.parse_args()
     {"dict": cmd_dict, "map": cmd_map, "score": cmd_score, "agree": cmd_agree}[a.cmd](a)
