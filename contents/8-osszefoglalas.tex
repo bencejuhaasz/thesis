@@ -71,14 +71,15 @@ A programot a Nutrition5k egy képével mindkét prompttal kipróbáltam.
 \paragraph{}Egy alkalmazásban a program kimenetét javaslatként célszerű megjeleníteni, amelyben a felhasználó a 
 tételeket és a mennyiségeket a mentés előtt javíthatja. Az alapeset a 
 szinkron feldolgozás, amelyben a felhasználó megvárja a választ, ez a Flash-Lite mért 2,1--2,6~s-os 
-medián válaszidejével elfogadható várakozást jelent. Lehetőség a háttérben végzett feldolgozás is, 
+medián válaszidejével elfogadható várakozást jelent. Lehetőség a háttérben, egy szerveren végzett feldolgozás is, 
 amelyben a kérés adatbázisba kerül, és az alkalmazás értesíti a felhasználót, ha a becslés elkészült. 
 Ez a lassabb modelleknél vagy rossz hálózati kapcsolat esetén lehet előnyös.
-Egy kérés feldolgozásának ideje szinte teljes egészében a szolgáltató válaszára való várakozás, 
-az alkalmazás szerverén végzett számítás ehhez képest elhanyagolható. Ezért érdemes a kéréseket 
-a szerveren nem blokkoló módon, aszinkron hálózati hívásokkal vagy egy kérési sor segítségével 
-kezelni, így a szerver egy válaszra várva is fogadhat és továbbíthat újabb kéréseket, és kevés 
-erőforrással egyszerre sok felhasználót szolgálhat ki.
+Mivel a szerveren csak a kép átméretezése és kódolása, valamint a válasz feldolgozása történik, 
+egy kérés feldolgozási idejének döntő része a szolgáltató válaszára való várakozás. Ezért érdemes 
+a kéréseket nem blokkoló módon, aszinkron hálózati hívásokkal vagy egy kérési sor 
+segítségével kezelni, így egy szerverfolyamat a válaszokra várva is fogadhat újabb kéréseket, és a 
+párhuzamosan kiszolgálható kérések számát elsősorban a szolgáltató rate limitje
+szabja meg, nem a szerver processzoridő-kapacitása.
 
 \subsection{További vizsgálatok}
 \paragraph{}A mérések adathalmazokon készültek, ezért a következő lépés az alkalmazás leendő 
@@ -89,16 +90,16 @@ ingadozáson, és a konfidenciaintervallumokat a résztvevőnkénti csoportosít
 kiszámítani. A csúcsszintű modellek teljes körű mérése, valamint a képen látható ismert méretű 
 tárgyak és a felhasználó által megadott adag felhasználása szintén további vizsgálatot igényel.
 
-\paragraph{}\Az{\ref{sec:felismeres}}.~alfejezetben vizsgált tételnév-egyezés több irányban folytatható. 
-Mivel az ACETADA-n és a SNAPMe-n a mérőszámok 
-a két leképezéssel 10,5--16,7 százalékponttal eltértek, a következő lépés a leképezések kézi ellenőrzése lenne a tételnevek egy véletlen mintáján, amelyből kiderülne, melyik leképezés áll közelebb a helyes megfeleltetéshez. A DFood-Tj-n a 
-tételnevek többségéhez egyik leképezés sem rendelt szótári elemet, ezért érdemes lenne a promptban megadni, hogy a modell 
-elkészített fogásokat vagy összetevőket nevezzen meg, és megvizsgálni, hogyan változik ezzel az egyezés. A lefedettség a 
-kihagyott referencianeveket, a találati arány a referenciában nem szereplő tételeket méri, ezért a modellek összehasonlítását 
-egyszerűsítené egy a kettőt egy számban mutató mérőszám, például a Sterling és társai által is használt Jaccard-index \cite{sterling2026vlm}. 
-Az ételenkénti értékek eloszlása pedig azt mutatná meg, hogy az átlagos értéket néhány étel vagy az ételek többsége határozza meg. 
-A modellek közötti különbségek \az{\ref{sec:ertekeles}}.~alfejezetben leírt páros összehasonlítással statisztikailag is 
-vizsgálhatók. Egy kézzel ellenőrzött mintán a referencianevek hiányosságai is elválaszthatók lennének a modellek hibáitól, mivel 
-Sterling és társai a Nutrition5k összetevőlistáit az összetettebb ételeknél gyakran hiányosnak találták. Végül ételenként 
-megvizsgálható lenne, hogy a helyesen megnevezett ételeknél kisebb-e a tápértékbecslés hibája, ez azonban csak leíró 
-összefüggést mutatna, oksági összefüggést nem.
+\paragraph{}\Az{\ref{sec:felismeres}}.~alfejezetben vizsgált tételnév-egyezés folytatásának első lépése 
+a leképezések kézi ellenőrzése lenne a tételnevek egy véletlen mintáján, mert az ACETADA-n és a SNAPMe-n 
+a mérőszámok a két leképezéssel 10,5--16,7 százalékponttal eltértek. Egy ilyen mintán kiderülne, melyik 
+leképezés áll közelebb a helyes megfeleltetéshez, és a referencianevek hiányosságai is elválaszthatók 
+lennének a modellek hibáitól, mivel Sterling és társai a Nutrition5k összetevőlistáit az összetettebb 
+ételeknél gyakran hiányosnak találták. A DFood-Tj-n a tételnevek többségéhez egyik leképezés sem rendelt 
+szótári elemet, ezért ott a promptban meg kellene adni, hogy a modell elkészített fogásokat vagy 
+összetevőket nevezzen meg. A kiértékelés kiegészíthető a lefedettséget és a találati arányt egy számban 
+összefoglaló Jaccard-indexszel, amelyet Sterling és társai is használtak \cite{sterling2026vlm}, az 
+ételenkénti értékek eloszlásával, amely megmutatná, hogy az átlagot néhány étel vagy az ételek többsége 
+határozza meg, valamint a modellek \az{\ref{sec:ertekeles}}.~alfejezetben leírt páros összehasonlításával. 
+Ételenként azt is meg lehetne vizsgálni, hogy a helyesen megnevezett ételeknél kisebb-e a 
+tápértékbecslés hibája, ez azonban csak leíró összefüggést mutatna.
