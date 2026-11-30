@@ -1,16 +1,15 @@
 from __future__ import annotations
 
-import sys
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
+from scipy.stats import t as _t
+
+import prereg_tests as P
+import significance as sig
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE))
-import significance as sig
-import prereg_tests as P
-from scipy.stats import t as _t
 
 TARGETS = ["kcal", "mass_g", "carb_g", "protein_g", "fat_g"]
 ARMS = sorted({r for fam in P.FAMILIES.values() for A, B, _ in fam for r in (A, B)})
@@ -19,6 +18,7 @@ PAIRS = ([(f"final_{d}_lite_macros", f"final_{d}_{o}_macros", k)
           for d in ("n5k", "omni", "acetada", "dfood") for o in ("sonnet", "sol") for k in OTHER]
          + [(f"final_{d}_sonnet_macros", f"final_{d}_sol_macros", k)
             for d in ("n5k", "omni", "acetada", "dfood") for k in TARGETS])
+OUTLIER = ("final_dfood_sonnet_macros", "2995", "fat_g")
 
 
 def ci(v, se, n):
@@ -90,19 +90,15 @@ def main():
     pairs.to_csv(out / "pairs.csv", index=False)
     ops.to_csv(out / "ops.csv", index=False)
 
+    run, sample, k = OUTLIER
+    d = cache[run][0]
+    _, x, t = sig.metric_arrays(d[d.index.astype(str) != sample], k, "pMAE")
+    print(f"{run} {k} pMAE without meal {sample}: {sig.ratio_stats(x, t)[0]:.1f} (n = {len(t)})")
+
     pd.set_option("display.width", 250)
-    short = lambda s: s.str.replace("final_", "")
-    a2 = acc.copy(); a2["run"] = short(a2["run"])
-    for k in ("carb_g", "kcal"):
-        print(f"\n=== {k} (tested positions)")
-        print(a2[a2.target == k].drop(columns=["target"]).round(2).to_string(index=False))
-    p2 = pairs.copy(); p2["A"] = short(p2["A"]); p2["B"] = short(p2["B"])
-    print("\n=== paired differences, descriptive (Delta = B - A, pp; negative = B more accurate)")
-    print(p2.round(2).to_string(index=False))
-    o2 = ops.copy(); o2["run"] = short(o2["run"])
-    print("\n=== operations")
-    print(o2.round(3).to_string(index=False))
-    print(f"\nwritten: {out}/accuracy.csv, pairs.csv, ops.csv")
+    for name, df in (("accuracy", acc), ("pairs", pairs), ("ops", ops)):
+        print(f"\n{name}")
+        print(df.replace(r"^final_", "", regex=True).round(2).to_string(index=False))
 
 
 if __name__ == "__main__":
