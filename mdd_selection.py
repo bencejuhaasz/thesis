@@ -29,10 +29,9 @@ RUNS = {
 def load(run: str) -> dict:
     out = {}
     for line in (RESULTS / run / "results.jsonl").open():
-        if line.strip():
-            r = json.loads(line)
-            if r.get("parse_ok"):
-                out[str(r["sample_id"])] = r
+        r = json.loads(line)
+        if r.get("parse_ok"):
+            out[str(r["sample_id"])] = r
     return out
 
 
