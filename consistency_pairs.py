@@ -93,6 +93,7 @@ def main():
         fp = preds(results / final, ds, view)
         cands = [forced[final]] if final in forced else \
             [r for r, (g2, c2) in sigs.items() if g2 == g and c2 == cfg]
+        cands = sorted(cands, key=lambda r: sorted((results / r).glob("manifest_*.json"))[0].name)
         best, best_n = None, 0
         for c in cands:
             ep = preds(results / c, ds, view)
