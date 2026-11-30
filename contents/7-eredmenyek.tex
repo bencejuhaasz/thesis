@@ -350,19 +350,14 @@ képest 6,3 (0,6; 11,9) százalékponttal növelte. A változatot ezután nem ha
 
 \begin{table}[p]
 \centering
-\caption{A bemenet és a feldolgozás változatainak páros különbsége, százalékpontban (energia, 
-szénhidrát és zsír pMAE), valamint a költség és a válaszidő-medián aránya, 50 ételen 
-(a SNAPMe-n 49). A bemenet a P3\_prep\_textcalc második lépésének kivételével csak kép. Negatív 
-érték esetén a felsorolt változat a pontosabb. Zárójelben a 95\%-os konfidenciaintervallum. A P3 és a 
-P3\_density makrotápanyagot nem becsül. A DFood-Tj Gemini 3.5 Flash-Lite P3-futásainál a program a költséget még nem 
-rögzítette, ezért azt a rögzített tokenszámokból, a többi Gemini 3.5 Flash-Lite futással azonos árakkal számoltam. A P3\_density DFood-Tj-sorában a 350 ételes P3-futásból a P3\_density-futással közös 
-első 50 étel szerepel. Minden hívás sikeres volt.}
+\caption{A bemenet és a feldolgozás változatainak páros különbsége pMAE százalékpontban, valamint a változat 
+és a viszonyított futás étkezésenkénti átlagos költségének, illetve medián válaszidejének hányadosa. Negatív 
+érték esetén a felsorolt változat a pontosabb. Zárójelben a 95\%-os konfidenciaintervallum.}
 \label{tab:elomeres_eljarasok}
 {\linespread{1}\selectfont\footnotesize\setlength{\tabcolsep}{2.5pt}
 \begin{tabular}{>{\raggedright\arraybackslash}p{3.3cm}lllll}
 \hline
 Változat & Energia & Szénhidrát & Zsír & Költség & Válaszidő \\
- & & & & ($\times$) & ($\times$) \\
 \hline
 \multicolumn{6}{l}{\textit{Több nézet (Flash-Lite)}} \\
 OmniFood8k: 6 kép, nem 1 (P3\_macros) & $-$3,4 ($-$6,7; $-$0,2) & 5,9 ($-$1,9; 13,7) & $-$2,2 ($-$5,1; 0,8) & 2,16 & 1,58 \\
@@ -406,8 +401,7 @@ hipotéziscsalád, amelyet a döntési mérés a Flash-Lite-on vizsgált.
 
 \begin{table}[p]
 \centering
-\caption{Az előmérés eredményei a NutriBench-en (csak szöveges bemenet, NutriBench prompt, 
-ugyanaz az 50 leírás). Minden hívás sikeres volt. Zárójelben a 95\%-os konfidenciaintervallum.}
+\caption{Az előmérés eredményei a NutriBench-en. Zárójelben a 95\%-os konfidenciaintervallum.}
 \label{tab:elomeres_nutribench}
 {\linespread{1}\selectfont\small\setlength{\tabcolsep}{3.5pt}
 \begin{tabular}{lllll}
@@ -700,8 +694,8 @@ leírtak szerint számoltam.
 \end{itemize}
 Az ACETADA egyik ételénél mindhárom becslő modell, a SNAPMe egyik ételénél a Flash-Lite nem 
 sorolt fel tételt, mert a válaszuk szerint a képen nem látszott étel. A modellek leírása 
-szerint az ACETADA-képen színkalibráló kártya, a SNAPMe-képen üres kulacs látható. Ezekhez az ételekhez nincs tételnév, 
-ezért egyik mérőszámban sem szerepelnek, így az ACETADA-n 199, a SNAPMe-n 198 étel maradt. Az 
+szerint az ACETADA-képen színkalibráló kártya, a SNAPMe-képen üres kulacs látható. Ezekhez az adathalmaz-rekordokhoz
+nem adtak meg tételnevet a készítők, ezért egyik mérőszámban sem szerepelnek. Így az ACETADA-n 199, a SNAPMe-n 198 vizsgálható étel maradt. Az 
 eredményeket \az{\ref{tab:felismeres}}.~táblázat tartalmazza.
 
 \begin{table}[h]
