@@ -1,10 +1,4 @@
-import contextlib
-import io
-import sys
-import tempfile
 from pathlib import Path
-
-import pandas as pd
 
 import ci
 import significance as sig
@@ -35,14 +29,6 @@ RUNS = {
 }
 
 
-def ci_tables(runs):
-    with tempfile.TemporaryDirectory() as tmp:
-        sys.argv = ["ci.py", "--results", str(RESULTS), "--runs", *runs, "--out", tmp]
-        with contextlib.redirect_stdout(io.StringIO()):
-            ci.main()
-        return (pd.read_csv(Path(tmp) / "summary_ci.csv").set_index("run"),
-                pd.read_csv(Path(tmp) / "ci_long.csv"))
-
 
 def load(summ, run):
     s = summ.loc[run]
@@ -59,11 +45,11 @@ def interval(v, lo, hi, n):
     return f"{v:.{n}f} ({lo:.{n}f}; {hi:.{n}f})"
 
 
-summ, long = ci_tables([r for rs in RUNS.values() for r in rs if r])
+summ = ci.ci_table([r for rs in RUNS.values() for r in rs if r], RESULTS)
 for ds, rs in RUNS.items():
     base = load(summ, rs[0])
     t = base["t_carb_g"].dropna().to_numpy(float)
-    guess = long[(long.run == rs[0]) & (long.metric == "carb_g_skill")].guess_pMAE.iloc[0]
+    guess = summ.loc[rs[0], "carb_g_guess_pMAE"]
     print(f"\n== {ds}: meals {len(t)}, carb reference SD/mean {t.std() / t.mean():.2f}, "
           f"leave-one-out median guess carb pMAE {guess:.1f}")
     print(f"{'model':22s} {'energy pMAE':20s} {'carb pMAE':20s} {'carb skill':22s} {'USD/1000':>8s}  "

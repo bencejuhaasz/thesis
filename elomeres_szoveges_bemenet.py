@@ -1,10 +1,4 @@
-import contextlib
-import io
-import sys
-import tempfile
 from pathlib import Path
-
-import pandas as pd
 
 import ci
 import significance as sig
@@ -23,13 +17,6 @@ HINT = [("Flash-Lite", "snapme_lite_macros_n50_s42", "snapme_lite_hint_n50_s42")
         ("Sol", "snapme_sol_macros_n50_s42", "snapme_sol_hint_n50_s42")]
 
 
-def ci_summary(runs):
-    with tempfile.TemporaryDirectory() as tmp:
-        sys.argv = ["ci.py", "--results", str(RESULTS), "--runs", *runs, "--out", tmp]
-        with contextlib.redirect_stdout(io.StringIO()):
-            ci.main()
-        return pd.read_csv(Path(tmp) / "summary_ci.csv").set_index("run")
-
 
 def load(summ, run):
     s = summ.loc[run]
@@ -47,7 +34,7 @@ def interval(v, lo, hi, n):
     return f"{v:.{n}f} ({lo:.{n}f}; {hi:.{n}f})"
 
 
-summ = ci_summary([r for _, r in NUTRIBENCH])
+summ = ci.ci_table([r for _, r in NUTRIBENCH], RESULTS)
 base = load(summ, NUTRIBENCH[0][1])
 print("NutriBench (* = 95% CI without 0)")
 print(f"{'model':22s} {'energy pMAE':20s} {'carb pMAE':20s} {'carb skill':20s} {'USD/1000':>8s}  "
@@ -61,7 +48,7 @@ for name, run in NUTRIBENCH:
           f"{interval(s.carb_g_skill, s.carb_g_skill_CI_low, s.carb_g_skill_CI_high, 2):20s} "
           f"{1000 * s.cost_usd / s.calls:8.2f}  {diffs[0]:24s} {diffs[1]:24s}")
 
-summ = ci_summary([r for _, a, b in HINT for r in (a, b)])
+summ = ci.ci_table([r for _, a, b in HINT for r in (a, b)], RESULTS)
 print("\nSNAPMe, P3_macros_hint - P3_macros (* = 95% CI without 0)")
 print(f"{'model':12s} {'fat':26s} {'carb':26s}")
 for name, a, b in HINT:

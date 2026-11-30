@@ -9,34 +9,12 @@ import numpy as np
 import pandas as pd
 from scipy.stats import t as _student_t
 
-HERE = Path(__file__).resolve().parent
 TARGETS = ["kcal", "mass_g", "carb_g", "protein_g", "fat_g"]
 GROUP = ["dataset", "model_label", "prompt_variant", "output_mode"]
-
-P_METHOD = "Student t, df = n - 1"
 
 
 def p_two_sided(z, n):
     return float(2 * _student_t.sf(abs(z), max(n - 1, 1)))
-
-
-def read_summaries(paths: list[str]) -> pd.DataFrame:
-    frames = []
-    for s in paths:
-        p = Path(s)
-        df = pd.read_csv(p, dtype=str, keep_default_na=False)
-        if "run" not in df.columns:
-            df.insert(0, "run", p.resolve().parent.name)
-        df["_source"] = str(p)
-        frames.append(df)
-    return pd.concat(frames, ignore_index=True)
-
-
-def results_path(run: str, source: str, results_dir: Path) -> Path | None:
-    for c in (results_dir / run / "results.jsonl", Path(source).resolve().parent / "results.jsonl"):
-        if c.exists():
-            return c
-    return None
 
 
 def manifest_view(res: Path) -> str | None:
@@ -132,10 +110,6 @@ def metric_arrays_all(d: pd.DataFrame, k: str):
     return sub.index, np.abs(z - t), t
 
 
-def mname(k, kind):
-    return f"{k}_pMAE%" if kind == "pMAE" else f"{k}_bias%"
-
-
 def paired(dA: pd.DataFrame, dB: pd.DataFrame, k: str, kind: str, min_common: int):
     a, b = metric_arrays(dA, k, kind), metric_arrays(dB, k, kind)
     if a is None or b is None:
@@ -162,9 +136,3 @@ def paired(dA: pd.DataFrame, dB: pd.DataFrame, k: str, kind: str, min_common: in
     z = dlt / se_d if se_d > 0 else (0.0 if abs(dlt) < 1e-9 else float("nan"))
     return {"n_common": len(t), "A": vA, "B": vB, "delta_pp": dlt, "SE_diff_paired": se_d,
             "p_paired": p_two_sided(z, len(t)) if z == z else float("nan")}
-
-
-def stars(p):
-    if p != p:
-        return ""
-    return "***" if p < 0.001 else "**" if p < 0.01 else "*" if p < 0.05 else "." if p < 0.1 else ""
