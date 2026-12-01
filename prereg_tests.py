@@ -22,6 +22,8 @@ FAMILIES = {
            ("final_n5k_lite_macros", "final_n5k_lite_recipe", "carb_g")],
     "C3": [("final_omni_sol_macros", "final_omni_sol_recipe", "fat_g")],
 }
+FIRST_ROUND_DFOOD = ["both_dfood_tj_n50_s42_gemini_flash_lite_pre",
+                     "overhead_dfood_tj_n50_s42_gemini_flash_lite_pre"]
 
 
 def load_run(run: str, results: Path):
@@ -91,6 +93,24 @@ def main():
     df.to_csv(out / "prereg_tests.csv", index=False)
     pd.set_option("display.width", 250)
     print(df.drop(columns="A").replace(r"^final_", "", regex=True).round(3).to_string(index=False))
+
+    first = set()
+    for run in FIRST_ROUND_DFOOD:
+        res = results / run / "results.jsonl"
+        view = sig.manifest_view(res)
+        for line in res.open():
+            r = json.loads(line)
+            first.add(sig.unit_of(r["dataset"], r["sample_id"], view))
+    fam = df[df["family"] == "A"].set_index("B")
+    dA = cache["final_dfood_lite_macros"][0]
+    dfood = ["final_dfood_sonnet_macros", "final_dfood_sol_macros"]
+    for B in dfood:
+        dB = cache[B][0]
+        r = test(dA[~dA["unit"].isin(first)], dB[~dB["unit"].isin(first)], "carb_g")
+        fam.loc[B, list(r)] = list(r.values())
+    fam["p_holm"] = holm(fam["p"])
+    print(f"\nfamily A without the {len(first & set(dA['unit']))} DFood-Tj meals of the first-round trial runs")
+    print(fam.loc[dfood, ["n_pairs", "delta_pp", "CI_lo", "CI_hi", "p_holm"]].round(3).to_string())
 
 
 if __name__ == "__main__":
