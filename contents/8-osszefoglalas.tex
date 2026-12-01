@@ -58,12 +58,41 @@ valósítja meg. A program egy étkezésről készült képet és opcionálisan 
 mérésekkel azonos módon előkészíti, vagyis az EXIF-adatok szerint elforgatja, a hosszabbik oldalát 
 legfeljebb 1024 képpontra kicsinyíti és JPEG formátumba kódolja, majd egyetlen hívással, JSON-séma 
 szerinti válaszkéréssel elküldi a Gemini 3.5 Flash-Lite modellnek, a döntési méréssel azonos beállításokkal. 
-Az alapprompt a P3\_macros, mert a szénhidrátbecslésen, amelyhez a cukorbetegek étkezési inzulinadagja igazodik \cite{ada2026soc5, amorim2024carbcounting}, 
-a P3\_recipe nem javított, és a Flash-Lite átlagos válaszidejét növelte. Ha a zsírbecslés pontossága is fontos, 
-kapcsolóval a P3\_recipe választható. A program a választ tételenként a becsült tömeggel, energia- és 
+Az alapprompt a P3\_macros, mert a Flash-Lite ezzel a prompttal mind az öt adathalmazon szerepelt 
+a döntési mérésben, és a szénhidrátbecslésben, amelyhez a cukorbetegek étkezési inzulinadagja 
+igazodik \cite{ada2026soc5, amorim2024carbcounting}, egyik vizsgált változat sem volt ennél 
+következetesen pontosabb. Ha a zsírbecslés pontossága is fontos, 
+parancssori kapcsolóval a P3\_recipe is választható, amely az OmniFood8k-n a zsírhibát a Flash-Lite-nál 4,8, a Solnál 
+5,1 százalékponttal csökkentette. A program a választ tételenként a becsült tömeggel, energia- és 
 makrotápanyag-tartalommal, valamint ezek összegével JSON formátumban adja vissza, minden tételnél jelzi, ha a 
-hihetőségi szabályok valamelyike teljesül, és közli a válaszidőt, a tokenszámokat és a hívás költségét. 
-A programot a Nutrition5k egy képével mindkét prompttal kipróbáltam.
+hihetőségi szabályok valamelyike teljesül, és közli a válaszidőt, a tokenszámokat és a hívás költségét.
+
+\paragraph{}A szöveges leírást a program változtatás nélkül, \texttt{User hint:} kezdetű sorként 
+a prompt elé illeszti, ugyanúgy, mint a mérésekben a P3\_macros\_hint változatnál 
+(\ref{lst:prompt_p3_macros}.~kódrészlet). A leírás tartalmát a program nem vizsgálja, így 
+megadható benne a tételek felsorolása, a recept vagy az étkezés körülménye is. A mérések ezek 
+közül a tételek felsorolását vizsgálták. A SNAPMe döntési mérésében a referenciarekordból képzett 
+ételnév-lista mellett a Flash-Lite zsírhibájának különbsége $-11{,}0$ ($-14{,}7$; $-7{,}3$), 
+a szénhidráthibájáé $-0{,}3$ ($-2{,}9$; $+2{,}3$) százalékpont volt, vagyis a felsorolás a 
+zsírbecslést pontosította, a szénhidrátbecslésen kimutatható változást nem okozott. A recept és 
+az étkezés körülményeinek hatását nem mértem, a felhasználók saját szöveges leírásával végzett 
+mérést a további vizsgálatok között említem.
+
+\paragraph{}A program helyességét a \texttt{meal\_analyzer\_test.py} programmal 
+ellenőriztem. A program által a modellnek összeállított kérést és a válaszok feldolgozását, a Nutrition5k P3\_macros- és 
+P3\_recipe-futása, valamint a SNAPMe P3\_macros\_hint-futása által rögzített adatokkal vetettem össze. 
+A prompt szövege, a JSON-séma, a modell, a temperature és a képméret-korlát, valamint a költség 
+kiszámításához használt tokenár mindhárom futás manifestjével megegyezett. Mind a 748 ételnél 
+a program által előállított JPEG-kép bájtra azonos volt a mérőprogram által előállítottal, 
+a képméret a hívásrekordban rögzítettel, a teljes prompt pedig a SNAPMe-n az ételnév-listával 
+együtt a mérés során elküldött prompttal. A döntési mérésben a Flash-Lite-tól kapott és 
+a hívásrekordokban szó szerint tárolt 2446 válaszból a program válaszfeldolgozó része a méréssel 
+azonos tételeket és összegeket állított elő. Hibás válaszra, vagyis nem JSON formátumú, 
+tétellista nélküli vagy negatív értéket tartalmazó válaszra, valamint hiányzó képre a program 
+minden esetben hibát jelzett. A program tehát a döntési mérésben vizsgált beállítást valósítja 
+meg, így a Flash-Lite ott mért pontossága, válaszideje és költsége a programra is érvényes, 
+amíg a szolgáltató a modellt és annak árát nem változtatja meg.
+A program működését valódi API-hívással is teszteltem a Nutrition5k egy képével, mindkét prompttal.
 
 \section{Jövőbeli tervek}
 \subsection{Alkalmazásba építés}
