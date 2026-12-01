@@ -1,8 +1,6 @@
 import json
 from pathlib import Path
 
-import pandas as pd
-
 import benchmark as bm
 import ci
 import significance as sig
@@ -45,8 +43,12 @@ def load(run):
     return sig.load_group(res, r["dataset"], r["model_label"], r["prompt_variant"], r["output_mode"])
 
 
-def summary(run):
-    return pd.read_csv(RESULTS / run / "summary.csv").iloc[0]
+def with_cost(d, run):
+    rows = [json.loads(line) for line in (RESULTS / run / "results.jsonl").open()]
+    m = next(m for m in bm.MODELS if m["model"] == rows[0]["model"])
+    cost = {str(r["sample_id"]): r["cost_usd"] if r["cost_usd"] is not None else bm.cost_of(m, r["usage"])
+            for r in rows}
+    return d.assign(cost_usd=[cost[str(i)] for i in d.index])
 
 
 def paired(dA, dB, k):
@@ -57,35 +59,26 @@ def paired(dA, dB, k):
     return f"{r['delta_pp']:.1f} ({r['delta_pp'] - h:.1f}; {r['delta_pp'] + h:.1f}) n={r['n_common']}"
 
 
-def latency_ratio(dA, dB):
+def common(dA, dB):
     a, b = dA.set_index("unit"), dB.set_index("unit")
-    common = a.index.intersection(b.index)
-    return b.loc[common, "latency_s"].median() / a.loc[common, "latency_s"].median()
+    units = a.index.intersection(b.index)
+    return a.loc[units], b.loc[units]
 
 
-def cost_per_call(run, s):
-    if s.cost_usd > 0:
-        return s.cost_usd / s.calls
-    rows = [json.loads(l) for l in (RESULTS / run / "results.jsonl").open()]
-    m = next(m for m in bm.MODELS if m["model"] == rows[0]["model"])
-    costs = [bm.cost_of(m, r.get("usage")) for r in rows]
-    if not costs or any(c is None for c in costs):
-        return None
-    return sum(costs) / len(costs)
+def cost_ratio(dA, dB):
+    a, b = common(dA, dB)
+    return b["cost_usd"].mean() / a["cost_usd"].mean()
 
 
-def cost_ratio(a, b, sA, sB):
-    cA, cB = cost_per_call(a, sA), cost_per_call(b, sB)
-    if not (cA and cB):
-        return "--"
-    return f"{cB / cA:.2f}"
+def latency_ratio(dA, dB):
+    a, b = common(dA, dB)
+    return b["latency_s"].median() / a["latency_s"].median()
 
 
 print(f"{'':60s} " + " ".join(f"{k:26s}" for k in TARGETS) + "cost (x)  latency (x)")
 for group, rows in ROWS:
     print(f"\n{group}")
     for name, a, b in rows:
-        dA, dB = load(a), load(b)
-        sA, sB = summary(a), summary(b)
+        dA, dB = with_cost(load(a), a), with_cost(load(b), b)
         print(f"  {name:58s} " + " ".join(f"{paired(dA, dB, k):26s}" for k in TARGETS)
-              + f"{cost_ratio(a, b, sA, sB):9s} {latency_ratio(dA, dB):.2f}")
+              + f"{cost_ratio(dA, dB):<9.2f} {latency_ratio(dA, dB):.2f}")
