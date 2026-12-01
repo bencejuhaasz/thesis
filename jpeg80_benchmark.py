@@ -10,7 +10,6 @@ import json
 import os
 import random
 import re
-import sys
 import time
 import traceback
 from pathlib import Path
@@ -19,6 +18,7 @@ import numpy as np
 import pandas as pd
 
 HERE = Path(__file__).resolve().parent
+DATA_DIR = None
 
 
 RUN_NAME = "pilot"
@@ -39,7 +39,7 @@ OMNIFOOD_MIN_VIEWS = 2
 
 DATASETS = {
     "nutrition5k": dict(
-        enabled=True, root="Nutrition5K", loader="loader.py",
+        enabled=True, root="Nutrition5K", loader="nutrition5k",
         fn="load_nutrition5k", pick=0,
         colmap={"sample_id": "dish_id", "image_path": "rgb_path",
                 "kcal": "total_calories", "mass_g": "total_mass", "carb_g": "total_carb",
@@ -48,14 +48,14 @@ DATASETS = {
         select={"mode": "random", "n": 50, "seed": 42},
     ),
     "snapme": dict(
-        enabled=True, root="snapme/snapme_cs_db", loader="../loader.py",
+        enabled=True, root="snapme/snapme_cs_db", loader="snapme",
         fn="load_snapme", pick=1,
         colmap={"sample_id": "__index__", "image_path": "path", "text": "description"},
         query="has_file", use_text=False,
         select={"mode": "random", "n": 50, "seed": 42},
     ),
     "acetada": dict(
-        enabled=True, root="ACETADA/ACETADA-release", loader="loader.py",
+        enabled=True, root="ACETADA/ACETADA-release", loader="acetada",
         fn="load_acetada", pick=0,
         colmap={"sample_id": "before_filepath", "image_path": "before_path",
                 "mass_g": "consumed_g"},
@@ -66,7 +66,7 @@ DATASETS = {
         select={"mode": "random", "n": 50, "seed": 42},
     ),
     "omnifood8k": dict(
-        enabled=False, root="OmniFood8k/0-OminiFood8k", loader="loader.py",
+        enabled=False, root="OmniFood8k/0-OminiFood8k", loader="omnifood8k",
         fn="load_omnifood8k", pick=None,
         colmap={"sample_id": "sample"},
         prepare="omnifood_views",
@@ -74,7 +74,7 @@ DATASETS = {
         select={"mode": "random", "n": 50, "seed": 42},
     ),
     "dfood_tj": dict(
-        enabled=False, root="DFood-Tj", loader="loader.py",
+        enabled=False, root="DFood-Tj", loader="dfood-tj",
         fn="load_fnutr", pick=0,
         colmap={"sample_id": "image_id", "image_path": "path"},
         prompt=None,
@@ -84,14 +84,14 @@ DATASETS = {
         select={"mode": "random", "n": 350, "seed": 42, "by": "meal_key"},
     ),
     "nutribench_natural": dict(
-        enabled=False, root="nutribench", loader="loader.py",
+        enabled=False, root="nutribench", loader="nutribench",
         fn="load_nutribench", pick=None,
         colmap={"text": "meal_description"},
         query="serving_type == 'natural'", use_text=True, prompt="NUTRIBENCH",
         select={"mode": "random", "n": 50, "seed": 42},
     ),
     "nutribench_metric": dict(
-        enabled=False, root="nutribench", loader="loader.py",
+        enabled=False, root="nutribench", loader="nutribench",
         fn="load_nutribench", pick=None,
         colmap={"text": "meal_description"},
         query="serving_type == 'metric'", use_text=True, prompt="NUTRIBENCH",
@@ -333,17 +333,13 @@ _SKIP_FN = {"load_image", "load_rgb"}
 
 
 def import_loader(name: str, cfg: dict):
-    root = (HERE / cfg["root"]).resolve()
-    path = root / cfg.get("loader", "loader.py")
+    root = (DATA_DIR / cfg["root"]).resolve()
+    path = HERE / "dataset_loaders" / cfg["loader"] / "loader.py"
     if not path.is_file():
         raise FileNotFoundError(f"[{name}] loader not found: {path}")
     spec = importlib.util.spec_from_file_location(f"loader_{name}", path)
     mod = importlib.util.module_from_spec(spec)
-    sys.path.insert(0, str(root))
-    try:
-        spec.loader.exec_module(mod)
-    finally:
-        sys.path.remove(str(root))
+    spec.loader.exec_module(mod)
     fn_name = cfg.get("fn")
     if fn_name is None:
         cands = [n for n, f in inspect.getmembers(mod, inspect.isfunction)
@@ -1070,6 +1066,7 @@ def summarize(res_path: Path, csv_path: Path) -> pd.DataFrame:
 
 def main():
     ap = argparse.ArgumentParser()
+    ap.add_argument("--data-dir", required=True, help="folder that holds the datasets")
     ap.add_argument("--inspect", metavar="DATASET", help="show loader output, no API calls")
     ap.add_argument("--datasets", nargs="+", help="override enabled datasets")
     ap.add_argument("--models", nargs="+", help="override enabled models (labels)")
@@ -1081,6 +1078,7 @@ def main():
     ap.add_argument("--summary", action="store_true", help="only re-summarize a run")
     ap.add_argument("--sheet", metavar="DATASET", help="contact sheet of photos by meal")
     a = ap.parse_args()
+    globals()["DATA_DIR"] = Path(a.data_dir)
 
     for given in [a.inspect, a.sheet, *(a.datasets or [])]:
         if given is not None and given not in DATASETS:

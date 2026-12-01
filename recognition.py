@@ -113,7 +113,7 @@ def loader(folder: str):
 
 
 def cmd_dict(a) -> None:
-    root = {ds: Path(a.datasets) / r for ds, r in ROOTS.items()}
+    root = {ds: Path(a.data_dir) / r for ds, r in ROOTS.items()}
     _, ingr = loader("nutrition5k").load_nutrition5k(root["nutrition5k"])
     dfood = loader("dfood-tj")
     images, _ = dfood.load_fnutr(root["dfood_tj"])
@@ -367,7 +367,7 @@ def cmd_agree(a) -> None:
 def main() -> None:
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
-    sub.add_parser("dict").add_argument("--datasets", required=True)
+    sub.add_parser("dict").add_argument("--data-dir", required=True)
     sub.add_parser("map").add_argument("--mapper", choices=list(MAPPERS), required=True)
     sub.add_parser("score")
     sub.add_parser("agree")
