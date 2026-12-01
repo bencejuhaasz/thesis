@@ -39,7 +39,7 @@ _CACHE: dict = {}
 
 
 def load_results(res: Path) -> pd.DataFrame:
-    df = pd.DataFrame([json.loads(l) for l in res.open() if l.strip()])
+    df = pd.DataFrame([json.loads(l) for l in res.open()])
     for c in ("prompt_variant", "output_mode"):
         df[c] = df[c].fillna("?") if c in df else "?"
     if "repeat" not in df:

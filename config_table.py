@@ -127,7 +127,7 @@ def settings(entry: dict) -> str:
 
 def describe(run: str, ds_filter: str | None) -> dict:
     d = run_dir(run)
-    recs = [json.loads(line) for line in (d / "results.jsonl").open() if line.strip()]
+    recs = [json.loads(line) for line in (d / "results.jsonl").open()]
     recs = [r for r in recs if r.get("final", True)]
     if ds_filter:
         recs = [r for r in recs if r["dataset"] == ds_filter]

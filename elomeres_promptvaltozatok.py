@@ -1,6 +1,7 @@
 import json
 from pathlib import Path
 
+import ci
 import significance as sig
 
 HERE = Path(__file__).resolve().parent
@@ -29,7 +30,7 @@ def pmae(d, k):
 
 def paired(dA, dB, k):
     r = sig.paired(dA, dB, k, "pMAE", 10)
-    h = float(sig._student_t.ppf(0.975, r["n_common"] - 1)) * r["SE_diff_paired"]
+    h = ci.t_crit(r["n_common"]) * r["SE_diff_paired"]
     lo, hi = r["delta_pp"] - h, r["delta_pp"] + h
     return r, lo > 0 or hi < 0, f"{r['delta_pp']:.1f} ({lo:.1f}; {hi:.1f})"
 

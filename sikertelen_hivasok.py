@@ -1,6 +1,7 @@
 import json
 import statistics
 
+import ci
 import config_table as C
 import significance as sig
 
@@ -18,7 +19,7 @@ def final_records(run, ds_filter=None):
 
 def interval(x, t):
     v, se, _ = sig.ratio_stats(x, t)
-    h = float(sig._student_t.ppf(0.975, len(t) - 1)) * se
+    h = ci.t_crit(len(t)) * se
     return f"{v:.1f} ({v - h:.1f}; {v + h:.1f})"
 
 

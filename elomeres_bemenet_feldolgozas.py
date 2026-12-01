@@ -4,6 +4,7 @@ from pathlib import Path
 import pandas as pd
 
 import benchmark as bm
+import ci
 import significance as sig
 
 HERE = Path(__file__).resolve().parent
@@ -52,7 +53,7 @@ def paired(dA, dB, k):
     if f"p_{k}" not in dA or f"p_{k}" not in dB:
         return "--"
     r = sig.paired(dA, dB, k, "pMAE", 10)
-    h = float(sig._student_t.ppf(0.975, r["n_common"] - 1)) * r["SE_diff_paired"]
+    h = ci.t_crit(r["n_common"]) * r["SE_diff_paired"]
     return f"{r['delta_pp']:.1f} ({r['delta_pp'] - h:.1f}; {r['delta_pp'] + h:.1f}) n={r['n_common']}"
 
 
@@ -65,7 +66,7 @@ def latency_ratio(dA, dB):
 def cost_per_call(run, s):
     if s.cost_usd > 0:
         return s.cost_usd / s.calls
-    rows = [json.loads(l) for l in (RESULTS / run / "results.jsonl").open() if l.strip()]
+    rows = [json.loads(l) for l in (RESULTS / run / "results.jsonl").open()]
     m = next(m for m in bm.MODELS if m["model"] == rows[0]["model"])
     costs = [bm.cost_of(m, r.get("usage")) for r in rows]
     if not costs or any(c is None for c in costs):
