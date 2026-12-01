@@ -79,7 +79,7 @@ az étkezés körülményeinek hatását nem mértem, a felhasználók saját sz
 mérést a további vizsgálatok között említem.
 
 \paragraph{}A program helyességét a \texttt{meal\_analyzer\_test.py} programmal 
-ellenőriztem. A program által a modellnek összeállított kérést és a válaszok feldolgozását, a Nutrition5k P3\_macros- és 
+ellenőriztem. A program által a modellnek összeállított kérést és a válaszok feldolgozását a Nutrition5k P3\_macros- és 
 P3\_recipe-futása, valamint a SNAPMe P3\_macros\_hint-futása által rögzített adatokkal vetettem össze. 
 A prompt szövege, a JSON-séma, a modell, a temperature és a képméret-korlát, valamint a költség 
 kiszámításához használt tokenár mindhárom futás manifestjével megegyezett. Mind a 748 ételnél 
@@ -92,7 +92,7 @@ tétellista nélküli vagy negatív értéket tartalmazó válaszra, valamint hi
 minden esetben hibát jelzett. A program tehát a döntési mérésben vizsgált beállítást valósítja 
 meg, így a Flash-Lite ott mért pontossága, válaszideje és költsége a programra is érvényes, 
 amíg a szolgáltató a modellt és annak árát nem változtatja meg.
-A program működését valódi API-hívással is teszteltem a Nutrition5k egy képével, mindkét prompttal.
+A program működését valódi API-hívással is ellenőriztem a Nutrition5k egy képével, mindkét prompttal.
 
 \section{Jövőbeli tervek}
 \subsection{Alkalmazásba építés}
