@@ -1,5 +1,18 @@
 \chapter{Melléklet}
 
+\section{Forráskód és mérési adatok}
+\label{sec:forraskod}
+\paragraph{}A mérésekhez és az elemzésekhez használt programok, valamint a mérések kimeneti fájljai 
+a \url{https://gitlab.com/bencejuhaasz/meal-nutrition-llm} linken érhetőek el. A Sterling és társai kódjából átvett részeket a tároló \texttt{NOTICE} fájlja 
+sorolja fel. A \texttt{results} mappa minden futás hívásonkénti rekordjait és manifestjét 
+tartalmazza, a dolgozatban közölt számokat pedig a tároló elemző programjai ezekből állítják elő. A mérőprogramok a \texttt{dataset\_loaders} mappából töltik be az 
+adathalmazok betöltőit, az adathalmazok helyét a \texttt{-{}-data-dir} kapcsoló adja meg. 
+Az adathalmazokat a tároló nem tartalmazza, ezek \az{\ref{tab:adathalmaz_forrasok}}.~táblázatban 
+megadott helyekről tölthetők le. A \texttt{meal\_analyzer.py} egy kép elérési útját kapja, 
+a szöveges leírást a \texttt{-{}-hint}, a P3\_recipe promptot a \texttt{-{}-prompt} kapcsolóval 
+lehet megadni, az API-kulcsot a \texttt{GEMINI\_API\_KEY} környezeti változóból olvassa. 
+A \texttt{requirements.txt} a mérési környezet Python csomagjait és azok verzióit rögzíti.
+
 \section{A mérési konfigurációk}
 \label{sec:konfiguraciok}
 \paragraph{}A \ref{tab:konfiguraciok}.~táblázat minden olyan futás beállításait tartalmazza, amelynek eredménye 
