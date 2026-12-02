@@ -21,7 +21,6 @@ HERE = Path(__file__).resolve().parent
 DATA_DIR = None
 
 
-RUN_NAME = "pilot"
 REPEATS = 1
 MAX_IMAGE_SIDE = 1024
 JPEG_QUALITY = 90
@@ -37,9 +36,14 @@ DFOOD_SEND_ORDER = ("overhead", "oblique")
 OMNIFOOD_VIEWS = [0]
 OMNIFOOD_MIN_VIEWS = 2
 
+
+def dfood_query() -> str:
+    return "has_file" + ("" if DFOOD_VIEWS == "each" else f" and view == '{DFOOD_VIEWS}'")
+
+
 DATASETS = {
     "nutrition5k": dict(
-        enabled=True, root="Nutrition5K", loader="nutrition5k",
+        root="Nutrition5K", loader="nutrition5k",
         fn="load_nutrition5k", pick=0,
         colmap={"sample_id": "dish_id", "image_path": "rgb_path",
                 "kcal": "total_calories", "mass_g": "total_mass", "carb_g": "total_carb",
@@ -48,14 +52,14 @@ DATASETS = {
         select={"mode": "random", "n": 50, "seed": 42},
     ),
     "snapme": dict(
-        enabled=True, root="snapme/snapme_cs_db", loader="snapme",
+        root="snapme/snapme_cs_db", loader="snapme",
         fn="load_snapme", pick=1, prepare="snapme_names",
         colmap={"sample_id": "__index__", "image_path": "path", "text": "description"},
         query="has_file", use_text=False,
         select={"mode": "random", "n": 50, "seed": 42},
     ),
     "acetada": dict(
-        enabled=True, root="ACETADA/ACETADA-release", loader="acetada",
+        root="ACETADA/ACETADA-release", loader="acetada",
         fn="load_acetada", pick=0,
         colmap={"sample_id": "before_filepath", "image_path": "before_path",
                 "mass_g": "consumed_g"},
@@ -66,7 +70,7 @@ DATASETS = {
         select={"mode": "random", "n": 50, "seed": 42},
     ),
     "omnifood8k": dict(
-        enabled=False, root="OmniFood8k/0-OminiFood8k", loader="omnifood8k",
+        root="OmniFood8k/0-OminiFood8k", loader="omnifood8k",
         fn="load_omnifood8k", pick=None,
         colmap={"sample_id": "sample"},
         prepare="omnifood_views",
@@ -74,24 +78,24 @@ DATASETS = {
         select={"mode": "random", "n": 50, "seed": 42},
     ),
     "dfood_tj": dict(
-        enabled=False, root="DFood-Tj", loader="dfood-tj",
+        root="DFood-Tj", loader="dfood-tj",
         fn="load_fnutr", pick=0,
         colmap={"sample_id": "image_id", "image_path": "path"},
         prompt=None,
         prepare="dfood_views",
-        query="has_file" + ("" if DFOOD_VIEWS == "each" else f" and view == '{DFOOD_VIEWS}'"),
+        query=dfood_query(),
         use_text=False,
         select={"mode": "random", "n": 350, "seed": 42, "by": "meal_key"},
     ),
     "nutribench_natural": dict(
-        enabled=False, root="nutribench", loader="nutribench",
+        root="nutribench", loader="nutribench",
         fn="load_nutribench", pick=None,
         colmap={"text": "meal_description"},
         query="serving_type == 'natural'", use_text=True, prompt="NUTRIBENCH",
         select={"mode": "random", "n": 50, "seed": 42},
     ),
     "nutribench_metric": dict(
-        enabled=False, root="nutribench", loader="nutribench",
+        root="nutribench", loader="nutribench",
         fn="load_nutribench", pick=None,
         colmap={"text": "meal_description"},
         query="serving_type == 'metric'", use_text=True, prompt="NUTRIBENCH",
@@ -101,68 +105,68 @@ DATASETS = {
 
 MODELS = [
     dict(label="gemini-flash-lite", provider="gemini", model="gemini-3.5-flash-lite",
-         enabled=False, temperature=0.1, extra={}, price={"in": 0.30, "out": 2.50},
+         temperature=0.1, extra={}, price={"in": 0.30, "out": 2.50},
          min_interval_s=6.0),
     dict(label="gemini-3.1-flash-lite", provider="gemini", model="gemini-3.1-flash-lite",
-         enabled=True, temperature=0.1, extra={}, price={"in": 0.25, "out": 1.50},
+         temperature=0.1, extra={}, price={"in": 0.25, "out": 1.50},
          min_interval_s=6.0),
     dict(label="gemini-3-flash-preview", provider="gemini", model="gemini-3-flash-preview",
-         enabled=False, temperature=None, extra={"thinking_config": {"thinking_level": "low"}},
+         temperature=None, extra={"thinking_config": {"thinking_level": "low"}},
          price={"in": 0.50, "out": 3.00}, min_interval_s=12.0),
     dict(label="gemini-3.6-flash", provider="gemini", model="gemini-3.6-flash",
-         enabled=False, temperature=None, extra={"thinking_config": {"thinking_level": "low"}},
+         temperature=None, extra={"thinking_config": {"thinking_level": "low"}},
          price={"in": 0.75, "out": 3.75}, min_interval_s=12.0),
     dict(label="gemini-flash", provider="gemini", model="gemini-3.8-flash",
-         enabled=False, temperature=0.1, extra={}, price={"in": 0.75, "out": 3.75},
+         temperature=0.1, extra={}, price={"in": 0.75, "out": 3.75},
          min_interval_s=12.0),
     dict(label="gemini-3.8-flash-low", provider="gemini", model="gemini-3.8-flash",
-         enabled=False, temperature=None, extra={"thinking_config": {"thinking_level": "low"}},
+         temperature=None, extra={"thinking_config": {"thinking_level": "low"}},
          price={"in": 0.75, "out": 3.75}, min_interval_s=12.0),
     dict(label="gemini-2.5-flash", provider="gemini", model="gemini-2.5-flash",
-         enabled=False, temperature=0.1, extra={}, price={"in": 0.30, "out": 2.50},
+         temperature=0.1, extra={}, price={"in": 0.30, "out": 2.50},
          min_interval_s=12.0),
     dict(label="gemini-2.5-flash-lite", provider="gemini", model="gemini-2.5-flash-lite",
-         enabled=False, temperature=0.1, extra={}, price={"in": 0.10, "out": 0.40},
+         temperature=0.1, extra={}, price={"in": 0.10, "out": 0.40},
          min_interval_s=6.0),
     dict(label="gemini-2.5-pro", provider="gemini", model="gemini-2.5-pro",
-         enabled=False, temperature=0.1, extra={}, price={"in": 1.25, "out": 10.00},
+         temperature=0.1, extra={}, price={"in": 1.25, "out": 10.00},
          min_interval_s=12.0),
     dict(label="gpt-mini", provider="openai", model="gpt-5.4-mini",
-         enabled=False, temperature=None, extra={}, price={"in": 0.75, "out": 4.50},
+         temperature=None, extra={}, price={"in": 0.75, "out": 4.50},
          min_interval_s=0.0),
     dict(label="gpt", provider="openai", model="gpt-5.5",
-         enabled=False, temperature=None, extra={}, price={"in": 5.00, "out": 30.00},
+         temperature=None, extra={}, price={"in": 5.00, "out": 30.00},
          min_interval_s=0.0),
     dict(label="claude-haiku", provider="anthropic", model="claude-haiku-5-5",
-         enabled=False, temperature=None, extra={}, price={"in": 0.10, "out": 0.50},
+         temperature=None, extra={}, price={"in": 0.10, "out": 0.50},
          min_interval_s=0.0),
     dict(label="claude-sonnet", provider="anthropic", model="claude-sonnet-5-5",
-         enabled=False, temperature=None, extra={}, price={"in": 2.00, "out": 10.00},
+         temperature=None, extra={}, price={"in": 2.00, "out": 10.00},
          min_interval_s=0.0),
     dict(label="claude-sonnet-low", provider="anthropic", model="claude-sonnet-5-5",
-         enabled=False, temperature=None, extra={"effort": "low", "max_tokens": 4000},
+         temperature=None, extra={"effort": "low", "max_tokens": 4000},
          price={"in": 2.00, "out": 10.00}, min_interval_s=0.0),
     dict(label="deepseek-flash", provider="deepseek", model="deepseek-flash",
          base_url="https://api.deepseek.com", output_mode="json_mode",
-         enabled=False, temperature=None, extra={"max_tokens": 4000},
+         temperature=None, extra={"max_tokens": 4000},
          price={"in": 0.30, "out": 1.20}, min_interval_s=0.0),
-    dict(label="gpt-luna", provider="openai", model="gpt-6-luna", enabled=False,
+    dict(label="gpt-luna", provider="openai", model="gpt-6-luna",
      temperature=None, extra={"reasoning_effort": "low"},
      price={"in": 0.10, "out": 0.50}, min_interval_s=0.0),
-    dict(label="gpt-sol", provider="openai", model="gpt-6.1-sol", enabled=False,
+    dict(label="gpt-sol", provider="openai", model="gpt-6.1-sol",
      temperature=None, extra={"reasoning_effort": "low"},
      price={"in": 2.00, "out": 10.00}, min_interval_s=0.0),
-    dict(label="gpt-astra", provider="openai", model="gpt-6-astra", enabled=False,
+    dict(label="gpt-astra", provider="openai", model="gpt-6-astra",
      temperature=None, extra={"reasoning_effort": "low"},
      price={"in": 10.00, "out": 50.00}, min_interval_s=0.0),
-    dict(label="gpt-sol-med", provider="openai", model="gpt-6.1-sol", enabled=False,
+    dict(label="gpt-sol-med", provider="openai", model="gpt-6.1-sol",
      temperature=None, extra={"reasoning_effort": "medium", "max_completion_tokens": 1000},
      price={"in": 2.00, "out": 10.00}, min_interval_s=0.0),
     dict(label="claude-opus-low", provider="anthropic", model="claude-opus-5-5",
-     enabled=False, temperature=None, extra={"effort": "low", "max_tokens": 4000},
+     temperature=None, extra={"effort": "low", "max_tokens": 4000},
      price={"in": 4.00, "out": 20.00}, min_interval_s=0.0),
     dict(label="claude-haiku-low", provider="anthropic", model="claude-haiku-5-5",
-     enabled=False, temperature=None, extra={"effort": "low", "max_tokens": 4000},
+     temperature=None, extra={"effort": "low", "max_tokens": 4000},
      price={"in": 0.10, "out": 0.50}, min_interval_s=0.0),
 ]
 
@@ -1110,6 +1114,7 @@ def run(datasets: dict, models: list, run_name: str) -> Path:
                 "dfood_views": DFOOD_VIEWS, "dfood_pair_order": DFOOD_PAIR_ORDER,
                 "dfood_send_order": DFOOD_SEND_ORDER, "multiview_note": MULTIVIEW_NOTE,
                 "omnifood_views": OMNIFOOD_VIEWS, "omnifood_min_views": OMNIFOOD_MIN_VIEWS,
+                "jpeg_quality": JPEG_QUALITY,
                 "repeats": REPEATS, "models": models,
                 "datasets": {n: {**{k: v for k, v in c.items()},
                                  "prompt_variant": variant_of(c),
@@ -1241,13 +1246,40 @@ def summarize(res_path: Path, csv_path: Path) -> pd.DataFrame:
     return s
 
 
+def run_name_of(datasets: dict, models: list) -> str:
+    parts = ["+".join(datasets), "+".join(m["label"] for m in models),
+             "+".join(sorted({variant_of(c) for c in datasets.values()}))]
+    if any(c.get("use_text") for c in datasets.values()):
+        parts.append("text")
+    if "dfood_tj" in datasets:
+        parts.append(f"dfood-{DFOOD_VIEWS}")
+    if "omnifood8k" in datasets:
+        parts.append("omni-" + (OMNIFOOD_VIEWS if OMNIFOOD_VIEWS == "all"
+                                else "-".join(map(str, OMNIFOOD_VIEWS)))
+                     + f"-min{OMNIFOOD_MIN_VIEWS}")
+    for n, seed in sorted({(c["select"].get("n"), c["select"].get("seed"))
+                           for c in datasets.values()}, key=str):
+        parts.append(f"n{n}_s{seed}")
+    if REPEATS != 1:
+        parts.append(f"r{REPEATS}")
+    parts.append(f"q{JPEG_QUALITY}")
+    return "_".join(parts)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--data-dir", required=True, help="folder that holds the datasets")
     ap.add_argument("--inspect", metavar="DATASET", help="show loader output, no API calls")
-    ap.add_argument("--datasets", nargs="+", help="override enabled datasets")
-    ap.add_argument("--models", nargs="+", help="override enabled models (labels)")
-    ap.add_argument("--run-name", default=RUN_NAME)
+    ap.add_argument("--datasets", nargs="+", help="datasets to run")
+    ap.add_argument("--models", nargs="+", help="models to run (labels)")
+    ap.add_argument("--run-name", help="only with --summary: the run to re-summarize")
+    ap.add_argument("--dfood-views", choices=["both", "overhead", "oblique", "each"],
+                    default=DFOOD_VIEWS, help="DFood-Tj views to send")
+    ap.add_argument("--omnifood-views", nargs="+", default=OMNIFOOD_VIEWS,
+                    help="OmniFood8k camera positions to send, or 'all'")
+    ap.add_argument("--omnifood-min-views", type=int, default=OMNIFOOD_MIN_VIEWS,
+                    help="keep only OmniFood8k samples with at least this many cameras")
+    ap.add_argument("--jpeg-quality", type=int, default=JPEG_QUALITY)
     ap.add_argument("--prompt", help="prompt variant for all selected datasets "
                     f"(overrides config): {list(VARIANTS)}")
     ap.add_argument("--n", type=int, help="random selection size (overrides config n)")
@@ -1260,6 +1292,12 @@ def main():
     ap.add_argument("--sheet", metavar="DATASET", help="contact sheet of photos by meal")
     a = ap.parse_args()
     globals()["DATA_DIR"] = Path(a.data_dir)
+    globals()["DFOOD_VIEWS"] = a.dfood_views
+    globals()["OMNIFOOD_VIEWS"] = "all" if a.omnifood_views == ["all"] else \
+        [int(v) for v in a.omnifood_views]
+    globals()["OMNIFOOD_MIN_VIEWS"] = a.omnifood_min_views
+    globals()["JPEG_QUALITY"] = a.jpeg_quality
+    DATASETS["dfood_tj"]["query"] = dfood_query()
 
     for given in [a.inspect, a.sheet, *(a.datasets or [])]:
         if given is not None and given not in DATASETS:
@@ -1276,13 +1314,18 @@ def main():
     if a.sheet:
         contact_sheet(a.sheet, DATASETS[a.sheet])
         return
-    out_dir = HERE / "results" / a.run_name
     if a.summary:
+        if not a.run_name:
+            ap.error("--summary needs --run-name")
+        out_dir = HERE / "results" / a.run_name
         summarize(out_dir / "results.jsonl", out_dir / "summary.csv")
         return
+    if not a.datasets:
+        ap.error("--datasets is required")
+    if not a.models and not a.dry_run:
+        ap.error("--models is required")
 
-    ds = {n: DATASETS[n] for n in a.datasets} if a.datasets else \
-        {n: c for n, c in DATASETS.items() if c.get("enabled")}
+    ds = {n: DATASETS[n] for n in a.datasets}
     if a.prompt:
         ds = {n: {**c, "prompt": a.prompt} for n, c in ds.items()}
     if a.n is not None:
@@ -1294,16 +1337,14 @@ def main():
         globals()["REPEATS"] = a.repeats
     if a.dry_run:
         ms = [dict(label="dummy", provider="dummy", model="dummy", min_interval_s=0)]
-        if a.run_name == RUN_NAME:
-            a.run_name = "dry-run"
     else:
         by_label = {m["label"]: m for m in MODELS}
-        ms = [by_label[l] for l in a.models] if a.models else \
-            [m for m in MODELS if m.get("enabled")]
+        ms = [by_label[l] for l in a.models]
+    run_name = run_name_of(ds, ms)
     if any(m["provider"] == "deepseek" for m in ms) and not os.environ.get("DEEPSEEK_API_KEY"):
         ap.error("DEEPSEEK_API_KEY is not set")
-    print(f"datasets: {list(ds)}  models: {[m['label'] for m in ms]}  run: {a.run_name}")
-    run(ds, ms, a.run_name)
+    print(f"datasets: {list(ds)}  models: {[m['label'] for m in ms]}  run: {run_name}")
+    run(ds, ms, run_name)
 
 
 if __name__ == "__main__":
