@@ -171,11 +171,9 @@ def main() -> None:
         lines.append(f"\\multicolumn{{8}}{{l}}{{\\textit{{{title}}}}} \\\\")
         for r, f in group:
             seen.add((r, f))
-            row = describe(r, f)
-            row["group"] = title
+            row = {"id": len(rows) + 1, **describe(r, f), "group": title}
             rows.append(row)
-            name = tex_escape(row["run"]).replace("\\_", "\\_\\allowbreak{}")
-            lines.append(" & ".join([f"\\texttt{{{name}}}", row["date"], row["dataset"],
+            lines.append(" & ".join([str(row["id"]), row["date"], row["dataset"],
                                      f"\\texttt{{{row['model']}}}", row["settings"],
                                      tex_escape(row["prompt"]), row["input"],
                                      str(row["meals"])]) + " \\\\")
