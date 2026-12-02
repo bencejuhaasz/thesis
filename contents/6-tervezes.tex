@@ -25,7 +25,7 @@ OmniFood8k  & \href{https://yudongjian.github.io/OmniFood8K-food/}{yudongjian.gi
 DFood-Tj    & \href{https://doi.org/10.57760/sciencedb.28012}{doi:10.57760/sciencedb.28012} & CC0 & V3 \\
 ACETADA     & \href{https://skynet.ecn.purdue.edu/~coburn6/ACETADA/}{skynet.ecn.purdue.edu/\textasciitilde coburn6/ACETADA} & CC BY-NC 4.0 & -- \\
 SNAPMe      & \href{https://doi.org/10.15482/USDA.ADC/1528346}{doi:10.15482/USDA.ADC/1528346} & CC BY-SA 4.0 & 1. \\
-NutriBench  & \href{https://huggingface.co/datasets/dongx1997/NutriBench}{huggingface.co/datasets/dongx1997/NutriBench} & CC BY-NC-SA 4.0 & v1, natural \\
+NutriBench  & \href{https://huggingface.co/datasets/dongx1997/NutriBench}{huggingface.co/datasets/dongx1997/NutriBench} & CC BY-NC-SA 4.0 & v2, natural \\
 \hline
 \end{tabular}
 \end{table}
@@ -280,10 +280,10 @@ mindig megadom, melyik típusról van szó.
     naplózott ételek FNDDS-leírása, tömeg nélkül (SNAPMe, P3\_macros\_hint). 
     A szöveg a referenciaannotációból származik, ezért pontosabban nevezi meg az ételeket, mint 
     amire egy valódi felhasználó leírása képes volna.
-    \item \textbf{Csak szöveg, referenciaadatokból nyelvi modellel fogalmazva:} a NutriBench 
+    \item \textbf{Csak szöveg, referenciaadatokból fogalmazva:} a NutriBench 
     leírásai, amelyeket a szerzők a felmérésekben rögzített ételekből és mennyiségekből 
-    GPT-4o-mini segítségével készítettek. A NutriBench v1 grammos (metric) és hétköznapi 
-    mértékegységű (natural) leírásai közül a hétköznapi változatot használtam. A szöveg az ételeket és a mennyiségüket 
+    készítettek. Az adathalmaz 2025 áprilisában közzétett v2-es változatát használtam, amelynek 
+    grammos (metric) és hétköznapi mértékegységű (natural) leírásai közül a hétköznapit választottam. A szöveg az ételeket és a mennyiségüket 
     is megadja, de grammok nélkül, hétköznapi mértékegységben vagy darabszámban (például „egy 
     uncia”, „egy közepes zacskó”, „egy szendvics”).
     \item \textbf{Kép, majd a modell saját leírása:} a P3\_prep\_textcalc második lépése, amely 
