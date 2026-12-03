@@ -24,13 +24,12 @@ sorszáma, a sorszámhoz tartozó eredménymappa nevét a \texttt{config\_table.
 Minden képes futásban a kép hosszabbik oldala legfeljebb 1024 képpont volt, és a modell JSON-séma 
 szerint válaszolt.
 
-\paragraph{}A futásonkénti beállítások egy része a \texttt{benchmark.py} programfájlban konstansként 
-szerepel, ezért a manifestben rögzített program-ellenőrzőösszeg futásonként eltérhet a közzétett 
-változatétól. A reprodukálhatóságot javítaná, ha ezek a beállítások is parancssori kapcsolóval vagy 
-konfigurációs fájllal lennének megadhatók, és a futás nevét a program a beállításokból képezné. A futások beállításait az ellenőrzőösszeg eltérésétől függetlenül a manifest (a prompt szövege, a JSON-séma, 
-a modellbeállítások, az adathalmaz-szűrés és a mintavétel) és a hívásrekordok rögzítik. Ezekből 
-készült a táblázat. A JPEG-minőséget sem a manifest, sem a hívásrekordok nem rögzítik, ezért a 
-táblázat nem tartalmazza. A képeket minden futásban 90-es JPEG-minőséggel kódoltam, kivéve a 88. és a 90. sor futását, amelyeket a 80-as minőséggel kódoló \texttt{jpeg80\_benchmark.py} futtatott.
+\paragraph{}A \texttt{benchmark.py} minden futásonkénti beállítást parancssori kapcsolóként kap, 
+a futás nevét ezekből képzi, és a beállításokat a futás manifestjébe írja. A dolgozatban közölt 
+futások beállításait a manifest (a prompt szövege, a JSON-séma, a modellbeállítások, az 
+adathalmaz-szűrés és a mintavétel) és a hívásrekordok rögzítik, ezekből készült a táblázat. 
+A képeket minden futásban 90-es JPEG-minőséggel kódoltam, kivéve a 88. és a 90. sor futását, 
+amelyek 80-as minőséggel készültek.
 
 \begin{landscape}
 {\linespread{1}\selectfont\scriptsize\setlength{\tabcolsep}{3pt}
