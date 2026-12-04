@@ -105,7 +105,7 @@ illesztett egyenes meredeksége. Hibátlan becslésnél minden pont a $p = t$ eg
 esne, és a meredekség $1$ lenne. Ha értéke $1$-nél kisebb, a becslés a referenciaértéknél 
 lassabban nő, vagyis a nagyobb adagokat a modell a 
 kisebbekhez képest alulbecsüli. Ugyanezt a harmadonkénti torzítás közvetlenebbül 
-mutatja. Ehhez az ételek a referenciaérték szerint három egyenlő elemszámú csoportba 
+mutatja. Ehhez az ételek a referenciaérték szerint három közel egyenlő elemszámú csoportba 
 kerülnek, és a százalékos bias mindegyik csoportban külön kerül kiszámításra.
 
 \section{Előmérések}
@@ -259,7 +259,7 @@ változtatott kimutathatóan a zsírhibán. Energiában szintén az OmniFood8k-n
 nagyobb hibát adott (5,2 százalékpont). A P3\_recipe zsírjavulását az előre rögzített megerősítő 
 mérés (\ref{sec:ertekeles}.~alfejezet) az OmniFood8k további 50 ételén is kimutatta. A zsír-pMAE 
 60,2-ről 55,4\%-ra csökkent, a különbség $-4{,}9$ ($-8{,}2$; $-1{,}6$) százalékpont, $p = 0{,}004$. 
-Ebből lettek a C hipotéziscsaládok.
+A döntési mérés C1--C3 hipotéziscsaládját ezekre az eredményekre építettem (\ref{tab:hipotezisek}.~táblázat).
 
 \begin{table}[p]
 \centering
@@ -392,7 +392,7 @@ tömegre váltást a modellnek kellett elvégeznie. \Az{\ref{tab:elomeres_nutrib
 energia pMAE-je 17,1 és 23,5\%, a szénhidráté 18,8 és 24,2\% között volt, a szénhidrát-skill 
 minden modellnél 0,57 és 0,67 közé esett. A Flash-Lite-hoz képest egyik modell páros különbsége sem 
 volt kimutatható, sem energiában, sem szénhidrátban. Ha az étel és a hétköznapi mennyiség adott, ezen a 
-mintán a modellek pontossága nem különbözött kimutathatóan, a költségük viszont igen, 
+mintán egyik modell pontossága sem tért el kimutathatóan a Flash-Lite-étól, a költségük viszont igen, 
 1000 leírásra 0,19 és 9,07 USD között volt.
 
 \paragraph{}A SNAPMe-n a képet a referenciarekordból képzett ételnév-listával kiegészítő 
@@ -507,11 +507,12 @@ A legkisebb különbség az ACETADA-n a Sonnettel szemben adódott ($+2{,}7$ sz�
 \begin{table}[h]
 \centering
 \caption{Az A család eredményei (csak képes bemenet, P3\_macros, egy kép), a szénhidrát pMAE-je (\%) és a különbség 
-a Flash-Lite-hoz képest (százalékpont, 95\%-os konfidenciaintervallummal). Pozitív különbség esetén a Flash-Lite a pontosabb.}
+a Flash-Lite-hoz képest (százalékpont, 95\%-os konfidenciaintervallummal). Pozitív különbség esetén a Flash-Lite a pontosabb. A konfidenciaintervallumok korrigálatlanok, a szignifikanciát a Holm-korrigált p-érték alapján ítéltem meg.}
 \label{tab:a_csalad}
+\setlength{\tabcolsep}{5pt}
 \begin{tabular}{lrrrrr}
 \hline
-Adathalmaz & Flash-Lite & Sonnet & Sonnet $-$ Lite & Sol & Sol $-$ Lite \\
+Adathalmaz & Flash-Lite & Sonnet & Sonnet $-$ Flash-Lite & Sol & Sol $-$ Flash-Lite \\
 \hline
 Nutrition5k & 39,0 & 62,2 & $+23{,}2$ (14,9; 31,5) & 61,6 & $+22{,}6$ (16,2; 29,0) \\
 OmniFood8k  & 53,6 & 86,5 & $+32{,}9$ (23,0; 42,9) & 74,3 & $+20{,}7$ (11,9; 29,5) \\
@@ -680,7 +681,7 @@ cabbage” és a „cabbage chinese” párra 46,7 pontot ad, a \texttt{token\_s
 \texttt{token\_set\_ratio} és a \texttt{partial\_ratio} a „rice” és a „brown rice” párra 100 
 pontot ad, pedig a kettő két különböző szótári elem lehet, a \texttt{token\_sort\_ratio} erre a 
 párra 57,1-et. A 85-ös küszöböt a leképezés futtatása előtt rögzítettem. A Gemini 3.8 Flash 
-minden visszaadott eleme a tisztítás után pontosan egyezett egy szótári elemmel, a Flash-Lite 
+minden visszaadott eleme a szótáréval azonos normalizálás után pontosan egyezett egy szótári elemmel, a Flash-Lite 
 elemeinek pedig 99,7\%-a. Az illesztés így csak a Flash-Lite elemeinek 0,3\%-át érintette, és a 
 80 és 95 közötti küszöbök az eredményen legfeljebb 0,2 százalékpontot változtattak.
 

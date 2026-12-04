@@ -24,7 +24,7 @@ Nutrition5k & \href{https://github.com/google-research-datasets/Nutrition5k}{git
 OmniFood8k  & \href{https://yudongjian.github.io/OmniFood8K-food/}{yudongjian.github.io/OmniFood8K-food} & nincs megadva & -- \\
 DFood-Tj    & \href{https://doi.org/10.57760/sciencedb.28012}{doi:10.57760/sciencedb.28012} & CC0 & V3 \\
 ACETADA     & \href{https://skynet.ecn.purdue.edu/~coburn6/ACETADA/}{skynet.ecn.purdue.edu/\textasciitilde coburn6/ACETADA} & CC BY-NC 4.0 & -- \\
-SNAPMe      & \href{https://doi.org/10.15482/USDA.ADC/1528346}{doi:10.15482/USDA.ADC/1528346} & CC BY-SA 4.0 & 1. \\
+SNAPMe      & \href{https://agdatacommons.nal.usda.gov/articles/dataset/SNAPMe_A_Benchmark_Dataset_of_Food_Photos_with_Food_Records_for_Evaluation_of_Computer_Vision_Algorithms_in_the_Context_of_Dietary_Assessment/24856449}{agdatacommons.nal.usda.gov/\dots/24856449} & CC BY-SA 4.0 & v1.0 \\
 NutriBench  & \href{https://huggingface.co/datasets/dongx1997/NutriBench}{huggingface.co/datasets/dongx1997/NutriBench} & CC BY-NC-SA 4.0 & v2, natural \\
 \hline
 \end{tabular}
@@ -68,7 +68,7 @@ Az adatok feldolgozásához a Pandas programkönyvtárat használtam, a Pythonna
 \section{A mérési környezet kialakítása}
 A \texttt{benchmark.py} a tesztméréseket a következő módon valósítja meg:
 Megkeresi és betölti a \texttt{loader.py} programokat az alkönyvtárakból.
-Betölti a választott adathalmazokat egy Pandas dataframe objektumba. A fájl konfigurációs változói segítségével
+Minden választott adathalmazt külön Pandas DataFrame-be tölt be, és egységes oszlopszerkezetre alakítja. A fájl konfigurációs változói segítségével
 lehetőség van az adathalmazok részhalmazát használni. A részhalmazok  kiválasztása egy véletlenszerű sorbarendezés után, vagy állítható tartománnyal történik. A véletlenszerű kiválasztáshoz megadható a
 reprodukálhatóság érdekében egy seed érték, valamint a méret meghatározására egy „n” paraméter szolgál, amely megadja, hogy hányadik indexig kell a kiválasztást
 végezni. A véletlenszerű sorbarendezést a numpy könyvtár végzi. 
@@ -385,13 +385,6 @@ a mérési protokoll segítségével:
     A becslési feladat szöveges megfogalmazása a mért nagy nyelvi modell számára.
     \item Nagy nyelvi modell:
     A vizsgált nagy nyelvi modell kiválasztására szolgál.
-    \item Token keret:
-    A generálható kimeneti tokenek maximális száma becslésenként, a költség limitálása
-    céljából
-    \item Temperature paraméter:
-    Azt szabályozza, hogy a nagy nyelvi modell a
-    következő token kiválasztásakor mennyire véletlenszerűen választ a lehetséges tokenek
-    közül.
     \item „Reasoning” kapcsoló:
     Azt szabályozza, hogy a nagy nyelvi modell a
     végső válasz előtt mennyi belső következtetést állít elő. Ezek az úgynevezett
@@ -399,6 +392,10 @@ a mérési protokoll segítségével:
     alakítja ki a kimenetet.
     \item Kép típus:
     A DFood-Tj adathalmaz esetén felülnézeti és ferde (nagyjából 45°-os szögű), az OmniFood8k adathalmaz esetén a hat különböző szögből készült kép használatának kombinációját lehet a paraméterrel konfigurálni.
+    \item JPEG-minőség:
+    A képek tömörítésének mértéke a modellnek küldés előtt.
+    \item Bemenet típusa:
+    A modell képet, szöveget vagy a kettőt együtt kapja, a típusokat \az{\ref{sec:bemenet_tipusok}}.~alfejezet ismerteti.
 \end{enumerate}
 
 \subsubsection{Az előmérési protokoll által mért kimeneti paraméterek bemutatása}
@@ -593,8 +590,8 @@ beépíteni.
 \paragraph{}A döntés oka, hogy a korrekció csak abban a helyzetben érvényes, amelyből
 illesztették. A torzítás nagysága és előjele függ az adathalmaztól, az ételek jellegétől, a használt modelltől és az adag méretétől,
 ezért egyetlen rögzített korrekciós függvény az egyik helyzetben javítana, a másikban
-viszont ronthatna. A korrekció már ugyanazon az adathalmazon belül, kihagyásos illesztéssel is 
-rontott ott, ahol a torzítás kisebb volt, a Nutrition5k-n 31,7\%-ról 34,1\%-ra, az ACETADA-n 
+viszont ronthatna. A korrekció már ugyanazon az adathalmazon belül, kihagyásos illesztéssel sem 
+javított ott, ahol a torzítás kisebb volt, a Nutrition5k-n 31,7\%-ról 34,1\%-ra, az ACETADA-n 
 22,6\%-ról 23,6\%-ra nőtt tőle az energia pMAE-je. Azt, hogy egy adathalmazon illesztett korrekció 
 egy másikon hogyan teljesít, nem mértem.
 Egy valós alkalmazásban a bemenetek
