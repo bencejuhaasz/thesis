@@ -6,10 +6,10 @@
 a \url{https://gitlab.com/bencejuhaasz/meal-nutrition-llm} linken érhetőek el. A Sterling és társai kódjából átvett részeket a tároló \texttt{NOTICE} fájlja 
 sorolja fel. A \texttt{results} mappa minden futás hívásonkénti rekordjait és manifestjét 
 tartalmazza, a dolgozatban közölt számokat pedig a tároló elemző programjai ezekből állítják elő. A mérőprogramok a \texttt{dataset\_loaders} mappából töltik be az 
-adathalmazok betöltőit, az adathalmazok helyét a \texttt{-{}-data-dir} kapcsoló adja meg. 
+adathalmazok betöltőit, az adathalmazok helyét a \texttt{-{}-data-dir} paraméter adja meg. 
 Az adathalmazokat a tároló nem tartalmazza, ezek \az{\ref{tab:adathalmaz_forrasok}}.~táblázatban 
 megadott helyekről tölthetők le. A \texttt{meal\_analyzer.py} egy kép elérési útját kapja, 
-a szöveges leírást a \texttt{-{}-hint}, a P3\_recipe promptot a \texttt{-{}-prompt} kapcsolóval 
+a szöveges leírást a \texttt{-{}-hint}, a P3\_recipe promptot a \texttt{-{}-prompt} paraméterrel 
 lehet megadni, az API-kulcsot a \texttt{GEMINI\_API\_KEY} környezeti változóból olvassa. 
 A \texttt{requirements.txt} a mérési környezet Python csomagjait és azok verzióit rögzíti.
 
@@ -25,7 +25,7 @@ Minden képes futásban a kép hosszabbik oldala legfeljebb 1024 képpont volt, 
 szerint válaszolt.
 
 \paragraph{}A futások manifestje a futtatott \texttt{benchmark.py} SHA-256 hash-értékét is rögzíti. 
-A mérések készítése idején a DFood-Tj és az OmniFood8k adathalmazok képnézeteit kiválasztó paraméterek a program 
+A mérések készítése idején a DFood-Tj és az OmniFood8k adathalmaz képnézeteit kiválasztó paraméterek a program 
 változóiban szerepeltek. Ezeket a futások között a programfájlban módosítottam. Ezért a 
 manifestekben több különböző hash-érték szerepel, ezek eltérnek a közzétett
 \texttt{benchmark.py} hash-értékétől. A közzétett változatban a program minden futásonkénti beállítást parancssori paraméterként kap és a futás nevét ezekből 
