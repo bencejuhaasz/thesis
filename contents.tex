@@ -26,8 +26,7 @@
 % A kétoldalas témabejelentő miatt a nyilatkozat oldalszáma 3
 \setcounter{page}{3}
 
-\addcontentsline{toc}{chapter}{Nyilatkozat} 
-\input{contents/1-nyilatkozat}
+\includepdf[pages=-,pagecommand={\thispagestyle{empty}\phantomsection\addcontentsline{toc}{chapter}{Nyilatkozat}}]{mandatory_parts/nyilatkozat_alairt.pdf}
 \addcontentsline{toc}{chapter}{Kivonat}
 \input{contents/2-kivonat}
 %% Vedd ki a százalék-jelet a következő két sor elől, ha szeretnél köszönetnyilvánítást beleírni a szakdogádba/diplomamunkádba.
