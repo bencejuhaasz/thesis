@@ -24,8 +24,12 @@ sorszáma, a sorszámhoz tartozó eredménymappa nevét a \texttt{config\_table.
 Minden képes futásban a kép hosszabbik oldala legfeljebb 1024 képpont volt, és a modell JSON-séma 
 szerint válaszolt.
 
-\paragraph{}A \texttt{benchmark.py} minden futásonkénti beállítást parancssori kapcsolóként kap, 
-a futás nevét ezekből képzi, és a beállításokat a futás manifestjébe írja. A dolgozatban közölt 
+\paragraph{}A futások manifestje a futtatott \texttt{benchmark.py} SHA-256 hash-értékét is rögzíti. 
+A mérések készítése idején a DFood-Tj és az OmniFood8k felhasznált képnézetei a program 
+változóiban szerepeltek. Ezeket a futások között a programfájlban módosítottam. Ezért a 
+manifestekben több különböző hash-érték szerepel, ezek eltérhetnek
+\texttt{benchmark.py} hash-értékétől. A közzétett változatban a program minden futásonkénti beállítást kapcsolóként kap és a futás nevét ezekből 
+képzi. A dolgozatban közölt 
 futások beállításait a manifest (a prompt szövege, a JSON-séma, a modellbeállítások, az 
 adathalmaz-szűrés és a mintavétel) és a hívásrekordok rögzítik, ezekből készült a táblázat. 
 A képeket minden futásban 90-es JPEG-minőséggel kódoltam, kivéve a 88. és a 90. sor futását, 
