@@ -1,10 +1,10 @@
 This repository contains code adapted from vlm-food-benchmark
 (https://github.com/charterer/vlm-food-benchmark), used under the MIT License.
 
-Adapted parts, in benchmark.py, double_call_benchmark.py, jpeg80_benchmark.py
-and meal_analyzer.py: the P3 prompt (PROMPT_P3_ANTI_SNAP), the JSON output
-example (CANONICAL_JSON_SCHEMA_EXAMPLE), build_canonical_prompt and the JSON
-extraction (_extract_json, extract_json).
+Adapted parts, in benchmark.py, double_call_benchmark.py and meal_analyzer.py:
+the P3 prompt (PROMPT_P3_ANTI_SNAP), the JSON output example
+(CANONICAL_JSON_SCHEMA_EXAMPLE), build_canonical_prompt and the JSON extraction
+(_extract_json, extract_json).
 
 MIT License
 
