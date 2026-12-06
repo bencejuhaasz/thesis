@@ -33,11 +33,13 @@ képzi. A dolgozatban közölt
 futások beállításait a manifest (a prompt szövege, a JSON-séma, a modellbeállítások, az 
 adathalmaz-szűrés és a mintavétel) és a hívásrekordok rögzítik, ezekből készült a táblázat. 
 A képeket minden futásban 90-es JPEG-minőséggel kódoltam, kivéve a 88. és a 90. sor futását, 
-amelyek 80-as minőséggel készültek.
+amelyek 80-as minőséggel készültek. A JPEG-minőséget a táblázat Beállítás oszlopa minden képes 
+futásnál feltünteti. A manifest ezt nem rögzíti, ezért a két 80-as futás nevét a 
+\texttt{config\_table.py} program tartalmazza.
 
 \begin{landscape}
 {\linespread{1}\selectfont\scriptsize\setlength{\tabcolsep}{3pt}
-\begin{longtable}{rlll>{\raggedright\arraybackslash}p{4.0cm}l>{\raggedright\arraybackslash}p{5.0cm}r}
+\begin{longtable}{rlll>{\raggedright\arraybackslash}p{5.4cm}l>{\raggedright\arraybackslash}p{3.6cm}r}
 \caption{A dolgozatban közölt futások beállításai. Az ételek száma a futásban értékelt különböző ételek száma.}
 \label{tab:konfiguraciok} \\
 \hline
