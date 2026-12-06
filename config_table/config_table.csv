@@ -1,79 +1,79 @@
 id,run,date,dataset,model,settings,prompt,input,meals,group
-1,nutrition5k_macros_n50_s42,2026-10-27,Nutrition5k,gemini-3.5-flash-lite,"temperature 0,1",P3_macros,kép,50,Előmérés: modellek (\ref{tab:elomeres_modellek}.~táblázat)
-2,nutrition5k_flash38_macros_n50_s42,2026-10-30,Nutrition5k,gemini-3.8-flash,thinking: low,P3_macros,kép,50,Előmérés: modellek (\ref{tab:elomeres_modellek}.~táblázat)
-3,nutrition5k_gpt-luna_macros_n50_s42,2026-11-08,Nutrition5k,gpt-6-luna,reasoning: low,P3_macros,kép,50,Előmérés: modellek (\ref{tab:elomeres_modellek}.~táblázat)
-4,nutrition5k_sol_macros_n50_s42,2026-11-01,Nutrition5k,gpt-6.1-sol,reasoning: low,P3_macros,kép,50,Előmérés: modellek (\ref{tab:elomeres_modellek}.~táblázat)
-5,nutrition5k_claude-haiku-low_macros_n50_s42,2026-11-08,Nutrition5k,claude-haiku-5-5,"effort: low, max. 4000 token",P3_macros,kép,50,Előmérés: modellek (\ref{tab:elomeres_modellek}.~táblázat)
-6,nutrition5k_sonnet_macros_n50_s42,2026-11-01,Nutrition5k,claude-sonnet-5-5,"effort: low, max. 4000 token",P3_macros,kép,50,Előmérés: modellek (\ref{tab:elomeres_modellek}.~táblázat)
-7,nutrition5k_claude-opus-low_macros_n50_s42,2026-11-08,Nutrition5k,claude-opus-5-5,"effort: low, max. 4000 token",P3_macros,kép,50,Előmérés: modellek (\ref{tab:elomeres_modellek}.~táblázat)
-8,omnifood8k_allimage_n50_s42,2026-10-25,OmniFood8k,gemini-3.5-flash-lite,"temperature 0,1",P3_macros,kép,50,Előmérés: modellek (\ref{tab:elomeres_modellek}.~táblázat)
-9,omnifood8k_1image_flash38_n50_s42,2026-10-25,OmniFood8k,gemini-3.8-flash,thinking: low,P3_macros,kép,50,Előmérés: modellek (\ref{tab:elomeres_modellek}.~táblázat)
-10,omnifood8k_1image_gpt-luna_macros_n50_s42,2026-11-08,OmniFood8k,gpt-6-luna,reasoning: low,P3_macros,kép,50,Előmérés: modellek (\ref{tab:elomeres_modellek}.~táblázat)
-11,omnifood8k_1image_sol_n50_s42,2026-10-26,OmniFood8k,gpt-6.1-sol,reasoning: low,P3_macros,kép,50,Előmérés: modellek (\ref{tab:elomeres_modellek}.~táblázat)
-12,omnifood8k_1image_astra_n50_s42,2026-11-10,OmniFood8k,gpt-6-astra,reasoning: low,P3_macros,kép,50,Előmérés: modellek (\ref{tab:elomeres_modellek}.~táblázat)
-13,omnifood8k_1image_claude-haiku-low_macros_n50_s42,2026-11-08,OmniFood8k,claude-haiku-5-5,"effort: low, max. 4000 token",P3_macros,kép,50,Előmérés: modellek (\ref{tab:elomeres_modellek}.~táblázat)
-14,omnifood8k_1image_sonnet_n50_s42,2026-11-01,OmniFood8k,claude-sonnet-5-5,"effort: low, max. 4000 token",P3_macros,kép,50,Előmérés: modellek (\ref{tab:elomeres_modellek}.~táblázat)
-15,omnifood8k_1image_claude-opus-low_macros_n50_s42,2026-11-08,OmniFood8k,claude-opus-5-5,"effort: low, max. 4000 token",P3_macros,kép,50,Előmérés: modellek (\ref{tab:elomeres_modellek}.~táblázat)
-16,snapme_lite_macros_n50_s42,2026-10-30,SNAPMe,gemini-3.5-flash-lite,"temperature 0,1",P3_macros,kép,49,Előmérés: modellek (\ref{tab:elomeres_modellek}.~táblázat)
-17,snapme_flash38_macros_n50_s42,2026-10-30,SNAPMe,gemini-3.8-flash,thinking: low,P3_macros,kép,49,Előmérés: modellek (\ref{tab:elomeres_modellek}.~táblázat)
-18,snapme_gpt-luna_macros_n50_s42,2026-11-08,SNAPMe,gpt-6-luna,reasoning: low,P3_macros,kép,49,Előmérés: modellek (\ref{tab:elomeres_modellek}.~táblázat)
-19,snapme_sol_macros_n50_s42,2026-11-02,SNAPMe,gpt-6.1-sol,reasoning: low,P3_macros,kép,49,Előmérés: modellek (\ref{tab:elomeres_modellek}.~táblázat)
-20,snapme_claude-haiku-low_macros_n50_s42,2026-11-08,SNAPMe,claude-haiku-5-5,"effort: low, max. 4000 token",P3_macros,kép,49,Előmérés: modellek (\ref{tab:elomeres_modellek}.~táblázat)
-21,snapme_sonnet_macros_n50_s42,2026-11-01,SNAPMe,claude-sonnet-5-5,"effort: low, max. 4000 token",P3_macros,kép,49,Előmérés: modellek (\ref{tab:elomeres_modellek}.~táblázat)
-22,snapme_claude-opus-low_macros_n50_s42,2026-11-08,SNAPMe,claude-opus-5-5,"effort: low, max. 4000 token",P3_macros,kép,49,Előmérés: modellek (\ref{tab:elomeres_modellek}.~táblázat)
-23,acetada_lite_macros_n50_s42,2026-10-30,ACETADA,gemini-3.5-flash-lite,"temperature 0,1",P3_macros,kép,50,Előmérés: modellek (\ref{tab:elomeres_modellek}.~táblázat)
-24,acetada_flash38_macros_n50_s42,2026-10-30,ACETADA,gemini-3.8-flash,thinking: low,P3_macros,kép,50,Előmérés: modellek (\ref{tab:elomeres_modellek}.~táblázat)
-25,acetada_gpt-luna_macros_n50_s42,2026-11-08,ACETADA,gpt-6-luna,reasoning: low,P3_macros,kép,50,Előmérés: modellek (\ref{tab:elomeres_modellek}.~táblázat)
-26,acetada_gpt-sol_macros_n50_s42,2026-11-08,ACETADA,gpt-6.1-sol,reasoning: low,P3_macros,kép,50,Előmérés: modellek (\ref{tab:elomeres_modellek}.~táblázat)
-27,acetada_claude-haiku-low_macros_n50_s42,2026-11-08,ACETADA,claude-haiku-5-5,"effort: low, max. 4000 token",P3_macros,kép,50,Előmérés: modellek (\ref{tab:elomeres_modellek}.~táblázat)
-28,acetada_sonnet_macros_n50_s42,2026-11-01,ACETADA,claude-sonnet-5-5,"effort: low, max. 4000 token",P3_macros,kép,50,Előmérés: modellek (\ref{tab:elomeres_modellek}.~táblázat)
-29,acetada_claude-opus-low_macros_n50_s42,2026-11-08,ACETADA,claude-opus-5-5,"effort: low, max. 4000 token",P3_macros,kép,50,Előmérés: modellek (\ref{tab:elomeres_modellek}.~táblázat)
-30,dfood_lite_macros_oblique_n50_s42,2026-10-30,DFood-Tj,gemini-3.5-flash-lite,"temperature 0,1",P3_macros,kép (ferde),50,Előmérés: modellek (\ref{tab:elomeres_modellek}.~táblázat)
-31,dfood_flash38_macros_oblique_n50_s42,2026-10-30,DFood-Tj,gemini-3.8-flash,thinking: low,P3_macros,kép (ferde),50,Előmérés: modellek (\ref{tab:elomeres_modellek}.~táblázat)
-32,dfood_gpt-luna_macros_oblique_n50_s42,2026-11-08,DFood-Tj,gpt-6-luna,reasoning: low,P3_macros,kép (ferde),50,Előmérés: modellek (\ref{tab:elomeres_modellek}.~táblázat)
-33,dfood_gpt-sol_macros_oblique_n50_s42,2026-11-08,DFood-Tj,gpt-6.1-sol,reasoning: low,P3_macros,kép (ferde),50,Előmérés: modellek (\ref{tab:elomeres_modellek}.~táblázat)
-34,dfood_claude-haiku-low_macros_oblique_n50_s42,2026-11-08,DFood-Tj,claude-haiku-5-5,"effort: low, max. 4000 token",P3_macros,kép (ferde),50,Előmérés: modellek (\ref{tab:elomeres_modellek}.~táblázat)
-35,dfood_sonnet_macros_oblique_n50_s42,2026-11-01,DFood-Tj,claude-sonnet-5-5,"effort: low, max. 4000 token",P3_macros,kép (ferde),50,Előmérés: modellek (\ref{tab:elomeres_modellek}.~táblázat)
-36,dfood_claude-opus-low_macros_oblique_n50_s42,2026-11-08,DFood-Tj,claude-opus-5-5,"effort: low, max. 4000 token",P3_macros,kép (ferde),50,Előmérés: modellek (\ref{tab:elomeres_modellek}.~táblázat)
-37,nutrition5k_lite_recipe_n50_s42,2026-11-09,Nutrition5k,gemini-3.5-flash-lite,"temperature 0,1",P3_recipe,kép,50,Előmérés: promptváltozatok (\ref{tab:elomeres_promptok}.~táblázat)
-38,nutrition5k_lite_anchor_n50_s42,2026-11-09,Nutrition5k,gemini-3.5-flash-lite,"temperature 0,1",P3_anchor,kép,50,Előmérés: promptváltozatok (\ref{tab:elomeres_promptok}.~táblázat)
-39,nutrition5k_lite_portion_n50_s42,2026-11-09,Nutrition5k,gemini-3.5-flash-lite,"temperature 0,1",P3_portion,kép,50,Előmérés: promptváltozatok (\ref{tab:elomeres_promptok}.~táblázat)
-40,nutrition5k_lite_check_n50_s42,2026-11-09,Nutrition5k,gemini-3.5-flash-lite,"temperature 0,1",P3_check,kép,50,Előmérés: promptváltozatok (\ref{tab:elomeres_promptok}.~táblázat)
-41,nutrition5k_lite_recipecheck_n50_s42,2026-11-10,Nutrition5k,gemini-3.5-flash-lite,"temperature 0,1",P3_recipe_check,kép,50,Előmérés: promptváltozatok (\ref{tab:elomeres_promptok}.~táblázat)
-42,omnifood8k_lite_recipe_n50_s42,2026-11-09,OmniFood8k,gemini-3.5-flash-lite,"temperature 0,1",P3_recipe,kép,50,Előmérés: promptváltozatok (\ref{tab:elomeres_promptok}.~táblázat)
-43,omnifood8k_lite_anchor_n50_s42,2026-11-09,OmniFood8k,gemini-3.5-flash-lite,"temperature 0,1",P3_anchor,kép,50,Előmérés: promptváltozatok (\ref{tab:elomeres_promptok}.~táblázat)
-44,omnifood8k_lite_portion_n50_s42,2026-11-09,OmniFood8k,gemini-3.5-flash-lite,"temperature 0,1",P3_portion,kép,50,Előmérés: promptváltozatok (\ref{tab:elomeres_promptok}.~táblázat)
-45,omnifood8k_lite_check_n50_s42,2026-11-09,OmniFood8k,gemini-3.5-flash-lite,"temperature 0,1",P3_check,kép,50,Előmérés: promptváltozatok (\ref{tab:elomeres_promptok}.~táblázat)
-46,omnifood8k_lite_recipecheck_n50_s42,2026-11-10,OmniFood8k,gemini-3.5-flash-lite,"temperature 0,1",P3_recipe_check,kép,50,Előmérés: promptváltozatok (\ref{tab:elomeres_promptok}.~táblázat)
-47,snapme_lite_recipe_n50_s42,2026-11-09,SNAPMe,gemini-3.5-flash-lite,"temperature 0,1",P3_recipe,kép,49,Előmérés: promptváltozatok (\ref{tab:elomeres_promptok}.~táblázat)
-48,snapme_lite_anchor_n50_s42,2026-11-09,SNAPMe,gemini-3.5-flash-lite,"temperature 0,1",P3_anchor,kép,49,Előmérés: promptváltozatok (\ref{tab:elomeres_promptok}.~táblázat)
-49,snapme_lite_portion_n50_s42,2026-11-09,SNAPMe,gemini-3.5-flash-lite,"temperature 0,1",P3_portion,kép,49,Előmérés: promptváltozatok (\ref{tab:elomeres_promptok}.~táblázat)
-50,snapme_lite_check_n50_s42,2026-11-09,SNAPMe,gemini-3.5-flash-lite,"temperature 0,1",P3_check,kép,49,Előmérés: promptváltozatok (\ref{tab:elomeres_promptok}.~táblázat)
-51,snapme_lite_recipecheck_n50_s42,2026-11-10,SNAPMe,gemini-3.5-flash-lite,"temperature 0,1",P3_recipe_check,kép,49,Előmérés: promptváltozatok (\ref{tab:elomeres_promptok}.~táblázat)
-52,acetada_lite_recipe_n50_s42,2026-11-09,ACETADA,gemini-3.5-flash-lite,"temperature 0,1",P3_recipe,kép,50,Előmérés: promptváltozatok (\ref{tab:elomeres_promptok}.~táblázat)
-53,acetada_lite_anchor_n50_s42,2026-11-09,ACETADA,gemini-3.5-flash-lite,"temperature 0,1",P3_anchor,kép,50,Előmérés: promptváltozatok (\ref{tab:elomeres_promptok}.~táblázat)
-54,acetada_lite_portion_n50_s42,2026-11-09,ACETADA,gemini-3.5-flash-lite,"temperature 0,1",P3_portion,kép,50,Előmérés: promptváltozatok (\ref{tab:elomeres_promptok}.~táblázat)
-55,acetada_lite_check_n50_s42,2026-11-09,ACETADA,gemini-3.5-flash-lite,"temperature 0,1",P3_check,kép,50,Előmérés: promptváltozatok (\ref{tab:elomeres_promptok}.~táblázat)
-56,acetada_lite_recipecheck_n50_s42,2026-11-10,ACETADA,gemini-3.5-flash-lite,"temperature 0,1",P3_recipe_check,kép,50,Előmérés: promptváltozatok (\ref{tab:elomeres_promptok}.~táblázat)
-57,dfood_lite_recipe_oblique_n50_s42,2026-11-09,DFood-Tj,gemini-3.5-flash-lite,"temperature 0,1",P3_recipe,kép (ferde),50,Előmérés: promptváltozatok (\ref{tab:elomeres_promptok}.~táblázat)
-58,dfood_lite_anchor_oblique_n50_s42,2026-11-09,DFood-Tj,gemini-3.5-flash-lite,"temperature 0,1",P3_anchor,kép (ferde),50,Előmérés: promptváltozatok (\ref{tab:elomeres_promptok}.~táblázat)
-59,dfood_lite_portion_oblique_n50_s42,2026-11-09,DFood-Tj,gemini-3.5-flash-lite,"temperature 0,1",P3_portion,kép (ferde),50,Előmérés: promptváltozatok (\ref{tab:elomeres_promptok}.~táblázat)
-60,dfood_lite_check_oblique_n50_s42,2026-11-09,DFood-Tj,gemini-3.5-flash-lite,"temperature 0,1",P3_check,kép (ferde),50,Előmérés: promptváltozatok (\ref{tab:elomeres_promptok}.~táblázat)
-61,dfood_lite_recipecheck_oblique_n50_s42,2026-11-10,DFood-Tj,gemini-3.5-flash-lite,"temperature 0,1",P3_recipe_check,kép (ferde),50,Előmérés: promptváltozatok (\ref{tab:elomeres_promptok}.~táblázat)
-62,omnifood8k_1image_n50_s42,2026-10-25,OmniFood8k,gemini-3.5-flash-lite,"temperature 0,1",P3_macros,6 kép,50,Előmérés: bemenet és feldolgozás (\ref{tab:elomeres_eljarasok}.~táblázat)
-63,macros50_35,2026-10-25,DFood-Tj,gemini-3.5-flash-lite,"temperature 0,1",P3_macros,"2 kép (felülnézet, ferde)",50,Előmérés: bemenet és feldolgozás (\ref{tab:elomeres_eljarasok}.~táblázat)
-64,new_overhead_dfood_tj_n50_s42_gemini_flash_lite_pre,2026-10-24,DFood-Tj,gemini-3.5-flash-lite,"temperature 0,1",P3,kép (felülnézet),50,Előmérés: bemenet és feldolgozás (\ref{tab:elomeres_eljarasok}.~táblázat)
-65,new_oblique_dfood_tj_n50_s42_gemini_flash_lite_pre,2026-10-24,DFood-Tj,gemini-3.5-flash-lite,"temperature 0,1",P3,kép (ferde),50,Előmérés: bemenet és feldolgozás (\ref{tab:elomeres_eljarasok}.~táblázat)
-66,new_both_dfood_tj_n50_s42_gemini_flash_lite_pre,2026-10-23,DFood-Tj,gemini-3.5-flash-lite,"temperature 0,1",P3,"2 kép (felülnézet, ferde)",50,Előmérés: bemenet és feldolgozás (\ref{tab:elomeres_eljarasok}.~táblázat)
-67,nutrition5k_lite_prep_n50_s42,2026-11-05,Nutrition5k,gemini-3.5-flash-lite,"temperature 0,1",P3_prep,kép,50,Előmérés: bemenet és feldolgozás (\ref{tab:elomeres_eljarasok}.~táblázat)
-68,nutrition5k_lite_preptextcalc_n50_s42,2026-11-05,Nutrition5k,gemini-3.5-flash-lite,"temperature 0,1",P3_prep_textcalc,kép,50,Előmérés: bemenet és feldolgozás (\ref{tab:elomeres_eljarasok}.~táblázat)
-69,omnifood8k_lite_prep_n50_s42,2026-11-05,OmniFood8k,gemini-3.5-flash-lite,"temperature 0,1",P3_prep,kép,50,Előmérés: bemenet és feldolgozás (\ref{tab:elomeres_eljarasok}.~táblázat)
-70,omnifood8k_lite_preptextcalc_n50_s42,2026-11-05,OmniFood8k,gemini-3.5-flash-lite,"temperature 0,1",P3_prep_textcalc,kép,50,Előmérés: bemenet és feldolgozás (\ref{tab:elomeres_eljarasok}.~táblázat)
-71,snapme_lite_prep_n50_s42,2026-11-05,SNAPMe,gemini-3.5-flash-lite,"temperature 0,1",P3_prep,kép,49,Előmérés: bemenet és feldolgozás (\ref{tab:elomeres_eljarasok}.~táblázat)
-72,snapme_lite_preptextcalc_n50_s42,2026-11-05,SNAPMe,gemini-3.5-flash-lite,"temperature 0,1",P3_prep_textcalc,kép,49,Előmérés: bemenet és feldolgozás (\ref{tab:elomeres_eljarasok}.~táblázat)
-73,omnifood8k_allimage_density_n50_s42,2026-10-25,OmniFood8k,gemini-3.5-flash-lite,"temperature 0,1",P3_density,6 kép,50,Előmérés: bemenet és feldolgozás (\ref{tab:elomeres_eljarasok}.~táblázat)
-74,dens50,2026-10-24,DFood-Tj,gemini-3.1-flash-lite,"temperature 0,1",P3_density,"2 kép (felülnézet, ferde)",50,Előmérés: bemenet és feldolgozás (\ref{tab:elomeres_eljarasok}.~táblázat)
-75,new_both_dfood_tj_n350_s42_gemini_3.1_flash_lite_pre,2026-10-24,DFood-Tj,gemini-3.1-flash-lite,"temperature 0,1",P3,"2 kép (felülnézet, ferde)",350,Előmérés: bemenet és feldolgozás (\ref{tab:elomeres_eljarasok}.~táblázat)
+1,nutrition5k_macros_n50_s42,2026-10-27,Nutrition5k,gemini-3.5-flash-lite,"JPEG 90, temperature 0,1",P3_macros,kép,50,Előmérés: modellek (\ref{tab:elomeres_modellek}.~táblázat)
+2,nutrition5k_flash38_macros_n50_s42,2026-10-30,Nutrition5k,gemini-3.8-flash,"JPEG 90, thinking: low",P3_macros,kép,50,Előmérés: modellek (\ref{tab:elomeres_modellek}.~táblázat)
+3,nutrition5k_gpt-luna_macros_n50_s42,2026-11-08,Nutrition5k,gpt-6-luna,"JPEG 90, reasoning: low",P3_macros,kép,50,Előmérés: modellek (\ref{tab:elomeres_modellek}.~táblázat)
+4,nutrition5k_sol_macros_n50_s42,2026-11-01,Nutrition5k,gpt-6.1-sol,"JPEG 90, reasoning: low",P3_macros,kép,50,Előmérés: modellek (\ref{tab:elomeres_modellek}.~táblázat)
+5,nutrition5k_claude-haiku-low_macros_n50_s42,2026-11-08,Nutrition5k,claude-haiku-5-5,"JPEG 90, effort: low, max. 4000 token",P3_macros,kép,50,Előmérés: modellek (\ref{tab:elomeres_modellek}.~táblázat)
+6,nutrition5k_sonnet_macros_n50_s42,2026-11-01,Nutrition5k,claude-sonnet-5-5,"JPEG 90, effort: low, max. 4000 token",P3_macros,kép,50,Előmérés: modellek (\ref{tab:elomeres_modellek}.~táblázat)
+7,nutrition5k_claude-opus-low_macros_n50_s42,2026-11-08,Nutrition5k,claude-opus-5-5,"JPEG 90, effort: low, max. 4000 token",P3_macros,kép,50,Előmérés: modellek (\ref{tab:elomeres_modellek}.~táblázat)
+8,omnifood8k_allimage_n50_s42,2026-10-25,OmniFood8k,gemini-3.5-flash-lite,"JPEG 90, temperature 0,1",P3_macros,kép,50,Előmérés: modellek (\ref{tab:elomeres_modellek}.~táblázat)
+9,omnifood8k_1image_flash38_n50_s42,2026-10-25,OmniFood8k,gemini-3.8-flash,"JPEG 90, thinking: low",P3_macros,kép,50,Előmérés: modellek (\ref{tab:elomeres_modellek}.~táblázat)
+10,omnifood8k_1image_gpt-luna_macros_n50_s42,2026-11-08,OmniFood8k,gpt-6-luna,"JPEG 90, reasoning: low",P3_macros,kép,50,Előmérés: modellek (\ref{tab:elomeres_modellek}.~táblázat)
+11,omnifood8k_1image_sol_n50_s42,2026-10-26,OmniFood8k,gpt-6.1-sol,"JPEG 90, reasoning: low",P3_macros,kép,50,Előmérés: modellek (\ref{tab:elomeres_modellek}.~táblázat)
+12,omnifood8k_1image_astra_n50_s42,2026-11-10,OmniFood8k,gpt-6-astra,"JPEG 90, reasoning: low",P3_macros,kép,50,Előmérés: modellek (\ref{tab:elomeres_modellek}.~táblázat)
+13,omnifood8k_1image_claude-haiku-low_macros_n50_s42,2026-11-08,OmniFood8k,claude-haiku-5-5,"JPEG 90, effort: low, max. 4000 token",P3_macros,kép,50,Előmérés: modellek (\ref{tab:elomeres_modellek}.~táblázat)
+14,omnifood8k_1image_sonnet_n50_s42,2026-11-01,OmniFood8k,claude-sonnet-5-5,"JPEG 90, effort: low, max. 4000 token",P3_macros,kép,50,Előmérés: modellek (\ref{tab:elomeres_modellek}.~táblázat)
+15,omnifood8k_1image_claude-opus-low_macros_n50_s42,2026-11-08,OmniFood8k,claude-opus-5-5,"JPEG 90, effort: low, max. 4000 token",P3_macros,kép,50,Előmérés: modellek (\ref{tab:elomeres_modellek}.~táblázat)
+16,snapme_lite_macros_n50_s42,2026-10-30,SNAPMe,gemini-3.5-flash-lite,"JPEG 90, temperature 0,1",P3_macros,kép,49,Előmérés: modellek (\ref{tab:elomeres_modellek}.~táblázat)
+17,snapme_flash38_macros_n50_s42,2026-10-30,SNAPMe,gemini-3.8-flash,"JPEG 90, thinking: low",P3_macros,kép,49,Előmérés: modellek (\ref{tab:elomeres_modellek}.~táblázat)
+18,snapme_gpt-luna_macros_n50_s42,2026-11-08,SNAPMe,gpt-6-luna,"JPEG 90, reasoning: low",P3_macros,kép,49,Előmérés: modellek (\ref{tab:elomeres_modellek}.~táblázat)
+19,snapme_sol_macros_n50_s42,2026-11-02,SNAPMe,gpt-6.1-sol,"JPEG 90, reasoning: low",P3_macros,kép,49,Előmérés: modellek (\ref{tab:elomeres_modellek}.~táblázat)
+20,snapme_claude-haiku-low_macros_n50_s42,2026-11-08,SNAPMe,claude-haiku-5-5,"JPEG 90, effort: low, max. 4000 token",P3_macros,kép,49,Előmérés: modellek (\ref{tab:elomeres_modellek}.~táblázat)
+21,snapme_sonnet_macros_n50_s42,2026-11-01,SNAPMe,claude-sonnet-5-5,"JPEG 90, effort: low, max. 4000 token",P3_macros,kép,49,Előmérés: modellek (\ref{tab:elomeres_modellek}.~táblázat)
+22,snapme_claude-opus-low_macros_n50_s42,2026-11-08,SNAPMe,claude-opus-5-5,"JPEG 90, effort: low, max. 4000 token",P3_macros,kép,49,Előmérés: modellek (\ref{tab:elomeres_modellek}.~táblázat)
+23,acetada_lite_macros_n50_s42,2026-10-30,ACETADA,gemini-3.5-flash-lite,"JPEG 90, temperature 0,1",P3_macros,kép,50,Előmérés: modellek (\ref{tab:elomeres_modellek}.~táblázat)
+24,acetada_flash38_macros_n50_s42,2026-10-30,ACETADA,gemini-3.8-flash,"JPEG 90, thinking: low",P3_macros,kép,50,Előmérés: modellek (\ref{tab:elomeres_modellek}.~táblázat)
+25,acetada_gpt-luna_macros_n50_s42,2026-11-08,ACETADA,gpt-6-luna,"JPEG 90, reasoning: low",P3_macros,kép,50,Előmérés: modellek (\ref{tab:elomeres_modellek}.~táblázat)
+26,acetada_gpt-sol_macros_n50_s42,2026-11-08,ACETADA,gpt-6.1-sol,"JPEG 90, reasoning: low",P3_macros,kép,50,Előmérés: modellek (\ref{tab:elomeres_modellek}.~táblázat)
+27,acetada_claude-haiku-low_macros_n50_s42,2026-11-08,ACETADA,claude-haiku-5-5,"JPEG 90, effort: low, max. 4000 token",P3_macros,kép,50,Előmérés: modellek (\ref{tab:elomeres_modellek}.~táblázat)
+28,acetada_sonnet_macros_n50_s42,2026-11-01,ACETADA,claude-sonnet-5-5,"JPEG 90, effort: low, max. 4000 token",P3_macros,kép,50,Előmérés: modellek (\ref{tab:elomeres_modellek}.~táblázat)
+29,acetada_claude-opus-low_macros_n50_s42,2026-11-08,ACETADA,claude-opus-5-5,"JPEG 90, effort: low, max. 4000 token",P3_macros,kép,50,Előmérés: modellek (\ref{tab:elomeres_modellek}.~táblázat)
+30,dfood_lite_macros_oblique_n50_s42,2026-10-30,DFood-Tj,gemini-3.5-flash-lite,"JPEG 90, temperature 0,1",P3_macros,kép (ferde),50,Előmérés: modellek (\ref{tab:elomeres_modellek}.~táblázat)
+31,dfood_flash38_macros_oblique_n50_s42,2026-10-30,DFood-Tj,gemini-3.8-flash,"JPEG 90, thinking: low",P3_macros,kép (ferde),50,Előmérés: modellek (\ref{tab:elomeres_modellek}.~táblázat)
+32,dfood_gpt-luna_macros_oblique_n50_s42,2026-11-08,DFood-Tj,gpt-6-luna,"JPEG 90, reasoning: low",P3_macros,kép (ferde),50,Előmérés: modellek (\ref{tab:elomeres_modellek}.~táblázat)
+33,dfood_gpt-sol_macros_oblique_n50_s42,2026-11-08,DFood-Tj,gpt-6.1-sol,"JPEG 90, reasoning: low",P3_macros,kép (ferde),50,Előmérés: modellek (\ref{tab:elomeres_modellek}.~táblázat)
+34,dfood_claude-haiku-low_macros_oblique_n50_s42,2026-11-08,DFood-Tj,claude-haiku-5-5,"JPEG 90, effort: low, max. 4000 token",P3_macros,kép (ferde),50,Előmérés: modellek (\ref{tab:elomeres_modellek}.~táblázat)
+35,dfood_sonnet_macros_oblique_n50_s42,2026-11-01,DFood-Tj,claude-sonnet-5-5,"JPEG 90, effort: low, max. 4000 token",P3_macros,kép (ferde),50,Előmérés: modellek (\ref{tab:elomeres_modellek}.~táblázat)
+36,dfood_claude-opus-low_macros_oblique_n50_s42,2026-11-08,DFood-Tj,claude-opus-5-5,"JPEG 90, effort: low, max. 4000 token",P3_macros,kép (ferde),50,Előmérés: modellek (\ref{tab:elomeres_modellek}.~táblázat)
+37,nutrition5k_lite_recipe_n50_s42,2026-11-09,Nutrition5k,gemini-3.5-flash-lite,"JPEG 90, temperature 0,1",P3_recipe,kép,50,Előmérés: promptváltozatok (\ref{tab:elomeres_promptok}.~táblázat)
+38,nutrition5k_lite_anchor_n50_s42,2026-11-09,Nutrition5k,gemini-3.5-flash-lite,"JPEG 90, temperature 0,1",P3_anchor,kép,50,Előmérés: promptváltozatok (\ref{tab:elomeres_promptok}.~táblázat)
+39,nutrition5k_lite_portion_n50_s42,2026-11-09,Nutrition5k,gemini-3.5-flash-lite,"JPEG 90, temperature 0,1",P3_portion,kép,50,Előmérés: promptváltozatok (\ref{tab:elomeres_promptok}.~táblázat)
+40,nutrition5k_lite_check_n50_s42,2026-11-09,Nutrition5k,gemini-3.5-flash-lite,"JPEG 90, temperature 0,1",P3_check,kép,50,Előmérés: promptváltozatok (\ref{tab:elomeres_promptok}.~táblázat)
+41,nutrition5k_lite_recipecheck_n50_s42,2026-11-10,Nutrition5k,gemini-3.5-flash-lite,"JPEG 90, temperature 0,1",P3_recipe_check,kép,50,Előmérés: promptváltozatok (\ref{tab:elomeres_promptok}.~táblázat)
+42,omnifood8k_lite_recipe_n50_s42,2026-11-09,OmniFood8k,gemini-3.5-flash-lite,"JPEG 90, temperature 0,1",P3_recipe,kép,50,Előmérés: promptváltozatok (\ref{tab:elomeres_promptok}.~táblázat)
+43,omnifood8k_lite_anchor_n50_s42,2026-11-09,OmniFood8k,gemini-3.5-flash-lite,"JPEG 90, temperature 0,1",P3_anchor,kép,50,Előmérés: promptváltozatok (\ref{tab:elomeres_promptok}.~táblázat)
+44,omnifood8k_lite_portion_n50_s42,2026-11-09,OmniFood8k,gemini-3.5-flash-lite,"JPEG 90, temperature 0,1",P3_portion,kép,50,Előmérés: promptváltozatok (\ref{tab:elomeres_promptok}.~táblázat)
+45,omnifood8k_lite_check_n50_s42,2026-11-09,OmniFood8k,gemini-3.5-flash-lite,"JPEG 90, temperature 0,1",P3_check,kép,50,Előmérés: promptváltozatok (\ref{tab:elomeres_promptok}.~táblázat)
+46,omnifood8k_lite_recipecheck_n50_s42,2026-11-10,OmniFood8k,gemini-3.5-flash-lite,"JPEG 90, temperature 0,1",P3_recipe_check,kép,50,Előmérés: promptváltozatok (\ref{tab:elomeres_promptok}.~táblázat)
+47,snapme_lite_recipe_n50_s42,2026-11-09,SNAPMe,gemini-3.5-flash-lite,"JPEG 90, temperature 0,1",P3_recipe,kép,49,Előmérés: promptváltozatok (\ref{tab:elomeres_promptok}.~táblázat)
+48,snapme_lite_anchor_n50_s42,2026-11-09,SNAPMe,gemini-3.5-flash-lite,"JPEG 90, temperature 0,1",P3_anchor,kép,49,Előmérés: promptváltozatok (\ref{tab:elomeres_promptok}.~táblázat)
+49,snapme_lite_portion_n50_s42,2026-11-09,SNAPMe,gemini-3.5-flash-lite,"JPEG 90, temperature 0,1",P3_portion,kép,49,Előmérés: promptváltozatok (\ref{tab:elomeres_promptok}.~táblázat)
+50,snapme_lite_check_n50_s42,2026-11-09,SNAPMe,gemini-3.5-flash-lite,"JPEG 90, temperature 0,1",P3_check,kép,49,Előmérés: promptváltozatok (\ref{tab:elomeres_promptok}.~táblázat)
+51,snapme_lite_recipecheck_n50_s42,2026-11-10,SNAPMe,gemini-3.5-flash-lite,"JPEG 90, temperature 0,1",P3_recipe_check,kép,49,Előmérés: promptváltozatok (\ref{tab:elomeres_promptok}.~táblázat)
+52,acetada_lite_recipe_n50_s42,2026-11-09,ACETADA,gemini-3.5-flash-lite,"JPEG 90, temperature 0,1",P3_recipe,kép,50,Előmérés: promptváltozatok (\ref{tab:elomeres_promptok}.~táblázat)
+53,acetada_lite_anchor_n50_s42,2026-11-09,ACETADA,gemini-3.5-flash-lite,"JPEG 90, temperature 0,1",P3_anchor,kép,50,Előmérés: promptváltozatok (\ref{tab:elomeres_promptok}.~táblázat)
+54,acetada_lite_portion_n50_s42,2026-11-09,ACETADA,gemini-3.5-flash-lite,"JPEG 90, temperature 0,1",P3_portion,kép,50,Előmérés: promptváltozatok (\ref{tab:elomeres_promptok}.~táblázat)
+55,acetada_lite_check_n50_s42,2026-11-09,ACETADA,gemini-3.5-flash-lite,"JPEG 90, temperature 0,1",P3_check,kép,50,Előmérés: promptváltozatok (\ref{tab:elomeres_promptok}.~táblázat)
+56,acetada_lite_recipecheck_n50_s42,2026-11-10,ACETADA,gemini-3.5-flash-lite,"JPEG 90, temperature 0,1",P3_recipe_check,kép,50,Előmérés: promptváltozatok (\ref{tab:elomeres_promptok}.~táblázat)
+57,dfood_lite_recipe_oblique_n50_s42,2026-11-09,DFood-Tj,gemini-3.5-flash-lite,"JPEG 90, temperature 0,1",P3_recipe,kép (ferde),50,Előmérés: promptváltozatok (\ref{tab:elomeres_promptok}.~táblázat)
+58,dfood_lite_anchor_oblique_n50_s42,2026-11-09,DFood-Tj,gemini-3.5-flash-lite,"JPEG 90, temperature 0,1",P3_anchor,kép (ferde),50,Előmérés: promptváltozatok (\ref{tab:elomeres_promptok}.~táblázat)
+59,dfood_lite_portion_oblique_n50_s42,2026-11-09,DFood-Tj,gemini-3.5-flash-lite,"JPEG 90, temperature 0,1",P3_portion,kép (ferde),50,Előmérés: promptváltozatok (\ref{tab:elomeres_promptok}.~táblázat)
+60,dfood_lite_check_oblique_n50_s42,2026-11-09,DFood-Tj,gemini-3.5-flash-lite,"JPEG 90, temperature 0,1",P3_check,kép (ferde),50,Előmérés: promptváltozatok (\ref{tab:elomeres_promptok}.~táblázat)
+61,dfood_lite_recipecheck_oblique_n50_s42,2026-11-10,DFood-Tj,gemini-3.5-flash-lite,"JPEG 90, temperature 0,1",P3_recipe_check,kép (ferde),50,Előmérés: promptváltozatok (\ref{tab:elomeres_promptok}.~táblázat)
+62,omnifood8k_1image_n50_s42,2026-10-25,OmniFood8k,gemini-3.5-flash-lite,"JPEG 90, temperature 0,1",P3_macros,6 kép,50,Előmérés: bemenet és feldolgozás (\ref{tab:elomeres_eljarasok}.~táblázat)
+63,macros50_35,2026-10-25,DFood-Tj,gemini-3.5-flash-lite,"JPEG 90, temperature 0,1",P3_macros,"2 kép (felülnézet, ferde)",50,Előmérés: bemenet és feldolgozás (\ref{tab:elomeres_eljarasok}.~táblázat)
+64,new_overhead_dfood_tj_n50_s42_gemini_flash_lite_pre,2026-10-24,DFood-Tj,gemini-3.5-flash-lite,"JPEG 90, temperature 0,1",P3,kép (felülnézet),50,Előmérés: bemenet és feldolgozás (\ref{tab:elomeres_eljarasok}.~táblázat)
+65,new_oblique_dfood_tj_n50_s42_gemini_flash_lite_pre,2026-10-24,DFood-Tj,gemini-3.5-flash-lite,"JPEG 90, temperature 0,1",P3,kép (ferde),50,Előmérés: bemenet és feldolgozás (\ref{tab:elomeres_eljarasok}.~táblázat)
+66,new_both_dfood_tj_n50_s42_gemini_flash_lite_pre,2026-10-23,DFood-Tj,gemini-3.5-flash-lite,"JPEG 90, temperature 0,1",P3,"2 kép (felülnézet, ferde)",50,Előmérés: bemenet és feldolgozás (\ref{tab:elomeres_eljarasok}.~táblázat)
+67,nutrition5k_lite_prep_n50_s42,2026-11-05,Nutrition5k,gemini-3.5-flash-lite,"JPEG 90, temperature 0,1",P3_prep,kép,50,Előmérés: bemenet és feldolgozás (\ref{tab:elomeres_eljarasok}.~táblázat)
+68,nutrition5k_lite_preptextcalc_n50_s42,2026-11-05,Nutrition5k,gemini-3.5-flash-lite,"JPEG 90, temperature 0,1",P3_prep_textcalc,kép,50,Előmérés: bemenet és feldolgozás (\ref{tab:elomeres_eljarasok}.~táblázat)
+69,omnifood8k_lite_prep_n50_s42,2026-11-05,OmniFood8k,gemini-3.5-flash-lite,"JPEG 90, temperature 0,1",P3_prep,kép,50,Előmérés: bemenet és feldolgozás (\ref{tab:elomeres_eljarasok}.~táblázat)
+70,omnifood8k_lite_preptextcalc_n50_s42,2026-11-05,OmniFood8k,gemini-3.5-flash-lite,"JPEG 90, temperature 0,1",P3_prep_textcalc,kép,50,Előmérés: bemenet és feldolgozás (\ref{tab:elomeres_eljarasok}.~táblázat)
+71,snapme_lite_prep_n50_s42,2026-11-05,SNAPMe,gemini-3.5-flash-lite,"JPEG 90, temperature 0,1",P3_prep,kép,49,Előmérés: bemenet és feldolgozás (\ref{tab:elomeres_eljarasok}.~táblázat)
+72,snapme_lite_preptextcalc_n50_s42,2026-11-05,SNAPMe,gemini-3.5-flash-lite,"JPEG 90, temperature 0,1",P3_prep_textcalc,kép,49,Előmérés: bemenet és feldolgozás (\ref{tab:elomeres_eljarasok}.~táblázat)
+73,omnifood8k_allimage_density_n50_s42,2026-10-25,OmniFood8k,gemini-3.5-flash-lite,"JPEG 90, temperature 0,1",P3_density,6 kép,50,Előmérés: bemenet és feldolgozás (\ref{tab:elomeres_eljarasok}.~táblázat)
+74,dens50,2026-10-24,DFood-Tj,gemini-3.1-flash-lite,"JPEG 90, temperature 0,1",P3_density,"2 kép (felülnézet, ferde)",50,Előmérés: bemenet és feldolgozás (\ref{tab:elomeres_eljarasok}.~táblázat)
+75,new_both_dfood_tj_n350_s42_gemini_3.1_flash_lite_pre,2026-10-24,DFood-Tj,gemini-3.1-flash-lite,"JPEG 90, temperature 0,1",P3,"2 kép (felülnézet, ferde)",350,Előmérés: bemenet és feldolgozás (\ref{tab:elomeres_eljarasok}.~táblázat)
 76,nutribench_natural_lite_n50_s42,2026-11-02,NutriBench,gemini-3.5-flash-lite,"temperature 0,1",NUTRIBENCH,szöveg,50,Előmérés: szöveges bemenet (\ref{tab:elomeres_nutribench}.~táblázat) és SNAPMe-ételnévlista
 77,nutribench_natural_38low_n50_s42,2026-11-02,NutriBench,gemini-3.8-flash,thinking: low,NUTRIBENCH,szöveg,50,Előmérés: szöveges bemenet (\ref{tab:elomeres_nutribench}.~táblázat) és SNAPMe-ételnévlista
 78,nutribench_natural_gpt-luna_n50_s42,2026-11-08,NutriBench,gpt-6-luna,reasoning: low,NUTRIBENCH,szöveg,50,Előmérés: szöveges bemenet (\ref{tab:elomeres_nutribench}.~táblázat) és SNAPMe-ételnévlista
@@ -81,32 +81,32 @@ id,run,date,dataset,model,settings,prompt,input,meals,group
 80,nutribench_natural_claude-haiku-low_n50_s42,2026-11-08,NutriBench,claude-haiku-5-5,"effort: low, max. 4000 token",NUTRIBENCH,szöveg,50,Előmérés: szöveges bemenet (\ref{tab:elomeres_nutribench}.~táblázat) és SNAPMe-ételnévlista
 81,nutribench_natural_sonnet_n50_s42,2026-11-02,NutriBench,claude-sonnet-5-5,"effort: low, max. 4000 token",NUTRIBENCH,szöveg,50,Előmérés: szöveges bemenet (\ref{tab:elomeres_nutribench}.~táblázat) és SNAPMe-ételnévlista
 82,nutribench_natural_claude-opus-low_n50_s42,2026-11-08,NutriBench,claude-opus-5-5,"effort: low, max. 4000 token",NUTRIBENCH,szöveg,50,Előmérés: szöveges bemenet (\ref{tab:elomeres_nutribench}.~táblázat) és SNAPMe-ételnévlista
-83,snapme_lite_hint_n50_s42,2026-11-02,SNAPMe,gemini-3.5-flash-lite,"temperature 0,1",P3_macros_hint,kép + ételnévlista,49,Előmérés: szöveges bemenet (\ref{tab:elomeres_nutribench}.~táblázat) és SNAPMe-ételnévlista
-84,snapme_sol_hint_n50_s42,2026-11-02,SNAPMe,gpt-6.1-sol,reasoning: low,P3_macros_hint,kép + ételnévlista,49,Előmérés: szöveges bemenet (\ref{tab:elomeres_nutribench}.~táblázat) és SNAPMe-ételnévlista
-85,snapme_sonnet_hint_n50_s42,2026-11-02,SNAPMe,claude-sonnet-5-5,"effort: low, max. 4000 token",P3_macros_hint,kép + ételnévlista,49,Előmérés: szöveges bemenet (\ref{tab:elomeres_nutribench}.~táblázat) és SNAPMe-ételnévlista
-86,omnifood8k_lite_macros_confirm_s42,2026-10-25--11-09,OmniFood8k,gemini-3.5-flash-lite,"temperature 0,1",P3_macros,kép,100,"Egyéb előmérések: megerősítő mérés, reasoning-szint, JPEG-minőség, kalibráció, konzisztencia"
-87,omnifood8k_lite_recipe_confirm_s42,2026-11-09,OmniFood8k,gemini-3.5-flash-lite,"temperature 0,1",P3_recipe,kép,100,"Egyéb előmérések: megerősítő mérés, reasoning-szint, JPEG-minőség, kalibráció, konzisztencia"
-88,nutrition5k_sol_med_t1000_q80_n50_s42,2026-11-02,Nutrition5k,gpt-6.1-sol,"reasoning: medium, max. 1000 token",P3_macros,kép,50,"Egyéb előmérések: megerősítő mérés, reasoning-szint, JPEG-minőség, kalibráció, konzisztencia"
-89,n5k_lite_macros_q90_n50_s42,2026-11-14,Nutrition5k,gemini-3.5-flash-lite,"temperature 0,1",P3_macros,kép,50,"Egyéb előmérések: megerősítő mérés, reasoning-szint, JPEG-minőség, kalibráció, konzisztencia"
-90,n5k_lite_macros_q80_n50_s42,2026-11-14,Nutrition5k,gemini-3.5-flash-lite,"temperature 0,1",P3_macros,kép,50,"Egyéb előmérések: megerősítő mérés, reasoning-szint, JPEG-minőség, kalibráció, konzisztencia"
-91,n50_s42_gemini_flash_lite_pre,2026-10-23,OmniFood8k,gemini-3.5-flash-lite,"temperature 0,1",P3,kép,50,"Egyéb előmérések: megerősítő mérés, reasoning-szint, JPEG-minőség, kalibráció, konzisztencia"
-92,n50_s42_gemini_flash_lite_pre,2026-10-23,Nutrition5k,gemini-3.5-flash-lite,"temperature 0,1",P3,kép,50,"Egyéb előmérések: megerősítő mérés, reasoning-szint, JPEG-minőség, kalibráció, konzisztencia"
-93,n50_s42_gemini_flash_lite_pre,2026-10-23,ACETADA,gemini-3.5-flash-lite,"temperature 0,1",P3,kép,50,"Egyéb előmérések: megerősítő mérés, reasoning-szint, JPEG-minőség, kalibráció, konzisztencia"
-94,omnifood8k_1image_sol_recipe_n50_s42,2026-11-10,OmniFood8k,gpt-6.1-sol,reasoning: low,P3_recipe,kép,50,"Egyéb előmérések: megerősítő mérés, reasoning-szint, JPEG-minőség, kalibráció, konzisztencia"
-95,final_n5k_lite_macros,2026-11-12,Nutrition5k,gemini-3.5-flash-lite,"temperature 0,1",P3_macros,kép,250,Döntési mérés
-96,final_n5k_lite_recipe,2026-11-12,Nutrition5k,gemini-3.5-flash-lite,"temperature 0,1",P3_recipe,kép,250,Döntési mérés
-97,final_n5k_sonnet_macros,2026-11-12,Nutrition5k,claude-sonnet-5-5,"effort: low, max. 4000 token",P3_macros,kép,250,Döntési mérés
-98,final_n5k_sol_macros,2026-11-12,Nutrition5k,gpt-6.1-sol,reasoning: low,P3_macros,kép,250,Döntési mérés
-99,final_omni_lite_macros,2026-11-12,OmniFood8k,gemini-3.5-flash-lite,"temperature 0,1",P3_macros,kép,300,Döntési mérés
-100,final_omni_lite_recipe,2026-11-12,OmniFood8k,gemini-3.5-flash-lite,"temperature 0,1",P3_recipe,kép,300,Döntési mérés
-101,final_omni_sonnet_macros,2026-11-12,OmniFood8k,claude-sonnet-5-5,"effort: low, max. 4000 token",P3_macros,kép,300,Döntési mérés
-102,final_omni_sol_macros,2026-11-12,OmniFood8k,gpt-6.1-sol,reasoning: low,P3_macros,kép,300,Döntési mérés
-103,final_omni_sol_recipe,2026-11-13,OmniFood8k,gpt-6.1-sol,reasoning: low,P3_recipe,kép,300,Döntési mérés
-104,final_snapme_lite_macros,2026-11-12,SNAPMe,gemini-3.5-flash-lite,"temperature 0,1",P3_macros,kép,248,Döntési mérés
-105,final_snapme_lite_hint,2026-11-12,SNAPMe,gemini-3.5-flash-lite,"temperature 0,1",P3_macros_hint,kép + ételnévlista,248,Döntési mérés
-106,final_acetada_lite_macros,2026-11-12,ACETADA,gemini-3.5-flash-lite,"temperature 0,1",P3_macros,kép,250,Döntési mérés
-107,final_acetada_sonnet_macros,2026-11-12,ACETADA,claude-sonnet-5-5,"effort: low, max. 4000 token",P3_macros,kép,250,Döntési mérés
-108,final_acetada_sol_macros,2026-11-12--11-13,ACETADA,gpt-6.1-sol,reasoning: low,P3_macros,kép,250,Döntési mérés
-109,final_dfood_lite_macros,2026-11-12,DFood-Tj,gemini-3.5-flash-lite,"temperature 0,1",P3_macros,kép (ferde),600,Döntési mérés
-110,final_dfood_sonnet_macros,2026-11-12,DFood-Tj,claude-sonnet-5-5,"effort: low, max. 4000 token",P3_macros,kép (ferde),600,Döntési mérés
-111,final_dfood_sol_macros,2026-11-13,DFood-Tj,gpt-6.1-sol,reasoning: low,P3_macros,kép (ferde),600,Döntési mérés
+83,snapme_lite_hint_n50_s42,2026-11-02,SNAPMe,gemini-3.5-flash-lite,"JPEG 90, temperature 0,1",P3_macros_hint,kép + ételnévlista,49,Előmérés: szöveges bemenet (\ref{tab:elomeres_nutribench}.~táblázat) és SNAPMe-ételnévlista
+84,snapme_sol_hint_n50_s42,2026-11-02,SNAPMe,gpt-6.1-sol,"JPEG 90, reasoning: low",P3_macros_hint,kép + ételnévlista,49,Előmérés: szöveges bemenet (\ref{tab:elomeres_nutribench}.~táblázat) és SNAPMe-ételnévlista
+85,snapme_sonnet_hint_n50_s42,2026-11-02,SNAPMe,claude-sonnet-5-5,"JPEG 90, effort: low, max. 4000 token",P3_macros_hint,kép + ételnévlista,49,Előmérés: szöveges bemenet (\ref{tab:elomeres_nutribench}.~táblázat) és SNAPMe-ételnévlista
+86,omnifood8k_lite_macros_confirm_s42,2026-10-25--11-09,OmniFood8k,gemini-3.5-flash-lite,"JPEG 90, temperature 0,1",P3_macros,kép,100,"Egyéb előmérések: megerősítő mérés, reasoning-szint, JPEG-minőség, kalibráció, konzisztencia"
+87,omnifood8k_lite_recipe_confirm_s42,2026-11-09,OmniFood8k,gemini-3.5-flash-lite,"JPEG 90, temperature 0,1",P3_recipe,kép,100,"Egyéb előmérések: megerősítő mérés, reasoning-szint, JPEG-minőség, kalibráció, konzisztencia"
+88,nutrition5k_sol_med_t1000_q80_n50_s42,2026-11-02,Nutrition5k,gpt-6.1-sol,"JPEG 80, reasoning: medium, max. 1000 token",P3_macros,kép,50,"Egyéb előmérések: megerősítő mérés, reasoning-szint, JPEG-minőség, kalibráció, konzisztencia"
+89,n5k_lite_macros_q90_n50_s42,2026-11-14,Nutrition5k,gemini-3.5-flash-lite,"JPEG 90, temperature 0,1",P3_macros,kép,50,"Egyéb előmérések: megerősítő mérés, reasoning-szint, JPEG-minőség, kalibráció, konzisztencia"
+90,n5k_lite_macros_q80_n50_s42,2026-11-14,Nutrition5k,gemini-3.5-flash-lite,"JPEG 80, temperature 0,1",P3_macros,kép,50,"Egyéb előmérések: megerősítő mérés, reasoning-szint, JPEG-minőség, kalibráció, konzisztencia"
+91,n50_s42_gemini_flash_lite_pre,2026-10-23,OmniFood8k,gemini-3.5-flash-lite,"JPEG 90, temperature 0,1",P3,kép,50,"Egyéb előmérések: megerősítő mérés, reasoning-szint, JPEG-minőség, kalibráció, konzisztencia"
+92,n50_s42_gemini_flash_lite_pre,2026-10-23,Nutrition5k,gemini-3.5-flash-lite,"JPEG 90, temperature 0,1",P3,kép,50,"Egyéb előmérések: megerősítő mérés, reasoning-szint, JPEG-minőség, kalibráció, konzisztencia"
+93,n50_s42_gemini_flash_lite_pre,2026-10-23,ACETADA,gemini-3.5-flash-lite,"JPEG 90, temperature 0,1",P3,kép,50,"Egyéb előmérések: megerősítő mérés, reasoning-szint, JPEG-minőség, kalibráció, konzisztencia"
+94,omnifood8k_1image_sol_recipe_n50_s42,2026-11-10,OmniFood8k,gpt-6.1-sol,"JPEG 90, reasoning: low",P3_recipe,kép,50,"Egyéb előmérések: megerősítő mérés, reasoning-szint, JPEG-minőség, kalibráció, konzisztencia"
+95,final_n5k_lite_macros,2026-11-12,Nutrition5k,gemini-3.5-flash-lite,"JPEG 90, temperature 0,1",P3_macros,kép,250,Döntési mérés
+96,final_n5k_lite_recipe,2026-11-12,Nutrition5k,gemini-3.5-flash-lite,"JPEG 90, temperature 0,1",P3_recipe,kép,250,Döntési mérés
+97,final_n5k_sonnet_macros,2026-11-12,Nutrition5k,claude-sonnet-5-5,"JPEG 90, effort: low, max. 4000 token",P3_macros,kép,250,Döntési mérés
+98,final_n5k_sol_macros,2026-11-12,Nutrition5k,gpt-6.1-sol,"JPEG 90, reasoning: low",P3_macros,kép,250,Döntési mérés
+99,final_omni_lite_macros,2026-11-12,OmniFood8k,gemini-3.5-flash-lite,"JPEG 90, temperature 0,1",P3_macros,kép,300,Döntési mérés
+100,final_omni_lite_recipe,2026-11-12,OmniFood8k,gemini-3.5-flash-lite,"JPEG 90, temperature 0,1",P3_recipe,kép,300,Döntési mérés
+101,final_omni_sonnet_macros,2026-11-12,OmniFood8k,claude-sonnet-5-5,"JPEG 90, effort: low, max. 4000 token",P3_macros,kép,300,Döntési mérés
+102,final_omni_sol_macros,2026-11-12,OmniFood8k,gpt-6.1-sol,"JPEG 90, reasoning: low",P3_macros,kép,300,Döntési mérés
+103,final_omni_sol_recipe,2026-11-13,OmniFood8k,gpt-6.1-sol,"JPEG 90, reasoning: low",P3_recipe,kép,300,Döntési mérés
+104,final_snapme_lite_macros,2026-11-12,SNAPMe,gemini-3.5-flash-lite,"JPEG 90, temperature 0,1",P3_macros,kép,248,Döntési mérés
+105,final_snapme_lite_hint,2026-11-12,SNAPMe,gemini-3.5-flash-lite,"JPEG 90, temperature 0,1",P3_macros_hint,kép + ételnévlista,248,Döntési mérés
+106,final_acetada_lite_macros,2026-11-12,ACETADA,gemini-3.5-flash-lite,"JPEG 90, temperature 0,1",P3_macros,kép,250,Döntési mérés
+107,final_acetada_sonnet_macros,2026-11-12,ACETADA,claude-sonnet-5-5,"JPEG 90, effort: low, max. 4000 token",P3_macros,kép,250,Döntési mérés
+108,final_acetada_sol_macros,2026-11-12--11-13,ACETADA,gpt-6.1-sol,"JPEG 90, reasoning: low",P3_macros,kép,250,Döntési mérés
+109,final_dfood_lite_macros,2026-11-12,DFood-Tj,gemini-3.5-flash-lite,"JPEG 90, temperature 0,1",P3_macros,kép (ferde),600,Döntési mérés
+110,final_dfood_sonnet_macros,2026-11-12,DFood-Tj,claude-sonnet-5-5,"JPEG 90, effort: low, max. 4000 token",P3_macros,kép (ferde),600,Döntési mérés
+111,final_dfood_sol_macros,2026-11-13,DFood-Tj,gpt-6.1-sol,"JPEG 90, reasoning: low",P3_macros,kép (ferde),600,Döntési mérés

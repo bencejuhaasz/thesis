@@ -101,6 +101,7 @@ GROUPS: list[tuple[str, list[tuple[str, str | None]]]] = [
 DATASET_HU = {"nutrition5k": "Nutrition5k", "omnifood8k": "OmniFood8k", "snapme": "SNAPMe",
               "acetada": "ACETADA", "dfood_tj": "DFood-Tj", "nutribench_natural": "NutriBench"}
 VIEW_HU = {"overhead": "felülnézet", "oblique": "ferde"}
+JPEG80 = {"nutrition5k_sol_med_t1000_q80_n50_s42", "n5k_lite_macros_q80_n50_s42"}
 
 
 def run_dir(run: str) -> Path:
@@ -140,6 +141,7 @@ def describe(run: str, ds_filter: str | None) -> dict:
     entry = next(e for m in manifests for e in m["models"] if e["label"] == label)
     dataset, modality, n_img = one("dataset"), one("modality"), one("n_images") or 1
     views = one("image_views")
+    jpeg = None if modality == "text" else 80 if run in JPEG80 else 90
     if modality == "text":
         inp = "szöveg"
     else:
@@ -154,7 +156,8 @@ def describe(run: str, ds_filter: str | None) -> dict:
     date = ts[0] if ts[0] == ts[-1] else f"{ts[0]}--{ts[-1][5:]}"
     return {"run": run, "date": date,
             "dataset": DATASET_HU[dataset], "model": one("model"),
-            "settings": settings(entry), "prompt": one("prompt_variant"), "input": inp,
+            "settings": ", ".join(filter(None, [jpeg and f"JPEG {jpeg}", settings(entry)])),
+            "prompt": one("prompt_variant"), "input": inp,
             "meals": len({r["sample_id"] for r in recs})}
 
 
